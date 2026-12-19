@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高分子クイズ道場</title>
+<style>
+:root{color-scheme:dark;--bg:#112128;--panel:#1a3038;--line:#36525b;--ink:#edf6f4;--muted:#abc4c7;--accent:#a9e9d4;--good:#8ce6b3;--bad:#ffaba1;--gold:#f8ce82;--shade:#10262e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 120% 120% at 20% 0%,#274c4c,var(--bg) 55%);color:var(--ink);font-family:"Yu Gothic UI","Meiryo",sans-serif;font-size:16px;line-height:1.5;min-height:100vh}button,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{cursor:default}.shell{max-width:1020px;margin:auto;padding:18px 23px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:13px}.brand{display:flex;align-items:center;gap:12px}.logo{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#315957;border:1px solid #608982;color:var(--accent);font-size:26px;font-weight:900}.brand h1{font-size:25px;line-height:1.2;margin:0;letter-spacing:.035em}.micro{font-weight:bold;letter-spacing:.06em;color:var(--muted);font-size:11px;margin-bottom:3px}.nav{display:flex;gap:6px}.btn,.nav button{background:#28434b;border:1px solid var(--line);border-radius:9px;padding:9px 15px;font-weight:700;white-space:nowrap}.btn:hover,.nav button:hover{border-color:var(--accent)}.primary{background:var(--accent);border-color:var(--accent);color:#103934}.primary:hover{background:#c2f7e7}.nav button.active{background:var(--accent);color:#103934;border-color:var(--accent)}.btn:disabled{opacity:.4}.small{font-size:13px;color:var(--muted)}main{padding-top:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 8px 28px #08171b50}.start{max-width:720px;margin:auto;padding:30px}.title{font-size:25px;margin:0 0 6px;line-height:1.35}.sub{color:var(--muted);margin:0 0 23px;font-size:14px}.setting{margin:20px 0}.setting label{display:block;color:var(--muted);font-size:13px;font-weight:700;margin-bottom:7px}.seg{display:flex;gap:8px}.seg button{flex:1;border:1px solid var(--line);background:#213f48;border-radius:9px;padding:13px 9px;text-align:center;font-weight:700}.seg button.active{background:#335e58;border-color:var(--accent);color:#e0fff5;box-shadow:inset 0 -3px var(--accent)}.seg button:hover{border-color:var(--accent)}.seg strong{font-size:20px}.seg small{display:block;color:var(--muted);font-weight:400;font-size:12px}.setting #start{width:100%;font-size:18px;padding:13px}.key{font-family:inherit;display:inline-flex;align-items:center;justify-content:center;min-width:23px;min-height:22px;border:1px solid #6b858b;border-radius:5px;padding:0 5px;font-size:12px;vertical-align:middle;color:var(--muted);background:#162d35}.controls{text-align:center;color:var(--muted);font-size:13px}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.play{padding:21px 26px 19px}.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:11px}.hud .number{font-size:24px;font-weight:800;white-space:nowrap}.hud .number small{font-size:14px;color:var(--muted);font-weight:500}.hud .score{text-align:right;font-size:22px;font-weight:800;color:var(--accent);white-space:nowrap}.streak{color:var(--gold);font-size:13px;white-space:nowrap}.progress{display:flex;gap:3px;margin:0 0 14px;height:8px}.progress i{flex:1;background:#38515a;border-radius:2px}.progress .good{background:#80d8ad}.progress .bad{background:#e78b84}.progress .current{background:#e5c288}.clock{display:flex;align-items:center;gap:14px;margin-bottom:15px}.clock .track{height:13px;border-radius:9px;overflow:hidden;background:#0d252d;flex:1}.clock .fill{background:var(--accent);height:100%;width:100%;transition:background-color .1s}.clock.urgent .fill{background:#f3a18d}.clock strong{font-variant-numeric:tabular-nums;font-size:24px;min-width:70px;text-align:right}.qarea{height:clamp(125px,22vh,200px);display:flex;align-items:center;justify-content:center;padding:8px 23px;text-align:center;background:#11272f;border:1px solid #36515a;border-radius:12px}.statement{font-size:clamp(22px,3.1vw,35px);line-height:1.6;font-weight:700;overflow-wrap:anywhere}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0 10px}.answer{display:flex;align-items:center;justify-content:center;gap:16px;min-height:103px;border:2px solid #44646d;background:#203e49;border-radius:12px;font-weight:700;font-size:19px}.answer:hover:not(:disabled){transform:translateY(-2px);border-color:var(--accent);background:#2d4f58}.answer .mark{font-size:51px;line-height:1}.answer[data-value="1"] .mark{color:#9ae7bc}.answer[data-value="0"] .mark{color:#ffb4aa}.answer .key{margin-left:8px}.answer.right{border-color:#84d9a7;background:#265440;box-shadow:0 0 0 1px #84d9a7}.answer.wrong{border-color:#f6a098;background:#613c3d}.answer:disabled:not(.right):not(.wrong){opacity:.42}.feedback{height:91px;display:flex;align-items:center;gap:13px;padding:10px 15px;border-radius:11px;border:1px solid var(--line);background:#152d36;visibility:hidden;overflow:hidden}.feedback.show{visibility:visible}.feedback.good{background:#1e493a;border-color:#65b48a}.feedback.bad{background:#492f35;border-color:#c68179}.feedback strong{font-size:21px;white-space:nowrap}.feedback.good strong{color:#a8f5c4}.feedback.bad strong{color:#ffbcaf}.feedback p{margin:0;line-height:1.45;font-size:15px}.feedback p b{font-weight:700}.playfoot{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}.playfoot .btn{font-size:13px;padding:7px 12px}.tip{background:radial-gradient(ellipse at 10% 0%,#6c542c,#292f2a 70%);border-color:#9d8154;min-height:430px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 26px}.tip-tag{color:#ffda92;font-size:12px;letter-spacing:.18em;font-weight:900;margin-bottom:8px}.tip h2{font-size:clamp(23px,4vw,34px);margin:0 0 10px;color:#fff3d6}.tip .lead{font-size:clamp(16px,2.2vw,21px);margin:0;color:#ffeacb;font-weight:700}.tip .detail{color:#f2dcb6;font-size:15px;max-width:700px;margin:12px 0 18px}.tipvisual{display:flex;align-items:center;justify-content:center;gap:12px;min-height:133px;width:100%;max-width:720px;padding:16px 0}.tipvisual .diagram{display:flex;align-items:center;justify-content:center;gap:12px;flex:1}.chip{padding:15px 14px;background:#514b39;border:1px solid #9a8a61;border-radius:9px;min-width:88px;flex:1;max-width:235px;color:#fff2cf;font-weight:700;line-height:1.4}.chip b{display:block;font-size:23px;margin:2px;color:#fdf1cf}.chip small{font-size:12px;color:#e5cb99;display:block}.arrow{font-size:27px;color:#fbe1ac}.dots{display:flex;gap:10px;align-items:center;justify-content:center;height:55px}.ball{display:block;border-radius:50%;background:#b7e2cf;border:1px solid #dcfae8;width:13px;height:13px}.ball.med{width:23px;height:23px;background:#b6d0df}.ball.big{width:42px;height:42px;background:#d3b184;border-color:#f6d7ae}.ball.yellow{background:#f1c77e;border-color:#ffe9c3}.ball.dark{background:#513a2b;border-color:#bb9e78}.ball.ion{display:grid;place-items:center;font-size:19px;font-weight:900;color:#29302a;width:50px;height:50px;background:#c3e5d6}.tipclock{width:min(80%,360px);height:5px;background:#191d18;border-radius:4px;overflow:hidden;margin:5px auto 12px}.tipclock i{display:block;height:100%;width:100%;background:#f4ce80}.tip .btn{background:#534f3d;border-color:#947b4a;color:#fff2c9;font-size:14px}.tipstatus{font-size:13px;color:#dcc899}.resulthead h2{margin:0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}.metric{background:var(--shade);border:1px solid var(--line);border-radius:10px;padding:13px}.metric span{display:block;color:var(--muted);font-size:12px}.metric b{font-size:25px;color:var(--accent)}.topicgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 18px}.topic{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--shade)}.topic span{color:var(--muted)}.review{max-height:300px;overflow:auto;margin-top:13px;border-top:1px solid var(--line)}.reviewitem{border-bottom:1px solid var(--line);padding:9px 2px;font-size:14px}.reviewitem p{margin:2px 0;color:var(--muted)}.reviewitem .cor{color:#b8ead0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.actions .primary{flex:1}.history{overflow:auto;max-height:360px}.history table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}.history th,.history td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}.history th{color:var(--muted)}.history td:last-child{text-align:right}.danger{color:#ffb4a9;border-color:#93635f}.notice{color:#f9da9f;background:#493e2d;border:1px solid #8e784e;border-radius:7px;padding:8px;margin-bottom:10px;font-size:13px}.item-hidden{display:none!important}.pauseoverlay{position:fixed;inset:0;background:#061216bd;z-index:5;display:grid;place-items:center;padding:20px}.pausebox{max-width:400px;width:100%;background:#203a43;border:1px solid #738d91;border-radius:14px;padding:27px;text-align:center}.pausebox h2{margin:0 0 15px}.pausebox .btn{width:100%;margin:5px}.footer{margin:13px 0;text-align:center;font-size:11px;color:var(--muted)}.footer a{color:var(--muted)}
+@media(max-width:680px){.shell{padding:12px}header{flex-wrap:wrap}.brand h1{font-size:21px}.nav{width:100%}.nav button{flex:1;font-size:13px;padding:7px}.panel,.start,.play{padding:14px}.title{font-size:21px}.seg button{padding:10px 4px}.seg strong{font-size:17px}.hud .number,.hud .score{font-size:19px}.streak{font-size:12px}.qarea{padding:8px;height:clamp(146px,25vh,210px)}.statement{font-size:clamp(19px,5.5vw,26px)}.answers{gap:8px}.answer{min-height:94px;gap:5px;font-size:14px}.answer .mark{font-size:40px}.answer .key{display:none}.feedback{height:115px;gap:6px;padding:9px;align-items:flex-start;flex-direction:column}.feedback strong{font-size:18px}.feedback p{font-size:13px}.playfoot .small{font-size:11px}.tip{min-height:400px;padding:18px 12px}.tipvisual{gap:5px}.chip{padding:9px 5px;min-width:65px;font-size:12px}.chip b{font-size:18px}.chip small{font-size:10px}.arrow{font-size:18px}.ball.ion{width:38px;height:38px;font-size:15px}.metrics{grid-template-columns:1fr 1fr}.topicgrid{grid-template-columns:1fr}.actions .btn{flex:1;font-size:14px}.tipvisual .diagram{gap:4px}.dots{gap:5px}.controls{font-size:11px}}
+@media(min-width:681px) and (max-height:740px){.shell{padding-top:9px}header{padding-bottom:8px}main{padding-top:9px}.play{padding:13px 21px 12px}.hud{margin-bottom:8px}.progress{margin-bottom:9px}.clock{margin-bottom:9px}.qarea{height:clamp(112px,20vh,155px)}.answers{margin:9px 0 7px}.answer{min-height:84px}.feedback{height:81px}.playfoot{margin-top:6px}.footer{margin:7px 0}.start{padding:19px}.setting{margin:15px 0}}
+@media(prefers-reduced-motion:reduce){.answer:hover:not(:disabled){transform:none}}
+/* The exam mode uses reading space for the stem and its evidence, with options beside it. */
+.mode-select{display:flex;gap:9px;margin:4px 0 20px}
+.mode-select button{flex:1;padding:12px 10px;border-radius:10px;border:1px solid var(--line);background:#213f48;font-weight:800;text-align:left}
+.mode-select button.active{border-color:var(--accent);background:#345952;box-shadow:inset 0 -3px var(--accent)}
+.mode-select small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:3px}
+.practice{padding:17px 22px}
+.practice-content{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:15px;align-items:start}
+.practice-stem{padding:17px;border:1px solid var(--line);border-radius:10px;background:#11272f;min-width:0}
+.practice-stem .format{display:inline-block;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:9px}
+.practice-q{font-size:17px;line-height:1.7;font-weight:600;margin:0;overflow-wrap:anywhere}
+.practice-data{margin-top:12px}
+.practice-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.practice-list li{padding:7px 9px;border-radius:5px;background:#203a42;font-size:14px;line-height:1.55}
+.datawrap{overflow-x:auto}
+.exam-table{border-collapse:collapse;width:100%;font-size:13px;text-align:center;margin:8px 0 0;word-break:normal}
+.exam-table td,.exam-table th{border:1px solid #58717a;padding:7px 5px;line-height:1.45;min-width:46px}
+.exam-table th{background:#2a454d;color:#c9e6e0;font-weight:700}
+.exam-table td:first-child{text-align:left;color:#c9e6e0}
+.practice-options{display:grid;gap:7px;min-width:0}
+.practice-option{display:flex;align-items:center;text-align:left;gap:9px;padding:10px 11px;border:1px solid #4c626b;background:#223e48;border-radius:9px;line-height:1.5;font-size:14.5px;min-height:53px;white-space:normal}
+.practice-option:hover:not(:disabled){border-color:var(--accent);background:#2e5059}
+.practice-option .n{flex:none;width:25px;height:25px;display:grid;place-items:center;border:1px solid #6d858c;border-radius:6px;background:#142d36;color:#d3e4e5;font-size:12px}
+.practice-option.right{border-color:#84d9a7;background:#265440;color:#e9fff0;box-shadow:0 0 0 1px #84d9a7}
+.practice-option.wrong{border-color:#f6a098;background:#613c3d;color:#ffe3df}
+.practice-option:disabled:not(.right):not(.wrong){opacity:.45}
+.practice-feedback{padding:11px 12px;margin-top:13px;border-radius:9px;border:1px solid var(--line);background:#1a3440;font-size:14px;line-height:1.55}
+.practice-feedback.good{border-color:#65b48a;background:#204b3b}
+.practice-feedback.bad{border-color:#c68179;background:#4a3136}
+.practice-feedback b{font-size:18px;display:block;margin-bottom:4px}
+.practice-feedback.good b{color:var(--good)}.practice-feedback.bad b{color:var(--bad)}
+.practice-feedback p{margin:0 0 5px}.practice-feedback p:last-child{margin-bottom:0}
+.practice-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.practice-footer .btn{font-size:13px;padding:7px 12px}
+.practice-next{width:100%;margin-top:8px}
+.history-filter{margin:9px 0 15px;max-width:530px}
+.history-filter button{font-size:14px;padding:8px 5px}
+.practice-review-data{margin:5px 0 9px;max-width:680px}
+@media(max-width:680px){.practice{padding:13px}.practice-content{grid-template-columns:1fr;gap:9px}.practice-stem{padding:11px}.practice-q{font-size:16px}.practice-option{min-height:49px;padding:9px;font-size:14px}.practice-feedback{font-size:13px}.mode-select button{font-size:14px;padding:11px 7px}.mode-select small{font-size:11px}.practice-stem .format{margin-bottom:6px}.exam-table th,.exam-table td{font-size:12px;padding:6px 5px}.practice-footer .small{font-size:11px}}
+@media(min-width:681px) and (max-height:740px){.practice{padding:11px 17px}.practice-stem{padding:12px}.practice-option{font-size:14px;min-height:47px;padding:7px 9px}.practice-q{font-size:16px}.practice-data{margin-top:7px}.exam-table td,.exam-table th{padding:5px}.practice-feedback{margin-top:7px;padding:8px 10px;line-height:1.5}}
+
+
+/* Indigo training room with golden TIPS intermission. */
+:root{--bg:#171e33;--panel:#222c44;--line:#414f6b;--ink:#f4f4f9;--muted:#b6c1d7;--accent:#c6d7fa;--gold:#f4ce88;--shade:#171f34}
+body{background:radial-gradient(ellipse 100% 120% at 15% 0%,#394b76,#171e33 61%)}
+.logo{background:#e8c47d;border:1px solid #f8db9f;color:#23314d;font-family:"Yu Mincho",serif;font-weight:900;font-size:28px}
+.primary,.nav button.active{background:var(--accent);color:#172038;border-color:var(--accent)}
+.primary:hover{background:#e4ecff}.btn,.nav button{background:#303d58}.btn.primary{background:var(--accent)}
+.seg button,.mode-select button{background:#2c3855}.seg button.active,.mode-select button.active{background:#384c6d;color:#e5edff}
+.qarea,.practice-stem{background:#192239;border-color:#414f6b}
+.answer,.practice-option{background:#303e5c;border-color:#526586}.answer:hover:not(:disabled),.practice-option:hover:not(:disabled){background:#3e5276}
+.key,.practice-option .n{background:#1d2943;color:#d5dff4}
+.progress i{background:#475572}.clock .track{background:#101a30}
+.practice-list li{background:#293650}.feedback{background:#253149}.history th,.history td{border-color:var(--line)}
+.practice-stem .format{color:#c9d7fd}.exam-table th{background:#364661;color:#e0e7fa}.exam-table td:first-child{color:#e0e7fa}
+.tip{background:radial-gradient(ellipse 110% 140% at 0% 0%,#715631,#383128 66%);border-color:#a88a58;min-height:445px;position:relative;overflow:hidden}
+.tip-topline{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+.tip-topline .tip-tag{margin:0}.tip-break{border-radius:20px;padding:4px 11px;background:#f8d591;color:#3e2f16;font-size:12px;font-weight:800}
+.tip-intro{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;max-width:830px;min-height:164px;text-align:left}
+.tip-copy{flex:1;min-width:0}.tip-copy h2{margin-bottom:10px}.tip-copy .lead{line-height:1.55}
+.mascot-stage{flex:none;width:275px;height:173px;position:relative;isolation:isolate;overflow:hidden;text-align:center}
+.ninja-banner{position:absolute;top:0;left:0;right:0;color:#ffdf98;font-weight:900;font-size:12px;letter-spacing:.06em}
+.ninja{position:absolute;width:84px;height:119px;top:25px;transform-origin:50% 91%;animation:ninjaHop 1.5s ease-in-out infinite}
+.ninja.n1{left:7px;animation-delay:-.48s;scale:.84;opacity:.85;top:33px}
+.ninja.n2{left:96px;z-index:2}
+.ninja.n3{right:7px;animation-delay:-.96s;scale:.84;opacity:.85;top:33px}
+.ninja-shadow{position:absolute;bottom:-3px;left:9px;width:66px;height:10px;background:#1d191577;border-radius:50%}
+.ninja-head{position:absolute;top:0;left:4px;width:76px;height:70px;border:2px solid #141b2a;border-radius:49% 49% 44% 44%;background:linear-gradient(145deg,#4e6085 2%,#25324e 53%,#1b253b);box-shadow:inset -5px -6px #172033;z-index:5}
+.ninja-band{position:absolute;left:-4px;right:-4px;top:9px;height:13px;border-radius:8px 8px 4px 4px;background:#b94e45;border:1px solid #74352f;box-shadow:inset 0 3px #d36d5c}
+.ninja-band:after{content:"";position:absolute;right:-13px;top:0;width:17px;height:9px;background:#b94e45;border:1px solid #74352f;transform:rotate(-25deg);border-radius:0 8px 0 8px}
+.ninja-face{position:absolute;top:26px;left:7px;right:7px;height:22px;border-radius:10px;background:#f3d6a7;border:1px solid #c9a77d;box-shadow:inset 0 -3px #dfb883}
+.ninja-eye{position:absolute;width:10px;height:7px;top:6px;border:2.5px solid #273347;border-bottom:none;border-left-color:transparent;border-right-color:transparent;border-radius:50% 50% 0 0}
+.ninja-eye.left{left:10px;transform:rotate(-6deg)}.ninja-eye.right{right:10px;transform:rotate(6deg)}
+.ninja-body{position:absolute;z-index:3;top:64px;left:23px;width:38px;height:38px;border:2px solid #141b2a;border-radius:13px 13px 8px 8px;background:linear-gradient(135deg,#465d85,#253450)}
+.ninja-body:before{content:"高";position:absolute;top:6px;left:9px;width:16px;height:16px;border-radius:50%;background:#efcf90;color:#253450;font-weight:900;font-size:11px;text-align:center;line-height:16px}
+.ninja-belt{position:absolute;bottom:3px;left:-2px;right:-2px;height:7px;background:#b94e45;border-radius:3px}
+.ninja-arm{position:absolute;z-index:2;top:67px;width:14px;height:26px;border-radius:8px;background:#354967;border:2px solid #172132;transform-origin:50% 5px}
+.ninja-arm:after{content:"";position:absolute;bottom:-4px;left:-1px;width:11px;height:10px;border-radius:50%;background:#f0cfa1;border:1px solid #ba925e}
+.ninja-arm.left{left:17px;animation:ninjaArmL 1.5s ease-in-out infinite}
+.ninja-arm.right{right:17px;animation:ninjaArmR 1.5s ease-in-out infinite}
+.ninja-leg{position:absolute;top:96px;width:16px;height:20px;background:#24354e;border:2px solid #121c2a;border-radius:7px;transform-origin:50% 1px}
+.ninja-leg:after{content:"";position:absolute;bottom:-3px;left:-3px;width:19px;height:9px;border-radius:5px;background:#162137;border:1px solid #536783}
+.ninja-leg.left{left:24px;animation:ninjaLegL 1.5s ease-in-out infinite}
+.ninja-leg.right{right:24px;animation:ninjaLegR 1.5s ease-in-out infinite}
+.ninja-spark{position:absolute;font-size:19px;color:#ffdb93;animation:ninjaSpark 1.5s ease-in-out infinite;top:32px;line-height:1}
+.ninja-spark.s1{left:0;animation-delay:-.35s}.ninja-spark.s2{right:0;animation-delay:-.85s}
+.mascot-name{position:absolute;bottom:0;left:0;right:0;font-size:12px;font-weight:700;color:#ffeac5}
+@keyframes ninjaHop{0%,100%{transform:translateY(0) rotate(-5deg)}25%,75%{transform:translateY(-9px) rotate(0)}50%{transform:translateY(0) rotate(5deg)}}
+@keyframes ninjaArmL{0%,100%{transform:rotate(65deg)}50%{transform:rotate(125deg)}}
+@keyframes ninjaArmR{0%,100%{transform:rotate(-125deg)}50%{transform:rotate(-65deg)}}
+@keyframes ninjaLegL{0%,100%{transform:rotate(19deg)}50%{transform:rotate(42deg)}}
+@keyframes ninjaLegR{0%,100%{transform:rotate(-42deg)}50%{transform:rotate(-19deg)}}
+@keyframes ninjaSpark{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.tipvisual{display:flex;gap:8px;min-height:103px;padding:9px 0}
+.tipvisual .chip{max-width:none;padding:11px 9px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.tipvisual .chip .formula{font-size:clamp(15px,2vw,22px);font-weight:800;overflow-wrap:anywhere;color:#fff2c9}
+.tipvisual .chip b{font-size:14px;font-weight:700;margin:0}.tipvisual .chip small{font-size:12px;color:#ecd49d}
+.tipvisual .arrow{flex:none;font-size:20px}
+/* Graph uses a centered zero line; the signed bars are read against a common scale. */
+.charge-graph{margin-top:11px;padding:9px 9px 5px;border:1px solid #526283;border-radius:8px;background:#141d30}
+.charge-caption{font-size:12px;color:#e1e8f5;margin-bottom:3px}
+.charge-plot{display:grid;grid-template-columns:28px 1fr;gap:4px}
+.charge-axis{display:flex;flex-direction:column;justify-content:space-between;height:128px;font-size:11px;color:#b8c3d9;text-align:right}
+.charge-bars{height:128px;display:flex;position:relative;align-items:stretch;justify-content:space-around;border-left:1px solid #95a7c4;border-bottom:1px solid #526283}
+.charge-bars:before{content:"";position:absolute;top:50%;left:0;right:0;border-top:1px solid #bac7df}
+.charge-bar{position:relative;flex:1;display:flex;justify-content:center}
+.charge-bar i{display:block;position:absolute;width:48%;max-width:38px;background:#b7d5f7;border:1px solid #dae9ff;border-radius:3px 3px 0 0}
+.charge-bar .negative{background:#e2b377;border-color:#f9d8a2;border-radius:0 0 3px 3px}
+.charge-bar .zero{height:3px;background:#e4d68e;top:calc(50% - 1.5px);border-radius:3px}
+.charge-ticks{display:flex;margin-left:32px;font-size:11px;color:#d9e4fa;text-align:center}
+.charge-ticks span{flex:1}.charge-x{font-size:11px;text-align:center;color:#c5d0e4}
+@media(max-width:680px){.tip{min-height:400px;padding:15px 12px}.tip-intro{gap:7px;min-height:136px}.mascot-stage{width:180px;height:135px}.ninja-banner{font-size:11px}.ninja{scale:.74;top:13px}.ninja.n1{left:-13px;top:22px;scale:.58}.ninja.n2{left:48px}.ninja.n3{right:-13px;top:22px;scale:.58}.mascot-name{font-size:11px}.tip-copy h2{font-size:clamp(20px,5vw,28px)}.tip-copy .lead{font-size:14px}.tipvisual{gap:4px}.tipvisual .chip{padding:8px 4px}.tipvisual .chip b{font-size:11px}.tipvisual .chip small{font-size:10px}.tipvisual .chip .formula{font-size:15px}.tipvisual .arrow{font-size:16px}}
+@media(max-width:400px){.tip-intro{flex-direction:column-reverse;text-align:center;gap:1px}.tip-copy{text-align:center}.mascot-stage{height:128px}.tip-copy h2{margin:0 0 5px}.tip-topline{gap:6px;margin:0 0 4px}.tip .detail{margin:8px 0 10px}}
+@media(min-width:681px) and (max-height:740px){.tip{min-height:401px;padding:16px 22px}.tip-intro{min-height:145px}.tip .detail{margin:8px 0 12px}.tipvisual{min-height:84px;padding:7px 0}.mascot-stage{height:160px}.ninja{top:17px}.ninja.n1,.ninja.n3{top:25px}}
+@media(prefers-reduced-motion:reduce){.mascot-stage *{animation:none!important}.ninja-arm.left{transform:rotate(90deg)}.ninja-arm.right{transform:rotate(-90deg)}}
+
+
+/* The short intermission is a single bite-size message, with room for the mascot. */
+.tip{min-height:365px}
+.tip-intro{max-width:780px;min-height:178px;margin:17px 0 15px;gap:22px}
+.tip-copy .lead{font-size:clamp(21px,3vw,29px);line-height:1.55;letter-spacing:.015em}
+.tip-copy h2{font-size:clamp(20px,2.8vw,27px);margin:0 0 10px}
+.tipstatus{margin-top:5px}
+#dictNav{border-color:#819fc9}
+.dictionary{border:1px solid #7188ae;background:#222e48;color:var(--ink);border-radius:14px;padding:0;width:min(740px,calc(100vw - 30px));max-width:calc(100vw - 30px);max-height:min(84vh,720px);margin:auto;box-shadow:0 16px 56px #090f22aa;overflow:hidden}
+.dictionary[open]{display:flex;flex-direction:column}
+.dictionary::backdrop{background:#080f21bd}
+.dict-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 20px 12px;border-bottom:1px solid var(--line);flex:none}
+.dict-head h2{font-size:23px;line-height:1.3;margin:0 0 3px}
+.dict-head p{margin:0;color:var(--muted)}
+.dict-controls{display:flex;align-items:end;gap:10px;padding:13px 20px 8px;flex:none}
+.dict-search-wrap{flex:1;min-width:0}.dict-category-wrap{flex:0 0 190px;min-width:0}
+.dict-controls label{display:block;color:var(--muted);font-weight:700;font-size:12px;margin-bottom:4px}
+.dict-controls input,.dict-controls select{width:100%;font:inherit;color:var(--ink);background:#172137;border:1px solid #667da3;border-radius:8px;padding:9px 11px;min-height:42px}
+.dict-controls input::placeholder{color:#aab8ce}
+.dict-controls input:focus,.dict-controls select:focus,.dict-results:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.dict-summary{padding:0 20px 9px;flex:none}
+.dict-results{overscroll-behavior:contain;overflow:auto;padding:0 20px 16px;min-height:0;flex:1}
+.dict-entry{background:#182339;border:1px solid #3e506e;padding:11px 13px;margin-bottom:8px;border-radius:8px}
+.dict-entry h3{font-size:18px;color:#e4d399;line-height:1.35;margin:0 0 5px;font-weight:800;overflow-wrap:anywhere}
+.dict-entry .dict-cat{font-size:11px;color:var(--muted);font-weight:500;margin-left:8px;white-space:nowrap}
+.dict-entry p{font-size:15px;line-height:1.6;margin:0;overflow-wrap:anywhere}
+.dict-empty{padding:22px 12px;text-align:center;font-size:14px;color:var(--muted)}
+@media(max-width:680px){.tip{min-height:330px}.tip-intro{min-height:130px;gap:7px;margin:10px 0}.tip-copy .lead{font-size:clamp(17px,4.7vw,23px);line-height:1.55}.tip-copy h2{font-size:20px}.nav button{padding:7px 4px}.dictionary{width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:86vh}.dict-head{padding:12px 13px;gap:8px}.dict-head h2{font-size:20px}.dict-head p{font-size:11px}.dict-head .btn{font-size:13px;padding:8px 10px}.dict-controls{padding:10px 13px 8px;gap:8px}.dict-category-wrap{flex-basis:118px}.dict-controls input,.dict-controls select{padding:8px;font-size:13px}.dict-entry{padding:10px}.dict-entry h3{font-size:16px}.dict-entry p{font-size:14px}.dict-summary{padding:0 13px 8px}.dict-results{padding:0 13px 12px}}
+@media(max-width:430px){.tip-intro{flex-direction:column-reverse;text-align:center}.tip-copy{text-align:center}.dict-controls{flex-direction:column;align-items:stretch}.dict-category-wrap{flex:auto}.dict-results{min-height:100px}}
+@media(min-width:681px) and (max-height:740px){.tip{min-height:330px}}
+
+</style></head><body>
+<div class="shell"><header><div class="brand"><div class="logo" aria-hidden="true">高</div><div><div class="micro">共通テスト 化学</div><h1>高分子クイズ道場</h1></div></div><nav class="nav"><button id="homeNav" class="active">クイズ</button><button id="histNav">成績記録</button><button id="dictNav" aria-haspopup="dialog" title="用語辞典（Dキー）">用語辞典</button></nav></header><main id="main"></main><footer class="footer">出題範囲：<a href="https://www.mext.go.jp/content/20230522-mxt_kyoikujinzai02-000033060_05.pdf#page=121" target="_blank" rel="noopener">高校学習指導要領解説（化学）</a> ／ <a href="https://www.dnc.ac.jp/kyotsu/kakomondai/" target="_blank" rel="noopener">大学入試センター 過去問</a>　·　オリジナル問題</footer></div><div id="pause" class="pauseoverlay item-hidden" role="dialog" aria-modal="true" aria-label="一時停止"><div class="pausebox"><h2>一時停止</h2><button id="resume" class="btn primary">再開する（Space）</button><button id="abandon" class="btn">今回のプレイを終了</button></div></div>
+
+<dialog id="dictionary" class="dictionary" aria-labelledby="dictTitle">
+  <div class="dict-head">
+    <div><h2 id="dictTitle">用語辞典</h2><p id="dictHelp" class="small">高分子化学の重要用語</p></div>
+    <button type="button" id="dictClose" class="btn" aria-label="用語辞典を閉じる">閉じる <span class="key">Esc</span></button>
+  </div>
+  <div class="dict-controls">
+    <div class="dict-search-wrap"><label for="dictSearch">用語検索</label><input type="search" id="dictSearch" placeholder="例：フェーリング、PET、ショ糖" autocomplete="off" spellcheck="false"></div>
+    <div class="dict-category-wrap"><label for="dictCategory">分野</label><select id="dictCategory"><option value="">すべての分野</option></select></div>
+  </div>
+  <div class="dict-summary small" id="dictCount" aria-live="polite"></div>
+  <div id="dictResults" class="dict-results" tabindex="0" aria-label="用語の検索結果"></div>
+</dialog>
+<script>
+"use strict";
+const raw = [
+["単糖・二糖",[["グルコースの分子式は C₆H₁₂O₆ である。",1,"グルコースは炭素数6の単糖である。"],["フルクトースはグルコースと分子式が異なる。",0,"両者とも C₆H₁₂O₆ で、構造異性体である。"],["グルコースはフェーリング液を還元する。",1,"還元糖であり、加熱すると赤色の Cu₂O が生じる。"],["ショ糖は加水分解せずに銀鏡反応を示す。",0,"ショ糖は非還元糖。加水分解して得る単糖は銀鏡反応を示す。"],["マルトースを加水分解すると2分子のグルコースが生じる。",1,"マルトースはグルコース2分子からなる二糖である。"],["スクロースを加水分解するとグルコースだけが生じる。",0,"スクロース（ショ糖）からグルコースとフルクトースが1分子ずつ生じる。"],["ラクトースを加水分解するとグルコースとガラクトースが生じる。",1,"ラクトース（乳糖）はこの2種類の単糖からなる還元糖。"],["二糖類の分子式はすべて C₆H₁₂O₆ である。",0,"代表的な六炭糖2分子からなる二糖の分子式は C₁₂H₂₂O₁₁ である。"],["フルクトースはアルカリ性のフェーリング液を還元する。",1,"アルカリ性で異性化が起こるため、ケトースでも還元性を示す。"],["グルコース水溶液には鎖状構造の分子だけが存在する。",0,"水溶液では主に環状構造で存在し、少量の鎖状構造と平衡にある。"]]],
+["デンプン・セルロース",[["デンプンの構成単位はグルコースである。",1,"デンプンはα-グルコースがつながった多糖である。"],["セルロースはフルクトースがつながった多糖である。",0,"構成単位はβ-グルコースである。"],["アミロースは主に直鎖状の構造をもつ。",1,"α-1,4-グリコシド結合でつながる、ほぼ枝分かれのない鎖である。"],["アミロペクチンには枝分かれがない。",0,"α-1,4結合の鎖にα-1,6結合による枝分かれがある。"],["アミロースはヨウ素液によって青色系に呈色する。",1,"らせん構造にヨウ素が取り込まれることで特有の色を示す。"],["セルロースにヨウ素液を加えるとデンプンと同じ青紫色になる。",0,"セルロースはデンプン特有のヨウ素呈色を示さない。"],["グリコーゲンはアミロペクチンより一般に枝分かれが多い。",1,"動物などが貯蔵する多糖で、密に枝分かれしている。"],["ヒトの消化酵素はセルロースのβ-1,4結合を容易に加水分解する。",0,"ヒトはセルラーゼを分泌せず、セルロースは消化されにくい。"],["デンプンもセルロースも完全に加水分解すればグルコースが得られる。",1,"構成単位はともにグルコースで、結合様式が異なる。"],["セルロースの鎖の間には水素結合が形成されない。",0,"多数のヒドロキシ基が鎖間の水素結合に関わる。"]]],
+["アミノ酸・等電点",[["グリシンには不斉炭素原子がない。",1,"α炭素に水素原子が2個結合している。"],["アラニンの側鎖は –OH である。",0,"側鎖は –CH₃ である。"],["一般的なα-アミノ酸にはアミノ基とカルボキシ基がある。",1,"代表的構造は H₂N–CH(R)–COOH である。"],["アミノ酸は酸としてはたらくが、塩基としてはたらかない。",0,"酸性の基と塩基性の基を持つため両性を示す。"],["グルタミン酸の側鎖にはカルボキシ基がある。",1,"酸性アミノ酸である。"],["リシンは酸性アミノ酸に分類される。",0,"側鎖に塩基性のアミノ基を持つ塩基性アミノ酸。"],["等電点ではアミノ酸の平均の正味電荷が0になる。",1,"陽イオン型・陰イオン型・双性イオン型の平衡を含め、平均電荷が0になる。"],["pH が等電点より低いとアミノ酸は平均として負に帯電する。",0,"低pHではプロトン化が進み、平均として正に帯電する。"],["pH が等電点より高いとアミノ酸は電気泳動で陽極側へ移動する。",1,"平均として負に帯電し、正の電極に向かう。"],["すべてのアミノ酸の等電点は同じである。",0,"側鎖の酸性・塩基性などによって異なる。"]]],
+["タンパク質・呈色反応",[["ペプチド結合の構造には –CO–NH– が含まれる。",1,"アミノ酸のカルボキシ基とアミノ基の間に形成されるアミド結合である。"],["アミノ酸がペプチド結合をつくる際、通常 H₂ が脱離する。",0,"縮合では水分子 H₂O が脱離する。"],["タンパク質の一次構造はアミノ酸配列である。",1,"ペプチド鎖に並ぶアミノ酸の順序を指す。"],["タンパク質のαヘリックスは主にイオン結合だけで維持される。",0,"主鎖の C=O と N–H の間の水素結合が重要である。"],["タンパク質のビウレット反応では紫色系の呈色を示す。",1,"アルカリ性で銅(II)イオンが複数のペプチド結合と錯体を形成する。"],["遊離のグリシンは通常のビウレット反応で紫色になる。",0,"グリシンにはペプチド結合がない。"],["キサントプロテイン反応では芳香族側鎖を持つタンパク質が黄色系に呈色する。",1,"芳香族環のニトロ化による。特にチロシンなどで明瞭。"],["タンパク質の熱変性では必ずすべてのペプチド結合が切断される。",0,"通常、一次構造を保ったまま立体構造が変化する。"],["システイン残基どうしはジスルフィド結合を形成しうる。",1,"–SH 基が酸化されて –S–S– 結合ができる。"],["ニンヒドリン反応では一般的なα-アミノ酸は赤色沈殿をつくる。",0,"グリシンなど多くのα-アミノ酸は青紫色を示す。"]]],
+["付加重合・単量体",[["エチレンからポリエチレンが付加重合で得られる。",1,"CH₂=CH₂ の二重結合が開いて鎖をつくる。"],["ポリエチレンの生成には通常、単量体から水の脱離が必要である。",0,"付加重合なので水などの小分子は脱離しない。"],["ポリプロピレンの繰り返し単位は –CH₂–CH(CH₃)– である。",1,"単量体はプロピレン CH₂=CH–CH₃ である。"],["ポリ塩化ビニルの単量体は CH₂=CH₂ である。",0,"塩化ビニル CH₂=CHCl である。"],["ポリスチレンにはベンゼン環が含まれる。",1,"スチレン CH₂=CH–C₆H₅ の付加重合体である。"],["ポリアクリロニトリルには窒素原子が含まれない。",0,"側鎖のニトリル基 –C≡N に窒素を含む。"],["ポリテトラフルオロエチレンの繰り返し単位は –CF₂–CF₂– である。",1,"単量体は CF₂=CF₂ である。"],["ポリ酢酸ビニルの側鎖は –COOH である。",0,"側鎖は –O–CO–CH₃（アセトキシ基）である。"],["ポリメタクリル酸メチルは透明なアクリル樹脂として使われる。",1,"PMMAは透明性の高い熱可塑性樹脂。"],["付加重合では生成高分子の繰り返し単位の原子数が必ず単量体より少ない。",0,"通常のビニル系付加重合では単量体の原子が繰り返し単位にそのまま入る。"]]],
+["縮合重合・合成繊維",[["ナイロン66はポリアミドの一種である。",1,"主鎖に –CO–NH– 結合を持つ。"],["ナイロン66の原料はエチレングリコールとテレフタル酸である。",0,"ヘキサメチレンジアミンとアジピン酸。挙げられた2物質はPETの原料。"],["PET の主鎖にはエステル結合がある。",1,"ポリエチレンテレフタラートはポリエステルである。"],["PET の原料のエチレングリコールにはカルボキシ基が2個ある。",0,"HO–CH₂–CH₂–OH であり、ヒドロキシ基が2個ある。"],["縮合重合では水などの小分子が脱離する場合がある。",1,"ジカルボン酸とジオールの縮合では水が脱離する。"],["ナイロン6の代表的な原料はスチレンである。",0,"ε-カプロラクタムの開環重合によりナイロン6を製造できる。"],["アラミドは芳香族環を含むポリアミドである。",1,"芳香族ポリアミドで、高強度繊維などに用いられる。"],["ポリエステル繊維は主鎖がすべて炭素–炭素結合だけでできている。",0,"主鎖にエステル結合 –CO–O– を持つ。"],["ポリビニルアルコールは通常、ポリ酢酸ビニルのけん化で得られる。",1,"酢酸エステル側鎖がヒドロキシ基に変化する。"],["ナイロン66の2種類の原料はいずれも炭素数3である。",0,"ヘキサメチレンジアミンもアジピン酸も炭素数6。"]]],
+["樹脂・架橋・性質",[["ポリエチレンは代表的な熱可塑性樹脂である。",1,"加熱で軟化し、冷却すると固まる。"],["硬化したフェノール樹脂は加熱すれば何度でも溶融成形できる。",0,"網目構造を持つ熱硬化性樹脂であり、再溶融しにくい。"],["尿素樹脂は熱硬化性樹脂の代表例である。",1,"尿素とホルムアルデヒドから形成される網目状樹脂。"],["熱可塑性樹脂には必ず強い共有結合による三次元網目が存在する。",0,"強い共有結合による網目は熱硬化性樹脂の特徴。"],["ポリ塩化ビニルは熱可塑性樹脂である。",1,"加熱成形が可能な代表的熱可塑性樹脂。"],["フェノール樹脂の原料にエチレンを用いるのが一般的である。",0,"代表的な原料はフェノールとホルムアルデヒド。"],["ポリエチレンの密度は鎖の枝分かれの程度などに影響される。",1,"枝分かれが少ないと密に詰まりやすく、一般に密度が高くなる。"],["ポリエチレンとポリプロピレンはどちらも主鎖に窒素を含む。",0,"両者は炭素と水素からなる付加重合体。"],["メラミン樹脂は熱硬化性樹脂に分類される。",1,"メラミンとホルムアルデヒドから得られる網目状樹脂。"],["高分子はすべて同じ長さの鎖を持つ。",0,"一般的な合成高分子では分子量に分布がある。"]]],
+["ゴム・天然／再生繊維",[["天然ゴムの主成分はシス-1,4-ポリイソプレンである。",1,"イソプレンが主にシス型の1,4結合でつながる。"],["天然ゴムの単量体はエチレングリコールである。",0,"イソプレン CH₂=C(CH₃)–CH=CH₂ である。"],["天然ゴムの加硫では硫黄によって高分子鎖間に架橋が作られる。",1,"架橋により弾性や耐久性が改良される。"],["加硫はゴムを単量体に完全に分解する操作である。",0,"逆に、高分子鎖どうしを硫黄で架橋する。"],["木綿の主成分はセルロースである。",1,"植物繊維である木綿はセルロースが主成分。"],["羊毛の主成分はポリエチレンである。",0,"羊毛はケラチンを主成分とするタンパク質繊維。"],["レーヨンはセルロースを原料とする再生繊維である。",1,"セルロースを処理し、再生して繊維にする。"],["アセテート繊維はセルロースのヒドロキシ基を全く化学変化させずに作る。",0,"セルロースのヒドロキシ基の一部などを酢酸エステル化する。"],["絹の主成分はタンパク質である。",1,"絹繊維の主成分はフィブロイン。"],["スチレン・ブタジエンゴムは天然ゴムそのものである。",0,"スチレンとブタジエンを共重合した合成ゴム。"]]],
+["核酸・生体高分子",[["DNA を構成する糖はデオキシリボースである。",1,"RNAのリボースとは2'位のヒドロキシ基の有無が異なる。"],["RNA は通常、塩基としてチミンを用い、ウラシルを含まない。",0,"RNAの標準的な塩基は A、U、G、C。"],["ヌクレオチドは糖・リン酸・塩基から構成される。",1,"核酸を構成する基本単位である。"],["DNA の相補的塩基対は A–G と C–T である。",0,"標準的な塩基対は A–T と G–C。"],["DNA の二本鎖では相補的塩基間の水素結合が形成される。",1,"A–Tは2本、G–Cは3本の水素結合を形成する。"],["DNA の主鎖はペプチド結合でつながる。",0,"糖とリン酸がホスホジエステル結合でつながる。"],["RNA の糖にはリボースが含まれる。",1,"RNAはリボ核酸の略である。"],["ヌクレオシドは糖・リン酸・塩基の3成分を含む。",0,"ヌクレオシドは糖と塩基。リン酸が加わるとヌクレオチド。"],["核酸のリン酸基は生理的なpH付近で負の電荷を持つ。",1,"DNAやRNAはリン酸基を持つため、負に帯電する。"],["通常のタンパク質の構成単位はヌクレオチドである。",0,"タンパク質はアミノ酸からなる。ヌクレオチドは核酸の構成単位。"]]],
+["重合度・分子量・物質量",[["同じ繰り返し単位なら、一般に重合度が大きいほど鎖の分子量が大きい。",1,"端の影響を無視すれば、分子量＝繰り返し単位の式量×重合度。"],["ポリエチレンの繰り返し単位 C₂H₄ の式量は14である。",0,"C=12、H=1なら 2×12+4=28。"],["直鎖状のアミノ酸3分子が縮合したトリペプチドにはペプチド結合が2個ある。",1,"3残基を直鎖につなぐ結合は2個。"],["直鎖状のアミノ酸10分子が縮合すると水が10分子生じる。",0,"直鎖では結合の数は9個であり、水も9分子。"],["グルコースの式量が180なら、多糖の繰り返し単位 C₆H₁₀O₅ の式量は162である。",1,"グルコースから水1分子相当を差し引くと 180−18=162。"],["付加重合によって副生成物なしに得られる高分子の質量は、反応した単量体の質量より必ず小さい。",0,"副生成物がない場合、質量保存により反応した単量体の質量に等しい。"],["末端を無視した重合度100のポリ塩化ビニルの分子量は約6250である。",1,"C₂H₃Cl の式量を62.5とすると100×62.5。"],["直鎖状のグルコース2分子が縮合したマルトースでは水2分子が脱離する。",0,"グリコシド結合は1個なので脱離する水は1分子。"],["同質量のポリエチレンで平均分子量が2倍なら、分子の物質量は半分になる。",1,"物質量＝質量÷モル質量。"],["数平均分子量は必ずすべての高分子分子の分子量と等しい。",0,"一般に鎖長が異なる分子の平均値である。"]]]
+];
+const questions=raw.flatMap(([topic,items],k)=>items.map(([q,truth,explain],i)=>({id:k*10+i,topic,k,q,truth:!!truth,explain})));
+// Original exercises: knowledge, information interpretation and basic calculations.
+const practiceRaw=[
+{"k":0,"format":"実験結果の読み取り","q":"糖類A〜Cはグルコース、マルトース、スクロースのいずれかである。それぞれ別の試料で実験した。加水分解後の液については中和してからフェーリング液を加え加熱した。正しい組合せを選べ。","choices":["A＝スクロース、B＝グルコース、C＝マルトース","A＝マルトース、B＝スクロース、C＝グルコース","A＝グルコース、B＝マルトース、C＝スクロース","A＝スクロース、B＝マルトース、C＝グルコース"],"e":"Aは加水分解前のみ陰性なのでスクロース。Bは単糖、Cはグルコース2分子からなるマルトース。","table":[["試料","加水分解前の赤色沈殿","加水分解後の赤色沈殿","加水分解"],["A","なし","あり","2種の単糖を生成"],["B","あり","あり","単糖なので分解しない"],["C","あり","あり","1種の単糖を生成"]]},
+{"k":0,"format":"構造と性質","q":"スクロースはグルコースとフルクトースがそれぞれの還元性に関わる炭素を介して結合した二糖である。次の記述のうち正しいものの組合せを選べ。","choices":["ア・ウ","ア・イ","イ・ウ","ア・イ・ウ","イのみ"],"e":"スクロースは還元性を示さず、加水分解して得るグルコースとフルクトースはともに還元性を示す。転化糖はその混合物。","statements":["ア　スクロースは加水分解前には通常、銀鏡反応を示さない。","イ　フルクトースはアルカリ性でも還元性を示さない。","ウ　スクロースの加水分解で得た単糖の混合物を転化糖という。"]},
+{"k":0,"format":"物質量の推定","q":"同じ物質量のスクロースとマルトースをそれぞれ完全に加水分解した。加水分解後に得られるグルコースの物質量の比（スクロース由来：マルトース由来）はどれか。","choices":["1：2","1：1","2：1","1：4"],"e":"スクロース1分子からグルコース1分子、マルトース1分子から2分子が生じる。"},
+{"k":0,"format":"化学式と反応","q":"グルコースとフルクトースはともに分子式 C₆H₁₂O₆ である。これらから形成されるスクロースについて正しい記述を選べ。","choices":["分子式は C₁₂H₂₂O₁₁ で、加水分解により異なる2種類の単糖に戻る。","分子式は C₁₂H₂₄O₁₂ で、加水分解により異なる2種類の単糖に戻る。","分子式は C₁₂H₂₂O₁₁ で、加水分解によりグルコースだけが生じる。","分子式は C₆H₁₂O₆ で、加水分解により2種類の単糖が生じる。"],"e":"単糖2分子が水1分子を失って結合する。2 C₆H₁₂O₆ − H₂O = C₁₂H₂₂O₁₁。"},
+{"k":1,"format":"実験結果と構造","q":"デンプンを適切な条件で段階的に加水分解し、反応液の一部を取り出して試験した。別の試料に対する各検出結果を表に示す。最も適切な説明を選べ。","choices":["デンプンが分解されてらせん構造が減少し、還元糖が増加した。","デンプンがセルロースに変化して、還元糖が減少した。","グルコースが重合したことでヨウ素呈色が消えた。","加水分解によりアミノ酸が増加した。"],"e":"ヨウ素との呈色はデンプンの構造に関係する。分解により低分子の還元糖（マルトース、グルコースなど）が生成する。","table":[["反応時間","ヨウ素による青色系呈色","フェーリング反応"],["0分","強い","ほぼなし"],["5分","弱い","弱い赤色沈殿"],["20分","なし","明瞭な赤色沈殿"]]},
+{"k":1,"format":"多糖の比較","q":"A〜Cはアミロース、アミロペクチン、セルロースである。構造上の特徴から正しい組合せを選べ。","choices":["A＝アミロペクチン、B＝セルロース、C＝アミロース","A＝セルロース、B＝アミロース、C＝アミロペクチン","A＝アミロース、B＝アミロペクチン、C＝セルロース","A＝アミロペクチン、B＝アミロース、C＝セルロース"],"e":"アミロペクチンはα結合で枝分かれ。セルロースはβ-1,4結合の直鎖。アミロースはα-1,4結合のほぼ直鎖。","table":[["物質","主な結合","枝分かれ"],["A","α-1,4・α-1,6","あり"],["B","β-1,4","なし"],["C","α-1,4","ほぼなし"]]},
+{"k":1,"format":"酵素と結合","q":"酵素Eはα-1,4-グリコシド結合だけを切断し、β-1,4結合やα-1,6結合は切断しない。アミロース、セルロース、アミロペクチンをそれぞれEで処理するとき、最も適切な説明はどれか。","choices":["アミロースは分解され、セルロースは分解されず、アミロペクチンの枝の結合は残る。","すべて完全にグルコースに分解される。","セルロースだけが分解される。","アミロペクチンだけが完全に分解され、アミロースは分解されない。"],"e":"酵素が切断できるのはα-1,4結合だけ。β-1,4結合のセルロースやα-1,6の枝分かれは切断できない。"},
+{"k":1,"format":"構造と性質の比較","q":"植物はグルコースを構成単位とするデンプンを貯蔵し、セルロースで細胞壁を作る。その性質の違いについて最も適切な記述を選べ。","choices":["構成単位は同じでも、結合様式と鎖の立体構造が異なるため性質が異なる。","セルロースにだけ炭素原子が含まれるため性質が異なる。","デンプンはアミノ酸からなるのでセルロースとは異なる。","セルロースはデンプンより必ず化学結合が少ないため強い。"],"e":"デンプンはα結合、セルロースはβ結合。セルロースは鎖間の水素結合などで丈夫な繊維を形成する。"},
+{"k":2,"format":"電気泳動・等電点","q":"アミノ酸A、B、Cの等電点は表に示す。pH 6.0 の緩衝液中で電気泳動したとき、各アミノ酸の移動方向の組合せとして適当なものを選べ。","choices":["A：陽極側／B：ほぼ移動なし／C：陰極側","A：陰極側／B：ほぼ移動なし／C：陽極側","A：陽極側／B：陰極側／C：陽極側","A：ほぼ移動なし／B：陽極側／C：陰極側"],"e":"AはpH＞等電点のため負、Bは平均電荷0、CはpH＜等電点で正となる。","table":[["アミノ酸","等電点"],["A","3.2"],["B","6.0"],["C","9.7"]]},
+{"k":2,"format":"構造式と光学異性体","q":"次の4種類のα-アミノ酸について、α炭素に結合する側鎖Rを表に示す。α炭素が不斉炭素でないものと、側鎖が酸性を示すものの組合せを選べ。","choices":["不斉炭素でない：A／酸性：C","不斉炭素でない：B／酸性：D","不斉炭素でない：C／酸性：A","不斉炭素でない：D／酸性：B"],"e":"AはR=Hのグリシンでα炭素にHが2個結合。Cの側鎖はカルボキシ基を持つ。","table":[["アミノ酸","R（H₂N–CH(R)–COOH）"],["A","–H"],["B","–CH₃"],["C","–CH₂–CH₂–COOH"],["D","–(CH₂)₄–NH₂"]]},
+{"k":2,"format":"pHによる構造変化","q":"側鎖が H であるグリシンを酸性水溶液から強塩基性水溶液へ移した。支配的なイオンの変化として最も適切なものを選べ。","choices":["H₃N⁺–CH₂–COOH → H₃N⁺–CH₂–COO⁻ → H₂N–CH₂–COO⁻","H₂N–CH₂–COO⁻ → H₃N⁺–CH₂–COO⁻ → H₃N⁺–CH₂–COOH","H₃N⁺–CH₂–COOH → H₃N⁺–CH₂–COOH → H₃N⁺–CH₂–COOH","H₂N–CH₂–COOH → H₃N⁺–CH₂–COOH → H₃N⁺–CH₂–COO⁻"],"e":"pH上昇に伴いカルボキシ基、次いでアンモニウム基からH⁺が外れる。正→双性→負のイオンの割合が大きくなる。"},
+{"k":2,"format":"電荷のグラフ","q":"あるアミノ酸Xについて、pH と平均の正味電荷の関係を模式的に示した。pH 7での移動方向と等電点のおよその値を選べ。","choices":["陽極側・pH 5","陰極側・pH 5","陽極側・pH 7","ほぼ移動しない・pH 9"],"e":"電荷が0となる pH 5 が等電点。pH 7では負の電荷を持つため陽極（＋）へ移動する。","graph":{"type":"charge","caption":"アミノ酸Xの平均の正味電荷（模式図）","points":[[1,0.95],[3,0.45],[5,0],[7,-0.45],[9,-0.95]]}},
+{"k":3,"format":"呈色反応の実験","q":"A〜Cはグリシン、遊離アミノ基をもつトリペプチド、セルロースのいずれかである。表の結果からAとBの組合せを選べ。","choices":["A＝グリシン、B＝トリペプチド","A＝トリペプチド、B＝グリシン","A＝セルロース、B＝トリペプチド","A＝グリシン、B＝セルロース"],"e":"遊離のグリシンはビウレット陰性・ニンヒドリン陽性。トリペプチドは2個のペプチド結合をもちビウレット陽性。セルロースにはアミノ基もペプチド結合もない。","table":[["試料","ビウレット反応","ニンヒドリン反応"],["A","陰性","陽性"],["B","陽性","陽性"],["C","陰性","陰性"]]},
+{"k":3,"format":"ペプチドの構造","q":"直鎖状のトリペプチドの構造式を示す。ペプチド結合の数と完全加水分解により得られる異なる種類のアミノ酸の数の組合せを選べ。","choices":["2個・2種類","3個・2種類","2個・3種類","3個・3種類"],"e":"–CO–NH–が2個。側鎖はH、CH₃、Hなのでグリシン2分子とアラニン1分子が生じる。","statements":["H₂N–CH₂–CO–NH–CH(CH₃)–CO–NH–CH₂–COOH"]},
+{"k":3,"format":"タンパク質の変性","q":"卵白を加熱すると白く固まり、冷却しても元に戻らなかった。別の卵白を強い酸性条件で十分に加水分解し、遊離アミノ酸まで分解した。両操作の違いとして適切なものを選べ。","choices":["加熱による変性は主に立体構造の変化、完全加水分解はペプチド結合の切断である。","加熱による変性と完全加水分解はいずれもペプチド結合をすべて切断する。","変性はアミノ酸配列を組み替える反応である。","完全加水分解でもペプチド鎖は一切切断されない。"],"e":"変性では通常、一次構造を残して高次構造が変わる。一方、完全加水分解では主鎖のペプチド結合が切れる。"},
+{"k":3,"format":"実験の考察","q":"タンパク質水溶液を二つに分け、操作Ⅰ・Ⅱを行った。ⅠとⅡで生じた現象について正しい記述を選べ。","choices":["Ⅰは塩析で、未変性なら塩を除くと再溶解しうる。Ⅱは熱変性の例である。","ⅠもⅡもタンパク質が完全に加水分解されたため析出した。","Ⅰは中和反応でアミノ酸が生成し、Ⅱではペプチド結合がすべて切れた。","Ⅰの析出物は必ず不可逆的に変性し、Ⅱの析出物は必ず可逆的である。"],"e":"高濃度の塩による塩析は必ずしも変性を伴わない。熱で立体構造が変化すると凝集し、冷却のみでは戻らないことがある。","statements":["Ⅰ：硫酸アンモニウムを十分に加えると析出した。","Ⅱ：加熱すると凝集・析出し、冷却しても戻らなかった。"]},
+{"k":4,"format":"単量体の推定","q":"合成高分子Xの繰り返し単位は –CH₂–CH(CN)– である。Xの単量体と重合の種類の正しい組合せを選べ。","choices":["CH₂=CH–CN／付加重合","CH₃–CH₂–CN／縮合重合","CH₂=CH–Cl／付加重合","CH₂=CH–CN／縮合重合"],"e":"繰り返し単位の主鎖の2炭素を二重結合に戻す。アクリロニトリルの付加重合体である。"},
+{"k":4,"format":"構造式の比較","q":"4種類の合成高分子の繰り返し単位A〜Dを示す。ビニル系付加重合ででき、かつハロゲンを含むものをすべて選べ。","choices":["B・D","A・B","C・D","A・C","A・B・D"],"e":"Bはポリ塩化ビニル、Dはポリテトラフルオロエチレン。Aはポリプロピレン、Cはポリスチレン。","table":[["記号","繰り返し単位"],["A","–CH₂–CH(CH₃)–"],["B","–CH₂–CHCl–"],["C","–CH₂–CH(C₆H₅)–"],["D","–CF₂–CF₂–"]]},
+{"k":4,"format":"共重合の考察","q":"2種類の単量体 CH₂=CH–C₆H₅ と CH₂=CH–CH=CH₂ を用いて付加共重合を行った。生成した高分子について最も適切な説明を選べ。","choices":["ベンゼン環を有する単量体由来の部分と、ブタジエン由来の部分を含みうる。","必ず主鎖にペプチド結合が生じる。","両単量体に酸素がないが、主鎖にエステル結合が必ず生じる。","単量体ごとに水1分子が脱離する。"],"e":"スチレンとブタジエンの共重合体はSBRなどの合成ゴム。付加重合であり水は脱離せず、ベンゼン環を含む。"},
+{"k":4,"format":"組成から推定","q":"ある高分子は炭素と水素だけからなり、繰り返し単位の式量は42、側鎖はメチル基である。考えられる単量体を選べ。C=12、H=1。","choices":["CH₂=CH–CH₃","CH₂=CH₂","CH₂=CHCl","CH₂=CH–C₆H₅"],"e":"C₃H₆ の式量は42。メチル側鎖をもつポリプロピレンなので単量体はプロピレン。"},
+{"k":5,"format":"結合から原料を推定","q":"ナイロン66の繰り返し単位を示す。適切な原料の組合せを選べ。","choices":["H₂N–(CH₂)₆–NH₂ と HOOC–(CH₂)₄–COOH","HO–(CH₂)₆–OH と HOOC–(CH₂)₄–COOH","H₂N–(CH₂)₄–NH₂ と HOOC–(CH₂)₆–COOH","CH₂=CH₂ と CH₂=CH–CN"],"e":"主鎖の –NH–CO– を切り分けるとジアミンとジカルボン酸。アジピン酸にはカルボキシ基の炭素を含め6個の炭素がある。","statements":["[–NH–(CH₂)₆–NH–CO–(CH₂)₄–CO–]ₙ"]},
+{"k":5,"format":"高分子の加水分解","q":"ポリエチレンテレフタラート（PET）の繰り返し単位を示す。酸性条件で完全に加水分解した場合に得られる有機物の組合せを選べ。","choices":["エチレングリコールとテレフタル酸","エタノールと安息香酸","ヘキサメチレンジアミンとアジピン酸","エチレンとテレフタル酸"],"e":"エステル結合の加水分解で HO–CH₂–CH₂–OH と HOOC–C₆H₄–COOH に戻る。","statements":["[–O–CH₂–CH₂–O–CO–C₆H₄–CO–]ₙ（ベンゼン環の置換位置はパラ）"]},
+{"k":5,"format":"合成経路","q":"ポリ酢酸ビニルAをアルカリでけん化してポリビニルアルコールBを得た。Aの側鎖とBの側鎖、反応の説明として適当なものを選べ。","choices":["A：–OCOCH₃／B：–OH／側鎖のエステル結合が加水分解される。","A：–OH／B：–OCOCH₃／側鎖のエステル化が起こる。","A：–CN／B：–OH／ペプチド結合が切れる。","A：–Cl／B：–OH／主鎖を完全に分解して再重合する。"],"e":"ポリ酢酸ビニルは側鎖に酢酸エステルを持つ。けん化により側鎖が –OH になり、炭素主鎖は保たれる。"},
+{"k":5,"format":"合成方法の比較","q":"表のP〜Rについて正しい組合せを選べ。","choices":["P＝ナイロン6、Q＝PET、R＝ポリアクリロニトリル","P＝PET、Q＝ポリアクリロニトリル、R＝ナイロン6","P＝ポリアクリロニトリル、Q＝ナイロン6、R＝PET","P＝ナイロン6、Q＝ポリアクリロニトリル、R＝PET"],"e":"カプロラクタムは開環重合してナイロン6。ジオール＋テレフタル酸はPET。アクリロニトリルは付加重合。","table":[["高分子","代表的単量体","重合方法"],["P","ε-カプロラクタム","開環重合"],["Q","エチレングリコール・テレフタル酸","縮合重合"],["R","CH₂=CH–CN","付加重合"]]},
+{"k":6,"format":"実験と高分子構造","q":"2種類の樹脂A、Bを適切な温度で加熱した。Aは軟化し、冷却後に再び成形できた。硬化済みのBは再溶融せず、さらに強い加熱では分解した。最も適当な組合せを選べ。","choices":["A：ポリエチレン／B：フェノール樹脂","A：フェノール樹脂／B：ポリエチレン","A：尿素樹脂／B：ポリプロピレン","A：メラミン樹脂／B：ポリ塩化ビニル"],"e":"Aは熱可塑性、Bは熱硬化性。熱硬化性樹脂は三次元網目構造によって再溶融しにくい。"},
+{"k":6,"format":"分岐構造と物性","q":"同じポリエチレンでも、枝分かれの程度が異なる2試料A・Bの模式的な構造と密度を調べた。表に示す結果を説明する最も適当なものはどれか。","choices":["Bは直鎖に近く密に詰まりやすいため、Aより密度が大きい。","Bは炭素を含まず、Aより密度が大きい。","Aは枝分かれにより必ず強い共有結合の網目を作る。","AとBの密度差は繰り返し単位の化学式が異なるためである。"],"e":"ポリエチレンは同じ繰り返し単位でも分岐が少ないほど鎖が規則的に並びやすく、結晶性や密度が高くなる傾向がある。","table":[["試料","枝分かれ","密度（g/cm³）"],["A","多い","0.92"],["B","少ない","0.96"]]},
+{"k":6,"format":"材料選択","q":"加熱で軟化し再成形できるプラスチックを選別したい。次の記述の組合せで正しいものはどれか。","choices":["ア・ウ","ア・イ","イ・ウ","ア・イ・ウ","イのみ"],"e":"ポリプロピレンとポリスチレンは熱可塑性。硬化したメラミン樹脂は熱硬化性である。","statements":["ア　ポリプロピレンを候補にする。","イ　硬化済みメラミン樹脂を候補にする。","ウ　ポリスチレンを候補にする。"]},
+{"k":6,"format":"分子間力と結晶性","q":"同じ化学組成の高分子A、Bで、Aの方が鎖が規則正しく並んだ部分の割合（結晶化度）が高いとする。一般に予想される性質として最も適切なものを選べ。","choices":["Aの方が鎖が密に詰まりやすく、密度が大きくなる場合がある。","結晶化度が高いほど分子は必ず短くなる。","Aの方が必ずすべての原子間の共有結合が切断されやすい。","高分子は長い鎖なので結晶化は起こらない。"],"e":"高分子にも規則的に配列した結晶領域が存在し、密な配列が密度などの物性へ影響する。"},
+{"k":7,"format":"繊維の鑑別","q":"4種類の繊維A〜Dについて表の情報を得た。正しい組合せを選べ。","choices":["A＝木綿、B＝絹、C＝ナイロン、D＝レーヨン","A＝絹、B＝木綿、C＝レーヨン、D＝ナイロン","A＝木綿、B＝ナイロン、C＝絹、D＝レーヨン","A＝レーヨン、B＝絹、C＝ナイロン、D＝木綿"],"e":"木綿とレーヨンはセルロース。木綿は天然、レーヨンは再生繊維。絹は天然タンパク質、ナイロンは合成ポリアミド。","table":[["繊維","主成分・特徴"],["A","植物由来・天然繊維・セルロース"],["B","天然繊維・タンパク質"],["C","合成繊維・ポリアミド"],["D","再生繊維・セルロース"]]},
+{"k":7,"format":"ゴムの構造変化","q":"生ゴムを加硫し、加硫前後の鎖の模式を考えた。加硫の目的と構造変化の組合せを選べ。","choices":["鎖どうしを硫黄で架橋し、弾性・耐久性を改良する。","鎖を水で完全に加水分解し、単量体を得る。","鎖をすべて切断し、分子量を0にする。","塩化ビニルを脱離し、天然ゴムをポリエチレンにする。"],"e":"天然ゴムはポリイソプレン。硫黄による架橋で鎖の過度なすべりが抑えられ、適度な架橋で弾性が改良される。"},
+{"k":7,"format":"セルロースの加工","q":"セルロース由来の繊維Xはセルロースを溶解可能な形に処理後、セルロースを再生して作る。繊維Yはセルロースの –OH 基の一部を酢酸エステル化して作る。X、Yの適切な組合せを選べ。","choices":["X＝レーヨン／Y＝アセテート","X＝ナイロン／Y＝レーヨン","X＝アセテート／Y＝木綿","X＝ポリエステル／Y＝ナイロン"],"e":"レーヨンは再生セルロース、アセテートはセルロースの酢酸エステルの繊維で、半合成繊維に分類される。"},
+{"k":7,"format":"ゴムの比較","q":"天然ゴムとスチレン・ブタジエンゴム（SBR）について正しい記述の組合せを選べ。","choices":["ア・イ","ア・ウ","イ・ウ","ア・イ・ウ","ウのみ"],"e":"天然ゴムは主にシス-1,4-ポリイソプレン、SBRはスチレンとブタジエンの共重合体。天然ゴムにペプチド結合はない。","statements":["ア　天然ゴムの主成分はイソプレンの重合体である。","イ　SBRの原料にはスチレンが含まれる。","ウ　天然ゴムの主鎖にはペプチド結合が多数存在する。"]},
+{"k":8,"format":"相補的な塩基","q":"二本鎖DNAの全塩基に占めるGの割合が18%であった。標準的な相補的塩基対のみからなるとき、A、T、Cの割合の組合せを選べ。","choices":["A：32%、T：32%、C：18%","A：18%、T：32%、C：32%","A：41%、T：41%、C：18%","A：32%、T：18%、C：32%"],"e":"G=C=18%。残り64%はAとTで等分し、各32%。"},
+{"k":8,"format":"構成単位の比較","q":"DNA、RNA、タンパク質の構成単位について正しい組合せはどれか。","choices":["DNA：デオキシリボヌクレオチド／RNA：リボヌクレオチド／タンパク質：アミノ酸","DNA：リボヌクレオチド／RNA：アミノ酸／タンパク質：グルコース","DNA：アミノ酸／RNA：リボヌクレオチド／タンパク質：デオキシリボヌクレオチド","DNA：デオキシリボヌクレオチド／RNA：アミノ酸／タンパク質：脂肪酸"],"e":"核酸の構成単位はヌクレオチドで、糖によりDNA/RNAを区別する。タンパク質はアミノ酸。"},
+{"k":8,"format":"分子の結合","q":"DNAの二本鎖を穏やかな加熱で一本鎖へ解離させた（主鎖は分解されない）。切れた結合と保持される結合の組合せを選べ。","choices":["解離：塩基間の水素結合／保持：糖とリン酸の共有結合","解離：主鎖の共有結合／保持：塩基間の水素結合","解離：ペプチド結合／保持：グリコシド結合のみ","解離：主鎖の共有結合／保持：ペプチド結合"],"e":"相補的塩基間の水素結合などの非共有結合的な相互作用が弱まり二本鎖が解離する。糖・リン酸主鎖の共有結合は残る。"},
+{"k":8,"format":"構造を読み取る","q":"次に示すA〜Cの構成成分について、Aを核酸の構成単位とするとき、その名称の組合せとして適切なものはどれか。","choices":["A：ヌクレオチド／B：ヌクレオシド／C：塩基","A：ヌクレオシド／B：ヌクレオチド／C：糖","A：アミノ酸／B：ヌクレオシド／C：リン酸","A：ヌクレオチド／B：アミノ酸／C：塩基"],"e":"ヌクレオチドは糖＋塩基＋リン酸。ヌクレオシドは糖＋塩基。","statements":["A：糖＋リン酸＋塩基","B：糖＋塩基","C：アデニン"]},
+{"k":9,"format":"重合度の計算","q":"ポリエチレンPの数平均分子量は28000である。末端の影響を無視し、C=12、H=1とする。Pの数平均重合度として最も適当な値を選べ。","choices":["1000","100","2000","28000"],"e":"繰り返し単位 C₂H₄ の式量は28。28000÷28＝1000。"},
+{"k":9,"format":"加水分解量の計算","q":"末端を無視できるほど長いデンプン鎖の繰り返し単位を C₆H₁₀O₅（式量162）とする。デンプン16.2gを完全に加水分解したとき得られるグルコース（式量180）の質量として最も適当な値を選べ。","choices":["18.0 g","16.2 g","14.4 g","36.0 g"],"e":"繰り返し単位は0.100 mol。加水分解で各単位に水1分子相当が加わり、0.100 mol×180＝18.0 g（末端無視）。"},
+{"k":9,"format":"分子量分布の読み取り","q":"同じ繰り返し単位をもつ高分子の試料中に、分子量の異なる3種類の鎖だけが存在するとする。分子の個数の比を表に示す。数平均分子量を選べ。","choices":["2000","1800","2200","3000"],"e":"数平均分子量は分子の個数で重み付けした平均。(1000×1＋2000×2＋3000×1)÷4＝2000。","table":[["分子量","分子の個数比"],["1000","1"],["2000","2"],["3000","1"]]},
+{"k":9,"format":"縮合の計算","q":"グリシン（式量75）4分子から1分子の直鎖状テトラペプチドを得る。末端のアミノ基・カルボキシ基が残るとすると、テトラペプチドの分子量はいくらか。水の式量は18。","choices":["246","228","282","300"],"e":"直鎖で4残基をつなぐとペプチド結合は3個。75×4−18×3＝246。"}
+];
+const practiceQuestions=practiceRaw.map((p,i)=>({...p,id:questions.length+i,kind:'practice',topic:raw[p.k][0],explain:p.e,correct:0}));
+const allQuestions=[...questions,...practiceQuestions];
+const getQ=id=>allQuestions[id];
+const tips=[
+{"cat":0,"title":"二糖の水抜き","sub":"単糖2分子が結合すると、水1分子が抜ける。"},
+{"cat":0,"title":"還元糖の見分け","sub":"グルコース・マルトースは還元糖。ショ糖は非還元糖。"},
+{"cat":1,"title":"枝分かれの術","sub":"アミロースは直鎖、アミロペクチンは枝分かれ。"},
+{"cat":1,"title":"ヨウ素の術","sub":"デンプンにヨウ素液を加えると青紫色などに呈色する。"},
+{"cat":2,"title":"鏡分身の術","sub":"グリシンには不斉炭素がない。"},
+{"cat":2,"title":"電荷変化の術","sub":"等電点よりpHが低いと＋、高いと−。"},
+{"cat":3,"title":"連結の術","sub":"直鎖にアミノ酸 n 個をつなぐと、ペプチド結合は n−1 個。"},
+{"cat":3,"title":"変身の術","sub":"熱変性は立体構造の変化。通常、一次構造は保たれる。"},
+{"cat":4,"title":"高分身の術","sub":"付加重合：二重結合が開き、単量体がつながる。"},
+{"cat":4,"title":"側鎖を見破る術","sub":"–CH₂–CH(R)– の単量体は CH₂=CH(R)。"},
+{"cat":5,"title":"縮合の術","sub":"ナイロンはアミド結合、PETはエステル結合。"},
+{"cat":5,"title":"逆変化の術","sub":"ポリ酢酸ビニルをけん化するとポリビニルアルコールへ。"},
+{"cat":6,"title":"網の術","sub":"熱硬化性樹脂は網目構造をつくり、再溶融しにくい。"},
+{"cat":6,"title":"すき間の術","sub":"枝分かれの少ないPEは密に並びやすい。"},
+{"cat":7,"title":"橋渡しの術","sub":"加硫：ゴムの鎖どうしを硫黄で架橋する。"},
+{"cat":7,"title":"繊維の変化の術","sub":"木綿は天然繊維、レーヨンは再生繊維。"},
+{"cat":8,"title":"対の術","sub":"DNAの塩基対は A–T と G–C。"},
+{"cat":8,"title":"三位一体の術","sub":"ヌクレオチド＝糖＋リン酸＋塩基。"},
+{"cat":9,"title":"分身を数える術","sub":"重合度 ≒ 分子量 ÷ 繰り返し単位の式量。"},
+{"cat":9,"title":"水の質量に注意","sub":"多糖は加水分解で、水が加わって単糖になる。"}
+];
+const glossary=[
+{"category":"糖類・呈色反応","term":"フェーリング反応","definition":"フェーリング液を加えて加熱すると、還元糖などがCu²⁺を還元し、赤色（赤褐色）の酸化銅(I) Cu₂Oの沈殿が生じる。グルコース、フルクトース、マルトースは陽性。ショ糖は加水分解前は陰性。","aliases":"フェーリング液,フェーリング試薬,還元糖,赤色沈殿,Fehling"},
+{"category":"糖類・呈色反応","term":"銀鏡反応","definition":"アンモニア性硝酸銀水溶液中の銀(I)が還元され、銀が析出する反応。還元糖やアルデヒドなどの検出に用いる。","aliases":"銀鏡,トレンス,Tollens,アンモニア性硝酸銀"},
+{"category":"糖類・呈色反応","term":"還元糖","definition":"フェーリング反応や銀鏡反応を示す糖。グルコース、マルトース、ラクトース、フルクトースなど。","aliases":"還元性,還元"},
+{"category":"糖類・呈色反応","term":"非還元糖","definition":"通常のフェーリング反応・銀鏡反応を示さない糖。代表例はスクロース（ショ糖）。","aliases":"非還元性,ショ糖"},
+{"category":"糖類・呈色反応","term":"単糖","definition":"加水分解してさらに小さな糖に分けられない糖。グルコース、フルクトースなど。","aliases":"単糖類"},
+{"category":"糖類・呈色反応","term":"二糖","definition":"単糖2分子がグリコシド結合でつながった糖。マルトース、スクロース、ラクトースなど。","aliases":"二糖類"},
+{"category":"糖類・呈色反応","term":"グルコース（ブドウ糖）","definition":"ブドウ糖。C₆H₁₂O₆。アルドースの一種で、還元性を示す。デンプンやセルロースの構成単位。","aliases":"ブドウ糖,葡萄糖,glucose"},
+{"category":"糖類・呈色反応","term":"フルクトース（果糖）","definition":"果糖。C₆H₁₂O₆。ケトースの一種。アルカリ性のフェーリング液中では異性化し還元性を示す。","aliases":"果糖,fructose"},
+{"category":"糖類・呈色反応","term":"マルトース（麦芽糖）","definition":"麦芽糖。グルコース2分子からなる二糖で、還元性を示す。","aliases":"麦芽糖,maltose"},
+{"category":"糖類・呈色反応","term":"スクロース（ショ糖）","definition":"ショ糖。グルコースとフルクトースからなる二糖。非還元糖だが、加水分解後は還元性を示す。","aliases":"ショ糖,しょ糖,蔗糖,砂糖,sucrose"},
+{"category":"糖類・呈色反応","term":"ラクトース（乳糖）","definition":"乳糖。グルコースとガラクトースからなる還元性の二糖。","aliases":"乳糖,lactose"},
+{"category":"糖類・呈色反応","term":"ガラクトース","definition":"C₆H₁₂O₆ の単糖。ラクトースの構成単位の一つ。","aliases":"galactose"},
+{"category":"糖類・呈色反応","term":"転化糖","definition":"スクロースを加水分解して得られるグルコースとフルクトースの混合物。","aliases":"転化,ショ糖加水分解"},
+{"category":"糖類・呈色反応","term":"アルドース","definition":"鎖状構造でアルデヒド基を持つ単糖。グルコースなど。","aliases":"アルデヒド糖"},
+{"category":"糖類・呈色反応","term":"ケトース","definition":"鎖状構造でケトン基を持つ単糖。フルクトースなど。","aliases":"ケトン糖"},
+{"category":"多糖類","term":"多糖","definition":"多数の単糖がグリコシド結合でつながった高分子。デンプン、セルロース、グリコーゲンなど。","aliases":"多糖類"},
+{"category":"多糖類","term":"グリコシド結合","definition":"糖のアノマー炭素を介した結合。多糖では単糖どうしを結びつけ、加水分解により切断できる。","aliases":"グリコシド,糖結合"},
+{"category":"多糖類","term":"デンプン","definition":"植物の貯蔵多糖。α-グルコースが結合したアミロースとアミロペクチンからなる。","aliases":"澱粉,でんぷん,starch"},
+{"category":"多糖類","term":"アミロース","definition":"主にα-1,4-グリコシド結合でつながる、ほぼ直鎖状のデンプン成分。らせんをつくり、ヨウ素で青色系に呈色する。","aliases":"amylose,直鎖"},
+{"category":"多糖類","term":"アミロペクチン","definition":"α-1,4結合の鎖とα-1,6結合の枝分かれを持つデンプン成分。","aliases":"amylopectin,分岐"},
+{"category":"多糖類","term":"セルロース","definition":"β-1,4-グリコシド結合でグルコースが直鎖状につながった多糖。鎖間の水素結合で丈夫な繊維をつくる。","aliases":"cellulose,木綿,綿"},
+{"category":"多糖類","term":"グリコーゲン","definition":"動物などの貯蔵多糖。α-グルコースの鎖がアミロペクチンより密に枝分かれしている。","aliases":"glycogen"},
+{"category":"多糖類","term":"ヨウ素デンプン反応","definition":"ヨウ素液を加えるとデンプンが青紫色などに呈色する反応。特にアミロースのらせん構造が関わる。","aliases":"ヨウ素反応,ヨード,呈色,青紫色"},
+{"category":"多糖類","term":"α-1,4-グリコシド結合","definition":"α-グルコースの1位と別の糖の4位を結ぶ結合。アミロースやアミロペクチンの主鎖に見られる。","aliases":"α1,4,アルファ,1-4"},
+{"category":"多糖類","term":"α-1,6-グリコシド結合","definition":"α-グルコースの1位と別の糖の6位を結ぶ結合。アミロペクチンやグリコーゲンの枝分かれに関わる。","aliases":"α1,6,アルファ,1-6"},
+{"category":"多糖類","term":"β-1,4-グリコシド結合","definition":"β-グルコースの1位と別の糖の4位を結ぶ結合。セルロースの主鎖をつくる。","aliases":"β1,4,ベータ,1-4"},
+{"category":"多糖類","term":"アミラーゼ","definition":"デンプンなどのα-1,4-グリコシド結合を切る酵素。デンプンの消化に関わる。","aliases":"amylase,酵素"},
+{"category":"多糖類","term":"セルラーゼ","definition":"セルロースのβ-1,4-グリコシド結合を切る酵素。ヒト自身は消化酵素として分泌しない。","aliases":"cellulase,酵素"},
+{"category":"アミノ酸・タンパク質","term":"アミノ酸","definition":"アミノ基とカルボキシ基を持つ化合物。タンパク質を構成する代表的なα-アミノ酸の構造は H₂N–CH(R)–COOH。","aliases":"αアミノ酸,amino acid"},
+{"category":"アミノ酸・タンパク質","term":"アミノ基","definition":"–NH₂。H⁺を受け取って –NH₃⁺ になりうる塩基性の官能基。","aliases":"NH2,アンモニウム基"},
+{"category":"アミノ酸・タンパク質","term":"カルボキシ基","definition":"–COOH。H⁺を放出して –COO⁻ になりうる酸性の官能基。","aliases":"COOH,カルボキシル基"},
+{"category":"アミノ酸・タンパク質","term":"双性イオン","definition":"同じ分子内に正電荷と負電荷を持つイオン。中性付近のグリシンは主に H₃N⁺–CH₂–COO⁻ として存在する。","aliases":"両性イオン,双極イオン,ツビッターイオン"},
+{"category":"アミノ酸・タンパク質","term":"等電点","definition":"アミノ酸などの平均の正味電荷が0になるpH。pHが等電点より低いと平均＋、高いと平均−になる。","aliases":"pI,等電,pH"},
+{"category":"アミノ酸・タンパク質","term":"電気泳動","definition":"電場によって荷電した粒子や分子が移動する現象。正なら陰極側へ、負なら陽極側へ向かう。","aliases":"泳動,陽極,陰極"},
+{"category":"アミノ酸・タンパク質","term":"不斉炭素原子","definition":"4種類の異なる原子・原子団が結合した炭素原子。グリシンのα炭素はHが2個あるため不斉炭素ではない。","aliases":"不斉炭素,キラル"},
+{"category":"アミノ酸・タンパク質","term":"光学異性体","definition":"互いに鏡像の関係にあり重ね合わせられない立体異性体（鏡像異性体）。","aliases":"鏡像異性体,エナンチオマー"},
+{"category":"アミノ酸・タンパク質","term":"グリシン","definition":"側鎖が H のアミノ酸。H₂N–CH₂–COOH。不斉炭素原子を持たない。","aliases":"glycine,Gly"},
+{"category":"アミノ酸・タンパク質","term":"アラニン","definition":"側鎖がメチル基 –CH₃ のアミノ酸。α炭素が不斉炭素である。","aliases":"alanine,Ala"},
+{"category":"アミノ酸・タンパク質","term":"グルタミン酸","definition":"側鎖にカルボキシ基を持つ酸性アミノ酸。","aliases":"glutamic acid,Glu"},
+{"category":"アミノ酸・タンパク質","term":"リシン","definition":"側鎖にアミノ基を持つ塩基性アミノ酸。","aliases":"リジン,lysine,Lys"},
+{"category":"アミノ酸・タンパク質","term":"システイン","definition":"側鎖に –SH（チオール基）を持つアミノ酸。酸化でジスルフィド結合を形成しうる。","aliases":"cysteine,Cys,SH"},
+{"category":"アミノ酸・タンパク質","term":"チロシン","definition":"側鎖にフェノール性の芳香族環を持つアミノ酸。キサントプロテイン反応で呈色する。","aliases":"tyrosine,Tyr"},
+{"category":"アミノ酸・タンパク質","term":"ペプチド結合","definition":"アミノ酸のカルボキシ基とアミノ基からできる –CO–NH– 結合。アミド結合の一種。","aliases":"ペプチド,アミド,CO–NH"},
+{"category":"アミノ酸・タンパク質","term":"ジペプチド・トリペプチド","definition":"アミノ酸2残基・3残基からなるペプチド。直鎖ならペプチド結合はそれぞれ1個・2個。","aliases":"ジペプチド,トリペプチド,テトラペプチド"},
+{"category":"アミノ酸・タンパク質","term":"タンパク質","definition":"多数のアミノ酸がペプチド結合でつながった生体高分子。特有の立体構造をとる。","aliases":"たんぱく質,蛋白質,protein"},
+{"category":"アミノ酸・タンパク質","term":"一次構造","definition":"タンパク質のアミノ酸の配列順序。通常の熱変性では保たれる。","aliases":"1次構造,アミノ酸配列"},
+{"category":"アミノ酸・タンパク質","term":"二次構造","definition":"ポリペプチド鎖の局所的な規則構造。αヘリックスやβシートなど。主鎖間の水素結合が関わる。","aliases":"2次構造,αヘリックス,βシート"},
+{"category":"アミノ酸・タンパク質","term":"三次構造・四次構造","definition":"三次構造は1本のポリペプチド鎖全体の立体構造、四次構造は複数の鎖の集合構造。","aliases":"3次構造,4次構造,高次構造"},
+{"category":"アミノ酸・タンパク質","term":"ジスルフィド結合","definition":"システインの –SH 基どうしが酸化されて生じる –S–S– 結合。タンパク質の立体構造の安定化に関わる。","aliases":"S-S,SS結合,硫黄"},
+{"category":"アミノ酸・タンパク質","term":"ビウレット反応","definition":"アルカリ性でCu²⁺が複数のペプチド結合と錯体をつくり紫色系に呈色する反応。タンパク質などの検出に用いる。","aliases":"ビュレット反応,ビウレット,紫色"},
+{"category":"アミノ酸・タンパク質","term":"ニンヒドリン反応","definition":"アミノ酸の検出反応。グリシンなど多くのα-アミノ酸は青紫色に呈色する（プロリンなど例外もある）。","aliases":"ニンヒドリン,青紫"},
+{"category":"アミノ酸・タンパク質","term":"キサントプロテイン反応","definition":"チロシンなどの芳香族側鎖を含むタンパク質を検出する反応。ニトロ化により黄色系に呈色する。","aliases":"キサントプロテイン,黄色,ニトロ化"},
+{"category":"アミノ酸・タンパク質","term":"変性","definition":"熱やpHの変化などでタンパク質の立体構造が変わる現象。通常はペプチド結合そのものは切れない。","aliases":"熱変性,凝固"},
+{"category":"アミノ酸・タンパク質","term":"塩析","definition":"タンパク質溶液などに多量の電解質を加え、溶解性を低下させ析出させる現象。必ずしも変性を伴わない。","aliases":"硫酸アンモニウム,親水コロイド"},
+{"category":"アミノ酸・タンパク質","term":"酵素","definition":"化学反応を促進する生体触媒。多くはタンパク質で、特定の基質に作用する。","aliases":"触媒,基質特異性"},
+{"category":"重合・合成高分子","term":"高分子・ポリマー","definition":"多数の原子が結合してできた大きな分子。重合体は多数の単量体に由来する単位がつながっている。","aliases":"高分子化合物,重合体,polymer"},
+{"category":"重合・合成高分子","term":"単量体・モノマー","definition":"重合して高分子を形成する低分子化合物。例えばエチレンはポリエチレンの単量体。","aliases":"monomer,単量体"},
+{"category":"重合・合成高分子","term":"繰り返し単位","definition":"高分子鎖の構造に繰り返し現れる最小の構造単位。単量体と同じ組成とは限らない。","aliases":"反復単位,構成単位"},
+{"category":"重合・合成高分子","term":"重合","definition":"多数の単量体が結合して高分子になる反応の総称。","aliases":"重合反応"},
+{"category":"重合・合成高分子","term":"付加重合","definition":"ビニル系単量体などが二重結合を開いて連結する重合。通常、水などの小分子は脱離しない。","aliases":"付加,ビニル"},
+{"category":"重合・合成高分子","term":"縮合重合","definition":"官能基どうしが反応し、水などの小分子を脱離しながら高分子を形成する重合。","aliases":"縮合,脱水縮合"},
+{"category":"重合・合成高分子","term":"開環重合","definition":"環状単量体の環が開いて連結する重合。ε-カプロラクタムからナイロン6を得る方法など。","aliases":"開環,カプロラクタム"},
+{"category":"重合・合成高分子","term":"共重合","definition":"2種類以上の単量体を使う重合。スチレン・ブタジエンゴム（SBR）など。","aliases":"共重合体,コポリマー"},
+{"category":"重合・合成高分子","term":"加水分解","definition":"水が反応して化学結合を切る反応。エステル、ペプチド、グリコシド結合などが対象になる。","aliases":"加水,水"},
+{"category":"重合・合成高分子","term":"けん化","definition":"エステルを塩基性条件で加水分解する反応。ポリ酢酸ビニルからポリビニルアルコールを得るためにも使われる。","aliases":"鹸化,ケン化,エステル加水分解"},
+{"category":"重合・合成高分子","term":"エステル結合","definition":"–CO–O–。カルボン酸とアルコールの縮合で形成される。PETなどのポリエステルに含まれる。","aliases":"エステル,COO"},
+{"category":"重合・合成高分子","term":"アミド結合","definition":"–CO–NH– などの構造を持つ結合。ナイロンの主鎖やペプチド結合に見られる。","aliases":"アミド,CONH"},
+{"category":"重合・合成高分子","term":"ヒドロキシ基","definition":"–OH。アルコール、糖などに見られる官能基。","aliases":"水酸基,OH"},
+{"category":"重合・合成高分子","term":"ニトリル基","definition":"–C≡N。ポリアクリロニトリルなどの側鎖に含まれる。","aliases":"シアノ基,CN"},
+{"category":"重合・合成高分子","term":"ポリエチレン（PE）","definition":"エチレン CH₂=CH₂ の付加重合体。繰り返し単位は –CH₂–CH₂–。熱可塑性樹脂。","aliases":"PE,ポリエチレン,エチレン,ethylene"},
+{"category":"重合・合成高分子","term":"ポリプロピレン（PP）","definition":"プロピレン CH₂=CH–CH₃ の付加重合体。側鎖はメチル基 –CH₃。","aliases":"PP,プロピレン,propylene"},
+{"category":"重合・合成高分子","term":"ポリ塩化ビニル（PVC）","definition":"塩化ビニル CH₂=CHCl の付加重合体。繰り返し単位は –CH₂–CHCl–。","aliases":"PVC,塩ビ,塩化ビニル"},
+{"category":"重合・合成高分子","term":"ポリスチレン（PS）","definition":"スチレン CH₂=CH–C₆H₅ の付加重合体。側鎖にベンゼン環を持つ。","aliases":"PS,スチレン,styrene"},
+{"category":"重合・合成高分子","term":"ポリアクリロニトリル（PAN）","definition":"アクリロニトリル CH₂=CH–CN の付加重合体。アクリル繊維の原料に用いる。","aliases":"PAN,アクリロニトリル"},
+{"category":"重合・合成高分子","term":"ポリテトラフルオロエチレン（PTFE）","definition":"テトラフルオロエチレン CF₂=CF₂ の付加重合体。単位は –CF₂–CF₂–。","aliases":"PTFE,フッ素樹脂,テトラフルオロエチレン"},
+{"category":"重合・合成高分子","term":"ポリ酢酸ビニル（PVAc）","definition":"酢酸ビニル CH₂=CH–OCOCH₃ の付加重合体。けん化で側鎖が –OH となる。","aliases":"PVAc,酢酸ビニル"},
+{"category":"重合・合成高分子","term":"ポリビニルアルコール（PVA）","definition":"通常はポリ酢酸ビニルのけん化で得られる高分子。繰り返し単位は –CH₂–CH(OH)–。","aliases":"PVA,PVOH,ビニルアルコール"},
+{"category":"重合・合成高分子","term":"ポリメタクリル酸メチル（PMMA）","definition":"メタクリル酸メチルの付加重合体。透明なアクリル樹脂として用いられる。","aliases":"PMMA,メタクリル酸メチル,アクリル樹脂"},
+{"category":"重合・合成高分子","term":"ナイロン6","definition":"ε-カプロラクタムの開環重合などで得られるポリアミド。主鎖に –CO–NH– 結合を持つ。","aliases":"ナイロン６,カプロラクタム"},
+{"category":"重合・合成高分子","term":"ナイロン66","definition":"ヘキサメチレンジアミンとアジピン酸の縮合重合で得られるポリアミド。原料はそれぞれ炭素数6。","aliases":"ナイロン６６,ナイロン6,6,ヘキサメチレンジアミン,アジピン酸"},
+{"category":"重合・合成高分子","term":"ポリエチレンテレフタラート（PET）","definition":"エチレングリコールとテレフタル酸から得られる代表的なポリエステル。","aliases":"PET,ペット,エチレングリコール,テレフタル酸"},
+{"category":"重合・合成高分子","term":"アジピン酸","definition":"HOOC–(CH₂)₄–COOH。カルボキシ基を2個持つ。ナイロン66の原料。","aliases":"adipic acid,ジカルボン酸"},
+{"category":"重合・合成高分子","term":"ヘキサメチレンジアミン","definition":"H₂N–(CH₂)₆–NH₂。アミノ基を2個持つ。ナイロン66の原料。","aliases":"ジアミン"},
+{"category":"重合・合成高分子","term":"エチレングリコール","definition":"HO–CH₂–CH₂–OH。ヒドロキシ基を2個持つ。PETの原料。","aliases":"ジオール"},
+{"category":"重合・合成高分子","term":"テレフタル酸","definition":"ベンゼン環のパラ位にカルボキシ基を2個持つ化合物。PETの原料。","aliases":"ジカルボン酸,パラ"},
+{"category":"重合・合成高分子","term":"アラミド","definition":"芳香族環を含むポリアミド。高強度・耐熱性の繊維などに用いられる。","aliases":"芳香族ポリアミド"},
+{"category":"樹脂・ゴム・繊維","term":"熱可塑性樹脂","definition":"加熱すると軟化し、冷却すると固まる成形可能な樹脂。PE、PP、PVCなど。","aliases":"熱可塑性,可塑性,プラスチック"},
+{"category":"樹脂・ゴム・繊維","term":"熱硬化性樹脂","definition":"硬化時に三次元の架橋構造を形成し、硬化後は加熱しても再溶融しにくい樹脂。","aliases":"熱硬化性,熱硬化,プラスチック"},
+{"category":"樹脂・ゴム・繊維","term":"フェノール樹脂","definition":"フェノールとホルムアルデヒドから得られる代表的な熱硬化性樹脂。","aliases":"ベークライト,フェノール,ホルムアルデヒド"},
+{"category":"樹脂・ゴム・繊維","term":"尿素樹脂","definition":"尿素とホルムアルデヒドから得られる熱硬化性樹脂。","aliases":"ユリア樹脂,尿素"},
+{"category":"樹脂・ゴム・繊維","term":"メラミン樹脂","definition":"メラミンとホルムアルデヒドから得られる熱硬化性樹脂。","aliases":"メラミン"},
+{"category":"樹脂・ゴム・繊維","term":"架橋","definition":"高分子鎖どうしを結合でつなぐこと。ゴムの加硫や熱硬化性樹脂の網目構造に関係する。","aliases":"三次元網目,網目構造,架橋構造"},
+{"category":"樹脂・ゴム・繊維","term":"天然ゴム","definition":"主成分はシス-1,4-ポリイソプレン。加硫によって弾性や耐久性を改良できる。","aliases":"ポリイソプレン,シス,ゴム"},
+{"category":"樹脂・ゴム・繊維","term":"イソプレン","definition":"CH₂=C(CH₃)–CH=CH₂。天然ゴムの主成分であるポリイソプレンの単量体。","aliases":"isoprene"},
+{"category":"樹脂・ゴム・繊維","term":"加硫","definition":"ゴムの高分子鎖間に硫黄による架橋をつくり、弾性・耐久性を改良する処理。","aliases":"硫黄,硫黄架橋,加硫ゴム"},
+{"category":"樹脂・ゴム・繊維","term":"スチレン・ブタジエンゴム（SBR）","definition":"スチレンとブタジエンの共重合による代表的な合成ゴム。","aliases":"SBR,ブタジエン,合成ゴム"},
+{"category":"樹脂・ゴム・繊維","term":"天然繊維","definition":"自然界由来の繊維。木綿はセルロース、絹や羊毛はタンパク質が主成分。","aliases":"木綿,絹,羊毛"},
+{"category":"樹脂・ゴム・繊維","term":"再生繊維・レーヨン","definition":"セルロースなど天然高分子を溶解可能な形に処理し、再生して繊維にしたもの。レーヨンはセルロース。","aliases":"再生繊維,レーヨン,rayon"},
+{"category":"樹脂・ゴム・繊維","term":"半合成繊維・アセテート","definition":"天然高分子を化学修飾して得る繊維。アセテートはセルロースのヒドロキシ基を酢酸エステル化したもの。","aliases":"半合成繊維,アセテート,acetate"},
+{"category":"樹脂・ゴム・繊維","term":"合成繊維","definition":"化学合成した高分子から作る繊維。ナイロン、PET系ポリエステル、アクリル繊維など。","aliases":"化学繊維"},
+{"category":"樹脂・ゴム・繊維","term":"結晶化度","definition":"高分子内で鎖が規則的に配列した領域の割合。密度や強度などの物性に影響する。","aliases":"結晶性,結晶"},
+{"category":"樹脂・ゴム・繊維","term":"水素結合","definition":"電気陰性度の大きい原子に結合したHと、別の電気陰性度の大きい原子との間に働く相互作用。セルロース鎖間やDNA塩基対などで重要。","aliases":"H結合,水素"},
+{"category":"核酸","term":"DNA","definition":"デオキシリボ核酸。糖はデオキシリボース、塩基はA・T・G・C。通常は相補的な2本鎖を形成する。","aliases":"デオキシリボ核酸,核酸,デオキシリボース"},
+{"category":"核酸","term":"RNA","definition":"リボ核酸。糖はリボース、標準的な塩基はA・U・G・C。","aliases":"リボ核酸,核酸,リボース"},
+{"category":"核酸","term":"ヌクレオチド","definition":"糖・塩基・リン酸を構成成分とする核酸の基本単位。","aliases":"nucleotide,核酸"},
+{"category":"核酸","term":"ヌクレオシド","definition":"糖と塩基が結合した化合物。リン酸が加わるとヌクレオチドになる。","aliases":"nucleoside"},
+{"category":"核酸","term":"相補的塩基対","definition":"DNAではA–TとG–C、RNAでは典型的にA–UとG–Cが対応する。","aliases":"塩基対,相補性,アデニン,チミン,グアニン,シトシン,ウラシル"},
+{"category":"核酸","term":"ホスホジエステル結合","definition":"糖どうしをリン酸を介して連結する共有結合。DNAやRNAの主鎖をつくる。","aliases":"リン酸ジエステル,リン酸,主鎖"},
+{"category":"計算","term":"重合度","definition":"1本の高分子鎖に含まれる繰り返し単位の数。末端の影響を無視できれば分子量÷繰り返し単位の式量。","aliases":"数平均重合度,分子量"},
+{"category":"計算","term":"分子量・式量","definition":"構成原子の相対原子質量の合計。計算ではモル質量（g/mol）の数値と対応する。","aliases":"分子量,式量,相対分子質量"},
+{"category":"計算","term":"数平均分子量","definition":"各分子量を分子の個数で重み付けした平均。一般的な合成高分子には分子量の分布がある。","aliases":"平均分子量,分子量分布"},
+{"category":"計算","term":"物質量（mol）","definition":"粒子の数を表す量。モル質量が分かれば、質量(g)÷モル質量(g/mol)で求められる。","aliases":"モル,mol,モル質量"},
+{"category":"計算","term":"末端基","definition":"高分子鎖の端にある原子団。鎖が十分長ければ分子量計算での寄与を無視できる場合がある。","aliases":"末端,鎖末端"}
+];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s)), main=$('#main');
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const h=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIP_MS=10000;
+let settings={count:20,limit:8,practiceCount:15,practiceLimit:0,kind:"rapid"};let records=[],storageOK=true;const storeKey="polymer-ninja-v1";
+try{const saved=JSON.parse(localStorage.getItem(storeKey)||'{}');if([15,20,30].includes(saved.settings?.count))settings.count=saved.settings.count;if([5,8,15,0].includes(saved.settings?.limit))settings.limit=saved.settings.limit;if([10,15,20,30].includes(saved.settings?.practiceCount))settings.practiceCount=saved.settings.practiceCount;if([30,60,0].includes(saved.settings?.practiceLimit))settings.practiceLimit=saved.settings.practiceLimit;if(["rapid","practice"].includes(saved.settings?.kind))settings.kind=saved.settings.kind;if(Array.isArray(saved.records))records=saved.records.filter(r=>r&&Array.isArray(r.answers)&&r.answers.every(a=>getQ(a.id)&&typeof a.correct==='boolean'&&Number.isFinite(a.ms)));}catch{storageOK=false}
+function persist(){try{localStorage.setItem(storeKey,JSON.stringify({settings,records}))}catch{storageOK=false}}
+let state="home",game=null,frame=0,deadline=Infinity,startAt=0,paused=false,pauseAt=0,phaseDuration=0,lastRecord=null,tipNow=null,historyFilter="all";
+function stopClock(){cancelAnimationFrame(frame);frame=0;deadline=Infinity}
+function nav(which){$('#homeNav').classList.toggle('active',which==='home');$('#histNav').classList.toggle('active',which==='history')}
+function makePool(count){ // Topic coverage, nearly equal true/false counts, no duplicate questions.
+ const bins=raw.map((_,k)=>shuffle(questions.filter(q=>q.k===k)));
+ const order=shuffle(raw.map((_,i)=>i));const selected=[];
+ for(let i=0;i<count;i++){let k=order[i%order.length],want=i%2===0;let idx=bins[k].findIndex(q=>q.truth===want);if(idx<0)idx=0;selected.push(bins[k].splice(idx,1)[0])}
+ // Shuffle while avoiding overly long runs where possible.
+ const a=shuffle(selected.filter(q=>q.truth)),b=shuffle(selected.filter(q=>!q.truth));let result=[],prev=null,run=0;
+ while(a.length||b.length){let choose=a.length&&(!b.length||Math.random()<a.length/(a.length+b.length));if(a.length&&b.length&&run>=3)choose=!prev;let q=(choose?a:b).pop();if(q.truth===prev)run++;else{prev=q.truth;run=1}result.push(q)}
+ return result;
+}
+function makePracticePool(count){
+ const bins=raw.map((_,k)=>shuffle(practiceQuestions.filter(q=>q.k===k)));
+ const order=shuffle(raw.map((_,i)=>i));let result=[];
+ while(result.length<count&&bins.some(b=>b.length)){
+  for(const k of order){if(bins[k].length&&result.length<count)result.push(bins[k].pop())}
+ }
+ return shuffle(result)
+}
+function renderHome(){stopClock();state='home';game=null;nav('home');let prac=settings.kind==='practice',n=prac?settings.practiceCount:settings.count,t=prac?settings.practiceLimit:settings.limit;
+ main.innerHTML='<section class="panel start"><h2 class="title">高分子の知識を鍛えよう</h2><div class="mode-select" aria-label="出題モード"><button data-kind="rapid" class="'+(!prac?'active':'')+'" aria-pressed="'+(!prac)+'">瞬発クイズ<small>100問から○×を素早く判断</small></button><button data-kind="practice" class="'+(prac?'active':'')+'" aria-pressed="'+prac+'">じっくり実戦<small>40問から選択式・実験考察</small></button></div><p class="sub">'+(prac?'複数の知識を組み合わせる本番形式のオリジナル問題。構造式、実験の考察、表・グラフの読み取り、基本計算などに挑戦します。':'100問の短い文章からランダム出題。○×を選ぶと自動で次へ進み、5問ごとにTIPSで知識を補強します。')+'</p><div class="setting"><label>1プレイの問題数</label><div class="seg">'+(prac?[10,15,20,30]:[15,20,30]).map(v=>'<button data-count="'+v+'" class="'+(n===v?'active':'')+'" aria-pressed="'+(n===v)+'"><strong>'+v+'</strong> 問</button>').join('')+'</div></div><div class="setting"><label>1問の制限時間</label><div class="seg">'+(prac?[[60,'標準'],[30,'速答'],[0,'制限なし']]:[[15,'練習'],[8,'標準'],[5,'高速'],[0,'制限なし']]).map(([v,l])=>'<button data-limit="'+v+'" class="'+(t===v?'active':'')+'" aria-pressed="'+(t===v)+'"><strong>'+(v?v+'秒':'∞')+'</strong><small>'+l+'</small></button>').join('')+'</div></div><div class="setting"><button id="start" class="btn primary">スタート　▶</button></div><div class="controls">'+(prac?'<span class="key">1〜5</span> 選択肢で回答　　<span class="key">Space / Enter</span> 次の問題':'<span class="key">← / 1 / O</span> ○ 正しい　　<span class="key">→ / 2 / X</span> × 誤り')+'</div><p class="small" style="text-align:center;margin:9px 0 0">'+(prac?'回答後は解説を読んで自分のペースで次へ。TIPSは5問ごとに10秒（Spaceでスキップ）。':'正解後0.6秒・誤答後2秒で自動進行。TIPSは10秒間（Spaceでスキップ）。')+'　用語辞典：Dキー（時間停止）</p></section>';
+ $$('[data-kind]').forEach(b=>b.onclick=()=>{settings.kind=b.dataset.kind;persist();renderHome()});
+ $$('[data-count]').forEach(b=>b.onclick=()=>{settings[prac?'practiceCount':'count']=Number(b.dataset.count);persist();renderHome()});
+ $$('[data-limit]').forEach(b=>b.onclick=()=>{settings[prac?'practiceLimit':'limit']=Number(b.dataset.limit);persist();renderHome()});
+ $('#start').onclick=()=>startGame(prac?makePracticePool(n):makePool(n),t,'通常',settings.kind);
+}
+function startGame(items,limit,mode,kind=items[0]?.kind==='practice'?'practice':'rapid'){if(!items.length)return;stopClock();paused=false;$('#pause').classList.add('item-hidden');game={items:[...items],kind,limit,mode,pos:0,answers:[],usedTips:[],streak:0,best:0,started:new Date().toISOString()};settings.kind=kind;nav('home');renderQuestion()}
+function progress(){return game.items.map((q,i)=>'<i class="'+(i<game.answers.length?(game.answers[i].correct?'good':'bad'):i===game.pos?'current':'')+'"></i>').join('')}
+function renderQuestion(){if(game.kind==='practice'){renderPracticeQuestion();return}stopClock();state='question';let q=game.items[game.pos];main.innerHTML='<section class="panel play"><div class="hud"><div class="number">'+(game.pos+1)+' <small>/ '+game.items.length+' 問</small></div><div class="streak">'+(game.streak?game.streak+'連続正解':'')+'</div><div class="score">'+game.answers.filter(a=>a.correct).length+' <small style="font-size:13px;color:var(--muted)">正解</small></div></div><div class="progress" aria-hidden="true">'+progress()+'</div><div id="clock" class="clock"><div class="track"><div id="fill" class="fill"></div></div><strong id="seconds">'+(game.limit?game.limit.toFixed(1)+' 秒':'∞')+'</strong></div><div class="qarea"><div class="statement">'+h(q.q)+'</div></div><div class="answers"><button class="answer" data-value="1"><span class="mark" aria-hidden="true">○</span><span>正しい</span><span class="key">1 / ←</span></button><button class="answer" data-value="0"><span class="mark" aria-hidden="true">×</span><span>誤り</span><span class="key">2 / →</span></button></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><div class="playfoot"><span class="small">1 / O / ←：○　2 / X / →：×</span><button class="btn" id="pauseBtn">一時停止</button></div></section>';
+ $$('[data-value]').forEach(b=>b.onclick=()=>answer(b.dataset.value==='1'));$('#pauseBtn').onclick=pauseGame;
+ startAt=performance.now();setClock(game.limit?game.limit*1000:Infinity)
+}
+function evidenceHTML(q){
+ let out='';
+ if(q.statements)out+='<ul class="practice-list">'+q.statements.map(t=>'<li>'+h(t)+'</li>').join('')+'</ul>';
+ if(q.graph?.type==='charge'){
+   let g=q.graph;out+='<div class="charge-graph" role="img" aria-label="'+h(g.caption+'：'+g.points.map(([x,y])=>'pH '+x+'、電荷 '+y).join('；'))+'"><div class="charge-caption">'+h(g.caption)+'</div><div class="charge-plot"><div class="charge-axis"><span>＋1</span><span>0</span><span>−1</span></div><div class="charge-bars">'+g.points.map(([x,y])=>'<div class="charge-bar"><i class="'+(y<0?'negative':y===0?'zero':'')+'" style="'+(y===0?'':(y>0?'bottom:50%':'top:50%')+';height:'+Math.abs(y)*50+'%')+'"></i></div>').join('')+'</div></div><div class="charge-ticks">'+g.points.map(([x])=>'<span>'+x+'</span>').join('')+'</div><div class="charge-x">pH</div></div>';
+ }
+ if(q.table)out+='<div class="datawrap"><table class="exam-table"><thead><tr>'+q.table[0].map(t=>'<th scope="col">'+h(t)+'</th>').join('')+'</tr></thead><tbody>'+q.table.slice(1).map(row=>'<tr>'+row.map(t=>'<td>'+h(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ return out
+}
+function renderPracticeQuestion(){stopClock();state='question';let q=game.items[game.pos];game.order=shuffle(q.choices.map((_,i)=>i));
+ main.innerHTML='<section class="panel practice"><div class="hud"><div class="number">'+(game.pos+1)+' <small>/ '+game.items.length+' 問</small></div><div class="streak">'+(game.streak?game.streak+'連続正解':'じっくり実戦')+'</div><div class="score">'+game.answers.filter(a=>a.correct).length+' <small style="font-size:13px;color:var(--muted)">正解</small></div></div><div class="progress" aria-hidden="true">'+progress()+'</div><div id="clock" class="clock"><div class="track"><div id="fill" class="fill"></div></div><strong id="seconds">'+(game.limit?game.limit.toFixed(1)+' 秒':'∞')+'</strong></div><div class="practice-content"><div class="practice-stem"><span class="format">'+h(q.format)+'</span><p class="practice-q">'+h(q.q)+'</p>'+(q.statements||q.table||q.graph?'<div class="practice-data">'+evidenceHTML(q)+'</div>':'')+'<div id="practiceFeedback" class="practice-feedback item-hidden" role="status" aria-live="polite"></div></div><div><div class="practice-options">'+game.order.map((v,i)=>'<button type="button" class="practice-option" data-choice="'+v+'"><span class="n">'+(i+1)+'</span><span>'+h(q.choices[v])+'</span></button>').join('')+'</div><button id="practiceNext" class="btn primary practice-next item-hidden">次の問題へ　▶</button><div class="practice-footer"><span class="small">1〜'+q.choices.length+'：回答　/　Space：次へ</span><button class="btn" id="pauseBtn">一時停止</button></div></div></div></section>';
+ $$('[data-choice]').forEach(b=>b.onclick=()=>answer(Number(b.dataset.choice)));$('#pauseBtn').onclick=pauseGame;$('#practiceNext').onclick=()=>{if(state==='feedback'&&!paused)advance()};startAt=performance.now();setClock(game.limit?game.limit*1000:Infinity);
+}
+function answerPractice(value){if(state!=='question'||paused)return;let q=game.items[game.pos],at=performance.now();if(value!==null&&!q.choices[value])return;if(value!==null&&at>=deadline)value=null;let ms=value===null&&game.limit?game.limit*1000:Math.min(at-startAt,game.limit?game.limit*1000:Infinity);let correct=value===q.correct;
+ game.answers.push({id:q.id,value,correct,ms:Math.max(0,Math.round(ms))});game.streak=correct?game.streak+1:0;game.best=Math.max(game.best,game.streak);stopClock();state='feedback';
+ $('.hud .score').innerHTML=game.answers.filter(a=>a.correct).length+' <small style="font-size:13px;color:var(--muted)">正解</small>';$('.progress').innerHTML=progress();$('.streak').textContent=game.streak?game.streak+'連続正解':'じっくり実戦';
+ $$('[data-choice]').forEach(b=>{let v=Number(b.dataset.choice);b.disabled=true;if(v===q.correct)b.classList.add('right');if(v===value&&!correct)b.classList.add('wrong')});let f=$('#practiceFeedback');f.className='practice-feedback '+(correct?'good':'bad');f.innerHTML='<b>'+(correct?'○ 正解！':value===null?'時間切れ':'× 不正解')+'</b><p><strong>正解：'+(game.order.indexOf(q.correct)+1)+'　</strong>'+h(q.choices[q.correct])+'</p><p>'+h(q.explain)+'</p>';$('#practiceNext').classList.remove('item-hidden');$('#practiceNext').textContent=game.pos+1===game.items.length?'結果を見る　▶':'次の問題へ　▶';
+}
+function setClock(ms){cancelAnimationFrame(frame);phaseDuration=ms;deadline=Number.isFinite(ms)?performance.now()+ms:Infinity;if(Number.isFinite(ms))frame=requestAnimationFrame(tick)}
+function tick(now){if(paused)return;const remain=Math.max(0,deadline-now);if(state==='question'){if($('#seconds'))$('#seconds').textContent=(Math.ceil(remain/100)/10).toFixed(1)+' 秒';if($('#fill'))$('#fill').style.width=(remain/phaseDuration*100)+'%';$('#clock')?.classList.toggle('urgent',remain<2500);}else if(state==='tip'){if($('#tipFill'))$('#tipFill').style.width=(remain/phaseDuration*100)+'%';if($('#tipSeconds'))$('#tipSeconds').textContent=Math.ceil(remain/1000)+'秒後に再開'}
+ if(remain<=0){if(state==='question')answer(null);else if(state==='feedback')advance();else if(state==='tip')endTip();return;}frame=requestAnimationFrame(tick)
+}
+function answer(value){if(game?.kind==='practice'){answerPractice(value);return}if(state!=='question'||paused)return;const q=game.items[game.pos],at=performance.now();if(value!==null&&at>=deadline)value=null;let ms=at-startAt;if(value===null&&game.limit)ms=game.limit*1000;else if(game.limit)ms=Math.min(ms,game.limit*1000);
+ const correct=value===q.truth;game.answers.push({id:q.id,value,correct,ms:Math.max(0,Math.round(ms))});game.streak=correct?game.streak+1:0;game.best=Math.max(game.best,game.streak);stopClock();state='feedback';
+ $('.hud .score').innerHTML=game.answers.filter(a=>a.correct).length+' <small style="font-size:13px;color:var(--muted)">正解</small>';$('.progress').innerHTML=progress();$('.streak').textContent=game.streak?game.streak+'連続正解':'';
+ $$('[data-value]').forEach(b=>{const v=b.dataset.value==='1';b.disabled=true;if(v===q.truth)b.classList.add('right');if(v===value&&!correct)b.classList.add('wrong')});
+ const f=$('#feedback');f.className='feedback show '+(correct?'good':'bad');f.innerHTML='<strong>'+(correct?'○ 正解！':value===null?'時間切れ':'× 不正解')+'</strong><p>'+(correct?h(q.explain):'<b>正解：'+(q.truth?'○':'×')+'</b>　'+h(q.explain))+'</p>';
+ // Short feedback while preserving the full explanation for review after play.
+ setClock(correct?600:2000)
+}
+function advance(){stopClock();if(!game)return;if(game.answers.length>=game.items.length){finish();return}if(game.answers.length%5===0){renderTip();return}game.pos++;renderQuestion()}
+function chooseTip(){const recent=game.answers.slice(-5).filter(a=>!a.correct);const counts=new Map();for(const a of recent){let k=getQ(a.id).k;counts.set(k,(counts.get(k)||0)+1)}let order=[...counts.entries()].sort((a,b)=>b[1]-a[1]).map(a=>a[0]);let pool=tips.filter((t,i)=>!game.usedTips.includes(i));let chosen;for(const k of order){let match=pool.filter(t=>t.cat===k);if(match.length){chosen=shuffle(match)[0];break}}if(!chosen)chosen=shuffle(pool.length?pool:tips)[0];game.usedTips.push(tips.indexOf(chosen));return chosen}
+
+function mascotHTML(){
+ const ninjas=[1,2,3].map(i=>'<div class="ninja n'+i+'"><div class="ninja-shadow"></div><i class="ninja-arm left"></i><i class="ninja-arm right"></i><i class="ninja-leg left"></i><i class="ninja-leg right"></i><div class="ninja-body"><i class="ninja-belt"></i></div><div class="ninja-head"><i class="ninja-band"></i><div class="ninja-face"><i class="ninja-eye left"></i><i class="ninja-eye right"></i></div></div></div>').join('');
+ return '<div class="mascot-stage" role="img" aria-label="高分身の術で3人に分身する忍者ポリ丸"><div class="ninja-banner">忍法！ 高分身の術</div><div class="ninja-spark s1" aria-hidden="true">✦</div><div class="ninja-spark s2" aria-hidden="true">✦</div>'+ninjas+'<div class="mascot-name">忍者ポリ丸</div></div>';
+}
+function renderTip(){stopClock();state='tip';tipNow=chooseTip();let t=tipNow;main.innerHTML='<section class="panel tip"><div class="tip-topline"><p class="tip-tag">高分子 TIPS</p><span class="tip-break">ミニ知識タイム・回答不要</span></div><div class="tip-intro"><div class="tip-copy"><h2>'+h(t.title)+'</h2><p class="lead">'+h(t.sub)+'</p></div>'+mascotHTML()+'</div><div class="tipstatus" id="tipSeconds">'+(TIP_MS/1000)+'秒後に再開</div><div class="tipclock"><i id="tipFill"></i></div><button class="btn" id="skipTip">次の問題へ　<kbd class="key">Space</kbd></button></section>';
+ $('#skipTip').onclick=endTip;setClock(TIP_MS)
+}
+function endTip(){if(state!=='tip'||paused)return;stopClock();game.pos++;renderQuestion()}
+function pauseGame(){if(!['question','feedback','tip'].includes(state)||paused)return;paused=true;pauseAt=performance.now();cancelAnimationFrame(frame);$('#pause').classList.remove('item-hidden');$('#resume').focus()}
+function resumeGame(){if(!paused)return;let d=performance.now()-pauseAt;deadline+=d;startAt+=d;paused=false;$('#pause').classList.add('item-hidden');if(Number.isFinite(deadline))frame=requestAnimationFrame(tick)}
+function abortGame(){if(!confirm('現在のプレイを終了しますか？　未完了の成績は記録されません。'))return;paused=false;$('#pause').classList.add('item-hidden');renderHome()}
+
+const dict=$('#dictionary'), dictSearch=$('#dictSearch'), dictCategory=$('#dictCategory'), dictResults=$('#dictResults');
+const dictCategories=[...new Set(glossary.map(x=>x.category))];
+dictCategory.innerHTML='<option value="">すべての分野</option>'+dictCategories.map(c=>'<option value="'+h(c)+'">'+h(c)+'</option>').join('');
+let dictResumeGame=false, dictFocus=null;
+function normDict(input){return String(input).normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96))}
+function glossaryMatches(query,category=''){
+ const words=normDict(query).trim().split(/\s+/).filter(Boolean);
+ return glossary.filter(t=>!category||t.category===category).map((t,i)=>{
+   const term=normDict(t.term+' '+t.aliases),body=normDict(t.definition+' '+t.category);
+   if(!words.every(w=>term.includes(w)||body.includes(w)))return null;
+   const score=words.reduce((n,w)=>n+(normDict(t.term)===w?10:normDict(t.term).includes(w)?5:term.includes(w)?3:1),0);
+   return {t,score,i};
+ }).filter(Boolean).sort((a,b)=>b.score-a.score||a.i-b.i).map(x=>x.t);
+}
+function renderDictionary(){
+ let results=glossaryMatches(dictSearch.value,dictCategory.value);
+ $('#dictCount').textContent=results.length+'件 / '+glossary.length+'用語';
+ dictResults.innerHTML=results.length?results.map(t=>'<article class="dict-entry"><h3>'+h(t.term)+' <span class="dict-cat">'+h(t.category)+'</span></h3><p>'+h(t.definition)+'</p></article>').join(''):'<div class="dict-empty">該当する用語がありません。別名や短いキーワードで検索してみてください。</div>';
+ dictResults.scrollTop=0;
+}
+function openDictionary(){
+ if(dict.open)return;
+ dictFocus=document.activeElement;
+ dictResumeGame=['question','feedback','tip'].includes(state)&&!paused;
+ // Hold both the response timer and the intermission/feedback timer, without opening a separate pause screen.
+ if(dictResumeGame){paused=true;pauseAt=performance.now();cancelAnimationFrame(frame)}
+ $('#dictHelp').textContent=dictResumeGame?'調べている間、クイズの時間は停止しています。':'高分子化学の重要用語';
+ dictSearch.value='';dictCategory.value='';renderDictionary();
+ dict.showModal();dictSearch.focus();
+}
+function closeDictionary(){if(dict.open)dict.close()}
+function afterDictionaryClose(){
+ const shouldResume=dictResumeGame;dictResumeGame=false;
+ if(shouldResume){
+   if(document.hidden)$('#pause').classList.remove('item-hidden');
+   else resumeGame();
+ }
+ if(dictFocus&&dictFocus.isConnected)dictFocus.focus();
+ dictFocus=null;
+}
+$('#dictNav').onclick=openDictionary;
+$('#dictClose').onclick=closeDictionary;
+dictSearch.addEventListener('input',renderDictionary);
+dictCategory.addEventListener('change',renderDictionary);
+dict.addEventListener('close',afterDictionaryClose);
+dict.addEventListener('cancel',e=>{e.preventDefault();closeDictionary()});
+
+$('#resume').onclick=resumeGame;$('#abandon').onclick=abortGame;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
+function summary(answers){let correct=answers.filter(a=>a.correct).length,timeout=answers.filter(a=>a.value===null).length,answered=answers.filter(a=>a.value!==null),avg=answered.length?answered.reduce((s,a)=>s+a.ms,0)/answered.length/1000:null;return {correct,timeout,avg,total:answers.length}}
+function finish(){stopClock();let r={date:new Date().toISOString(),mode:game.mode,kind:game.kind,limit:game.limit,best:game.best,answers:game.answers};records.unshift(r);records=records.slice(0,100);lastRecord=r;persist();renderResult(r)}
+function statsHTML(r){let s=summary(r.answers);return '<div class="metrics"><div class="metric"><span>正解数</span><b>'+s.correct+' / '+s.total+'</b></div><div class="metric"><span>正答率</span><b>'+Math.round(s.correct/s.total*100)+'%</b></div><div class="metric"><span>平均回答時間</span><b>'+(s.avg===null?'—':s.avg.toFixed(1)+'秒')+'</b></div><div class="metric"><span>最大連続正解</span><b>'+r.best+'</b></div></div>'}
+function topicHTML(answers){return '<div class="topicgrid">'+raw.map(([t],k)=>{let a=answers.filter(x=>getQ(x.id).k===k);return a.length?'<div class="topic">'+h(t)+'<span>'+a.filter(x=>x.correct).length+' / '+a.length+'</span></div>':''}).join('')+'</div>'}
+function recordKind(r){return r.kind||(r.answers[0]&&getQ(r.answers[0].id).kind==='practice'?'practice':'rapid')}
+function recordMode(r){return (recordKind(r)==='practice'?'実戦':'瞬発')+(r.mode==='復習'?'・復習':'')}
+function displayAnswer(q,v){return v===null?'時間切れ':q.kind==='practice'?(q.choices[v]??'—'):v?'○':'×'}
+function correctAnswer(q){return q.kind==='practice'?q.choices[q.correct]:q.truth?'○':'×'}
+function renderResult(r){stopClock();state='result';nav('home');let s=summary(r.answers),wrong=r.answers.filter(a=>!a.correct),kind=recordKind(r),prac=kind==='practice';settings.kind=kind;
+ main.innerHTML='<section class="panel"><div class="row resulthead"><h2>プレイ結果</h2><span class="small">'+h(recordMode(r))+' · '+(r.limit?r.limit+'秒制限':'制限なし')+' · 時間切れ '+s.timeout+'問</span></div>'+(storageOK?'':'<p class="notice">このブラウザでは長期保存を利用できません。</p>')+statsHTML(r)+topicHTML(r.answers)+'<div class="actions">'+(wrong.length?'<button id="retry" class="btn primary">間違えた問題を再挑戦（'+wrong.length+'問）</button>':'<button id="again" class="btn primary">新しい問題で挑戦</button>')+'<button id="settings" class="btn">設定へ戻る</button></div>'+(wrong.length?'<div class="review"><h3 style="font-size:15px">間違えた問題の復習</h3>'+wrong.map(a=>{let q=getQ(a.id);return '<div class="reviewitem"><b>'+h(q.q)+'</b>'+(q.kind==='practice'&&(q.table||q.statements||q.graph)?'<div class="practice-review-data">'+evidenceHTML(q)+'</div>':'')+'<p>あなたの回答：'+h(displayAnswer(q,a.value))+'</p><p><span class="cor">正解：'+h(correctAnswer(q))+'</span></p><p>'+h(q.explain)+'</p></div>'}).join('')+'</div>':'<p style="color:var(--good)">全問正解！よくできました。</p>')+'</section>';
+ $('#settings').onclick=renderHome;if($('#retry'))$('#retry').onclick=()=>startGame(shuffle(wrong.map(a=>getQ(a.id))),r.limit,'復習',kind);if($('#again'))$('#again').onclick=()=>startGame(prac?makePracticePool(settings.practiceCount):makePool(settings.count),prac?settings.practiceLimit:settings.limit,'通常',kind)
+}
+function renderHistory(){stopClock();state='history';nav('history');let filtered=records.map((r,i)=>({r,i})).filter(({r})=>historyFilter==='all'||recordKind(r)===historyFilter),all=filtered.flatMap(({r})=>r.answers),total=all.length,s=summary(all);
+ main.innerHTML='<section class="panel"><div class="row"><h2 class="title">成績記録</h2><button id="clear" class="btn danger" '+(!records.length?'disabled':'')+'>履歴をリセット</button></div><div class="seg history-filter">'+[['all','全体'],['rapid','瞬発クイズ'],['practice','じっくり実戦']].map(([v,t])=>'<button data-hfilter="'+v+'" class="'+(historyFilter===v?'active':'')+'" aria-pressed="'+(historyFilter===v)+'">'+t+'</button>').join('')+'</div>'+(storageOK?'':'<p class="notice">長期保存は利用できません。現在の画面内にのみ記録します。</p>')+'<div class="metrics"><div class="metric"><span>プレイ回数</span><b>'+filtered.length+'</b></div><div class="metric"><span>累計問題数</span><b>'+total+'</b></div><div class="metric"><span>累計正答率</span><b>'+(total?Math.round(s.correct/total*100)+'%':'—')+'</b></div><div class="metric"><span>平均回答時間</span><b>'+(s.avg===null?'—':s.avg.toFixed(1)+'秒')+'</b></div></div>'+topicHTML(all)+(filtered.length?'<div class="history"><table><thead><tr><th>日時</th><th>モード</th><th>正解</th><th>平均</th><th>詳細</th></tr></thead><tbody>'+filtered.map(({r,i})=>{let s=summary(r.answers);return '<tr><td>'+h(new Date(r.date).toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</td><td>'+h(recordMode(r))+'</td><td>'+s.correct+'/'+s.total+'</td><td>'+(s.avg===null?'—':s.avg.toFixed(1)+'秒')+'</td><td><button class="btn" data-record="'+i+'" style="padding:5px 8px">見る</button></td></tr>'}).join('')+'</tbody></table></div>':'<p class="small">このモードのプレイを完了すると成績が記録されます。</p>')+'<p class="small">直近100回を、このブラウザ内に保存します。平均回答時間は回答した問題のみの平均です。</p></section>';
+ $('#clear').onclick=()=>{if(confirm('すべての成績記録をリセットしますか？')){records=[];persist();renderHistory()}};$$('[data-record]').forEach(b=>b.onclick=()=>renderResult(records[Number(b.dataset.record)]));$$('[data-hfilter]').forEach(b=>b.onclick=()=>{historyFilter=b.dataset.hfilter;renderHistory()});
+}
+function switchNav(which){if(['question','feedback','tip'].includes(state)){pauseGame();if(!confirm('プレイを中断して移動しますか？　未完了の成績は保存されません。')){resumeGame();return}paused=false;$('#pause').classList.add('item-hidden')}if(which==='home')renderHome();else renderHistory()}
+$('#homeNav').onclick=()=>switchNav('home');$('#histNav').onclick=()=>switchNav('history');
+document.addEventListener('keydown',e=>{if(dict.open||e.isComposing||e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;let key=e.key.toLowerCase();if(key==='d'&&!paused){e.preventDefault();openDictionary();return}if(paused){if(key===' '||key==='escape'){e.preventDefault();resumeGame()}return}
+ if(state==='question'){
+  if(game.kind==='practice'){
+   if(/^[1-5]$/.test(key)&&Number(key)<=game.order.length){e.preventDefault();answer(game.order[Number(key)-1])}
+   else if(key==='escape'||key===' '){e.preventDefault();pauseGame()}
+  }else if(['1','o','arrowleft','2','x','arrowright'].includes(key)){e.preventDefault();answer(['1','o','arrowleft'].includes(key))}else if(key===' '||key==='escape'){e.preventDefault();pauseGame()}
+ }else if(state==='tip'&&(key===' '||key==='enter')){e.preventDefault();endTip()}
+ else if(state==='feedback'){
+  if(key==='escape'){e.preventDefault();pauseGame()}else if(game.kind==='practice'&&(key===' '||key==='enter')){e.preventDefault();advance()}
+ }else if(state==='home'&&key==='enter'&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();$('#start').click()}
+});
+renderHome();
+</script></body></html>
