@@ -1,0 +1,551 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>化学命名観察室</title><style>
+:root{--ink:#18343d;--muted:#627882;--line:#d2e0e3;--paper:#fff;--bg:#edf3f3;--teal:#08776c;--good:#176a43;--bad:#ad303b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Yu Gothic","Meiryo",system-ui,sans-serif}button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:white;border:1px solid #a8bfc2;border-radius:8px;padding:9px 13px;font-weight:700}button:hover:not(:disabled){border-color:var(--teal);background:#e6f5f0}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e5a33b;outline-offset:2px}button:disabled{cursor:default;opacity:.65}button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}button.selected{background:#d6f0e7;border:2px solid var(--teal)}button.good{background:#d9f2e3;border:2px solid var(--good);color:var(--good);opacity:1}button.bad{background:#ffe4e5;border:2px solid var(--bad);color:var(--bad);opacity:1}button.small{padding:5px 9px;font-size:13px}input,select{border:1px solid #a8bfc2;background:white;border-radius:7px;padding:7px 8px;min-width:0}header{background:#153f47;color:white;padding:10px 18px}header .head{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}header h1{font-size:19px;margin:0;letter-spacing:.12em}header small{color:#b8d6d7}main{max-width:1100px;margin:0 auto;padding:12px;display:grid;gap:10px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}.muted{color:var(--muted);font-size:13px}.modegrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.mode{display:flex;flex-direction:column;text-align:left;gap:6px;padding:17px;min-height:145px;background:#f8fbfa;border:1px solid var(--line);border-radius:10px}.mode strong{font-size:20px}.tag{font-size:12px;color:var(--teal);letter-spacing:.06em}.settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.settings label{display:grid;gap:4px;font-size:13px;color:var(--muted)}h2,h3,p{margin:0 0 7px}h2{font-size:19px}h3{font-size:15px}.stats{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:14px}.stats b{font-size:19px;color:var(--teal)}.meter{height:5px;background:#e2e9ea;border-radius:9px;overflow:hidden}.meter div{height:100%;background:var(--teal);transition:width .15s}.quiz{display:grid;gap:10px}.prompt{min-height:95px;display:flex;justify-content:center;align-items:center;text-align:center;font-size:clamp(24px,4vw,39px);font-weight:700;line-height:1.3;padding:10px;overflow-wrap:anywhere}.prompt.property{font-size:clamp(20px,3vw,28px)}.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}.choice{min-height:56px;position:relative;text-align:center;font-size:clamp(16px,2.3vw,23px);padding:12px 25px}.key{position:absolute;left:8px;top:8px;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px}.feedback{border:1px solid var(--line);border-radius:9px;min-height:78px;padding:8px 12px;background:#f7faf9;display:grid;align-content:center}.feedback.ok{background:#e3f5e9;border-color:#70ae88;color:var(--good)}.feedback.ng{background:#fff0ef;border-color:#cf8e94;color:var(--bad)}.feedback .mark{font-size:24px;font-weight:800;line-height:1.15}.feedback p{margin:3px 0 0;font-size:14px;color:var(--ink)}.molecule{width:100%;display:block;max-height:146px;margin:auto;overflow:visible}.drawing{background:#f4f8f8;border:1px solid var(--line);border-radius:10px;padding:3px;min-height:110px}.slot{display:inline-flex;align-items:center;justify-content:center;border:1px dashed #7d9b9e;background:#f7fbfa;border-radius:7px;padding:6px 11px;min-height:38px;min-width:42px;margin:2px;white-space:nowrap}.slot.filled{border:1px solid var(--teal);background:#e0f2ec}.slotrow{text-align:center;font-size:22px;min-height:47px}.parts{display:grid;gap:5px}.part{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.partlabel{font-size:12px;color:var(--muted);min-width:82px}.part button{padding:5px 11px;font-size:14px}.editor{display:grid;gap:6px}.editor .line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.editor .line label{font-size:13px;color:var(--muted);min-width:80px}.editor button{padding:5px 9px}.editor select{padding:4px}.chips{display:flex;flex-wrap:wrap;gap:5px;min-height:29px}.chip{font-size:13px;padding:3px 8px!important}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:8px}.twocol>div{min-width:0}.result table,.history table{width:100%;border-collapse:collapse;font-size:13px}.result th,.result td,.history th,.history td{text-align:left;padding:5px 7px;border-bottom:1px solid var(--line)}.scroll{max-height:250px;overflow:auto}.hidden,[hidden]{display:none!important}.help{font-size:13px}.pill{border-radius:20px;padding:4px 9px;background:#eef5f4;font-size:12px;font-weight:700}.warn{color:var(--bad)}sub{font-size:.68em;vertical-align:-.23em}.chem{font-family:Arial,"Meiryo",sans-serif;letter-spacing:.035em}.compact{gap:5px}.footer{display:flex;align-items:center;justify-content:space-between;gap:8px}.footer button{min-width:100px}.titlebar{display:flex;justify-content:space-between;gap:7px;align-items:center}.progressLabel{font-size:13px;color:var(--muted)}@media(max-width:650px){main{padding:6px}.panel{padding:9px}.settings{grid-template-columns:1fr 1fr}.modegrid{grid-template-columns:1fr}.mode{min-height:0;padding:11px}.mode strong{font-size:17px}.choice{padding:10px 15px;min-height:48px}.key{display:none}.stats{gap:8px}.twocol{grid-template-columns:1fr}.partlabel{min-width:60px}.part button{padding:5px 7px}.molecule{max-height:125px}header small{display:none}}@media(max-height:760px) and (min-width:651px){main{padding:7px;gap:6px}.panel{padding:9px}.quiz{gap:6px}.prompt{min-height:72px}.molecule{max-height:125px}.feedback{min-height:61px;padding:5px 9px}.choice{min-height:47px;padding:8px 20px}.part button{padding:3px 9px}.editor{gap:3px}.drawing{min-height:80px}.slotrow{min-height:39px}.slot{min-height:33px;padding:4px 9px}.footer button{padding:6px 10px}} 
+@media(max-height:650px) and (min-width:651px){header{padding:6px 12px}.panel{padding:7px}.molecule{max-height:102px}.prompt{min-height:64px}.part button{padding:3px 7px}.editor button{padding:4px 8px}.stats b{font-size:17px}.feedback{min-height:55px}.choice{min-height:43px}.game .row{gap:4px}}
+
+/* 早押し用の構造式は、選択肢でも十分な大きさを確保する。 */
+.rapid-structure{width:100%;height:136px;display:block;margin:auto;max-width:480px}
+.choice.structure-choice{padding:4px 24px;min-width:0;display:flex;align-items:center;justify-content:center}
+.structure-choice .rapid-structure{height:100px;max-width:320px}
+.rapid-feedback-structure{display:flex;align-items:center;justify-content:center}
+.rapid-feedback-structure .rapid-structure{height:86px}
+@media(max-height:760px){.rapid-structure{height:112px}.structure-choice .rapid-structure{height:82px}.rapid-feedback-structure .rapid-structure{height:68px}}
+@media(max-width:650px){.choice.structure-choice{padding:4px}.structure-choice .rapid-structure{height:82px}.rapid-structure{height:116px}}
+
+.rapid-structure.fischer{height:173px;max-width:250px}
+.structure-choice .rapid-structure.fischer{height:128px;max-width:190px}
+.rapid-feedback-structure .rapid-structure.fischer{height:112px}
+@media(max-height:760px){.rapid-structure.fischer{height:148px}.structure-choice .rapid-structure.fischer{height:108px}.rapid-feedback-structure .rapid-structure.fischer{height:92px}}
+@media(max-width:650px){.structure-choice .rapid-structure.fischer{height:116px}}
+</style></head><body><header><div class="head"><div><h1>化学命名観察室</h1><small>CHEMICAL NAME LAB · 共通テスト基礎</small></div><button id="homeBtn" class="small" hidden>メニューへ</button></div></header><main>
+<section id="menu" class="panel">
+<h2>学習モードを選ぶ</h2><p class="muted">名前・化学式・性質を結びつけ、さらに名前の規則から構造を読み解く。</p>
+<div class="modegrid">
+<button class="mode" data-mode="rapid"><span class="tag">01 / 知識の即答</span><strong>物質名 早押し</strong><span>化学式・名前・性質・構造式の4択。似た物質をすばやく見分ける。</span></button>
+<button class="mode" data-mode="name"><span class="tag">02 / 命名パズル A</span><strong>構造 → 名前</strong><span>炭素数、結合、置換基、位置などの部品を選び、名前を完成。</span></button>
+<button class="mode" data-mode="build"><span class="tag">02 / 命名パズル B</span><strong>名前 → 構造</strong><span>炭素鎖や環を作り、結合や官能基を付けて分子を組み立てる。</span></button>
+</div>
+<div class="settings">
+<label>プレイヤー名<input id="player" maxlength="30" value="プレイヤー"></label>
+<label>問題数<select id="count"><option>10</option><option selected>20</option><option>30</option></select></label>
+<label>出題範囲（早押し）<select id="category"><option value="all">すべて</option><option value="無機">無機物質</option><option value="有機">有機化合物</option></select></label>
+<label>出題形式（早押し）<select id="format"><option value="all">ミックス</option><option value="fn">化学式・構造式 → 名前</option><option value="nf">名前 → 化学式・構造式</option><option value="pn">性質 → 名前</option><option value="sn">構造式 → 名前（有機）</option></select></label>
+<label>命名・構造 難易度<select id="level"><option value="0">すべて</option><option value="1">基礎：直鎖・官能基</option><option value="2">標準：位置・枝分かれ</option><option value="3">発展：複数置換・芳香族</option></select></label>
+<label>早押しの進行<select id="pace"><option value="auto">正解後 自動で次へ</option><option value="manual">手動で次へ</option></select></label>
+<label>出題優先<select id="priority"><option value="random">ランダム</option><option value="weak">苦手・未習を優先</option></select></label>
+</div><p id="counts" class="muted"></p><p class="muted">早押し：数字1〜4で回答、Space / Enterで次へ。命名・構造：Enterで判定、Spaceで次へ。端末内に成績を保存します。早押しでは無機物質は化学式、有機化合物は構造式で表示します。</p><p id="storageNote" class="warn muted" hidden>このブラウザでは成績保存ができません（今回の学習は可能）。</p>
+<details class="help"><summary>命名パズルで扱うルール</summary><p>メタ・エタ・プロパ・ブタ・ペンタ・ヘキサは炭素数を表す。アン・エン・インは結合の種類、オールはヒドロキシ基、アールはアルデヒド、オンはケトン。位置番号は最小になる方向を考える。ここでは高校化学で見かける命名表記も採用（例：2-ブテン）。炭素鎖の末端のCに =O と −OH を付ければ −COOH になる。−COOH を基として追加する場合は炭素も1個増える。同じ構造の別表記は構造モードで正解になる。立体異性は扱わない。</p></details>
+</section>
+<section id="game" class="panel quiz" hidden><div class="titlebar"><div><span class="pill" id="modeLabel"></span> <span id="typeLabel" class="muted"></span></div><div class="progressLabel" id="progressLabel"></div></div><div class="meter"><div id="progress"></div></div><div class="stats"><span>正解 <b id="score">0</b></span><span>連続 <b id="streak">0</b></span><span>時間 <b id="clock">0.0</b> 秒</span><span id="extra" class="muted"></span></div><div id="question"></div><div id="interaction"></div><div id="feedback" class="feedback" role="status" aria-live="polite"><span class="muted">回答してください。</span></div><div class="footer"><span id="shortcut" class="muted"></span><div class="row"><button id="skipBtn" class="small">わからない</button><button id="nextBtn" class="primary" disabled>次へ →</button></div></div></section>
+<section id="result" class="panel result" hidden></section>
+<section id="history" class="panel history"><div class="row spread"><h2>成績履歴</h2><div class="row"><button id="resetBtn" class="small">このプレイヤーの履歴リセット</button></div></div><div id="historyList" class="scroll"></div></section></main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fhtml=s=>esc(s).replace(/(\d+)/g,'<sub>$1</sub>');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const I=(name,formula,family,prop)=>({name,formula,display:formula,cat:'無機',family,prop});
+const O=(name,formula,structure,family,prop)=>({name,formula,display:structure,cat:'有機',family,prop});
+const substances=[
+I('水素','H2','気体','最も軽い気体で、酸素と反応して水を生じる。'),
+I('酸素','O2','気体','常温で無色の気体。助燃性をもち、酸素分子は常磁性を示す。'),
+I('窒素','N2','気体','空気の約78体積%を占め、分子内に三重結合をもつ。'),
+I('塩素','Cl2','気体','黄緑色の刺激臭のある気体。水に溶けて次亜塩素酸を生じる。'),
+I('オゾン','O3','気体','酸素の同素体。強い酸化力があり、ヨウ化カリウムデンプン紙を青紫色にする。'),
+I('アンモニア','NH3','気体','無色の刺激臭のある塩基性気体。塩化水素に触れると白煙を生じる。'),
+I('塩化水素','HCl','気体','水に溶けると塩酸になる気体。アンモニアと反応して塩化アンモニウムを生じる。'),
+I('硫化水素','H2S','気体','腐卵臭のある有毒な気体。酢酸鉛(II)紙を黒色にする。'),
+I('二酸化硫黄','SO2','気体','硫黄の燃焼で生じる刺激臭のある気体。水溶液は酸性で、還元作用を示す。'),
+I('一酸化窒素','NO','気体','無色の気体で、空気中の酸素と反応して赤褐色の二酸化窒素になる。'),
+I('二酸化窒素','NO2','気体','赤褐色の有毒気体。低温では二量体を作りやすい。'),
+I('一酸化炭素','CO','気体','無色無臭の有毒気体。ヘモグロビンと強く結合する。'),
+I('二酸化炭素','CO2','気体','石灰水を白く濁らせ、固体はドライアイスと呼ばれる。'),
+I('硫酸','H2SO4','酸','濃厚な水溶液に強い脱水作用があり、熱濃硫酸は酸化作用を示す。'),
+I('亜硫酸','H2SO3','酸','二酸化硫黄を水に溶かしたときの酸として表される。硫黄の酸化数は+4。'),
+I('硝酸','HNO3','酸','強酸で酸化力をもち、銅を溶かす際に窒素酸化物を発生する。'),
+I('亜硝酸','HNO2','酸','窒素の酸化数が+3の不安定な弱酸。'),
+I('リン酸','H3PO4','酸','リンの酸化数が+5の三価の酸。'),
+I('炭酸','H2CO3','酸','二酸化炭素が水に溶けたとき生じる弱酸。炭酸水素イオンを経て電離する。'),
+I('過酸化水素','H2O2','酸化剤','酸素の酸化数が−1。二酸化マンガンを触媒として酸素が発生する。'),
+I('過マンガン酸カリウム','KMnO4','酸化剤','赤紫色の水溶液を作り、酸性条件で還元されるとマンガン(II)イオンを生じる。'),
+I('二クロム酸カリウム','K2Cr2O7','酸化剤','橙色の結晶。酸性水溶液で還元されるとクロム(III)イオンを生じる。'),
+I('クロム酸カリウム','K2CrO4','酸化剤','黄色の水溶液を作るクロム(VI)の塩。酸性にすると二クロム酸イオンが増える。'),
+I('次亜塩素酸ナトリウム','NaClO','酸化剤','塩素系漂白剤の代表的な成分。塩素の酸化数は+1。'),
+I('水酸化ナトリウム','NaOH','塩基','苛性ソーダ。潮解性があり、水に溶けて強い塩基性を示す。'),
+I('水酸化カリウム','KOH','塩基','苛性カリ。カリウムの水酸化物で、強塩基。'),
+I('水酸化カルシウム','Ca(OH)2','塩基','消石灰。飽和水溶液を石灰水と呼ぶ。'),
+I('酸化カルシウム','CaO','酸化物','生石灰。水と反応して水酸化カルシウムを生じ、発熱する。'),
+I('炭酸カルシウム','CaCO3','塩','石灰石・大理石の主成分。酸と反応して二酸化炭素を発生する。'),
+I('炭酸ナトリウム','Na2CO3','塩','ソーダ灰とも呼ばれる。水溶液は炭酸イオンの加水分解により塩基性を示す。'),
+I('炭酸水素ナトリウム','NaHCO3','塩','重曹。加熱すると炭酸ナトリウム、水、二酸化炭素に分解する。'),
+I('塩化ナトリウム','NaCl','塩','食塩の主成分。ナトリウムイオンと塩化物イオンからなる。'),
+I('塩化アンモニウム','NH4Cl','塩','アンモニアと塩化水素から生じる白色の塩。水溶液は酸性を示す。'),
+I('硝酸アンモニウム','NH4NO3','塩','アンモニウムイオンと硝酸イオンからなる塩。水への溶解は吸熱的。'),
+I('硝酸銀','AgNO3','銀塩','水に溶け、塩化物イオンの検出に用いられる銀(I)の硝酸塩。'),
+I('塩化銀','AgCl','銀塩','塩化物イオンと銀イオンから生じる白色沈殿。アンモニア水に溶ける。'),
+I('臭化銀','AgBr','銀塩','臭化物イオンと銀イオンから生じる淡黄色沈殿。写真感光材料に使われる。'),
+I('ヨウ化銀','AgI','銀塩','ヨウ化物イオンと銀イオンから生じる黄色沈殿。通常のアンモニア水に溶けにくい。'),
+I('硫酸バリウム','BaSO4','塩','バリウムイオンと硫酸イオンから生じる白色沈殿。X線造影剤に使われる。'),
+I('硫酸銅(II)','CuSO4','銅塩','無水塩は白色で、水を加えると青色の水和物になる。'),
+I('硫酸銅(II)五水和物','CuSO4·5H2O','銅塩','青色の結晶。1式量あたり5分子の結晶水を含む。'),
+I('酸化銅(II)','CuO','酸化物','銅(II)の黒色酸化物。水素で還元すると銅を生じる。'),
+I('酸化銅(I)','Cu2O','酸化物','フェーリング液の陽性反応で生じる赤色（赤褐色）の沈殿。'),
+I('酸化鉄(III)','Fe2O3','酸化物','赤鉄鉱の主成分。鉄の酸化数が+3の酸化物。'),
+I('四酸化三鉄','Fe3O4','酸化物','磁鉄鉱の主成分で磁性を示す。鉄(II)と鉄(III)を含む酸化物。'),
+I('水酸化鉄(II)','Fe(OH)2','塩基','鉄(II)イオンに水酸化物イオンを加えて生じる緑白色の沈殿。空気酸化されやすい。'),
+I('水酸化鉄(III)','Fe(OH)3','塩基','鉄(III)イオンに水酸化物イオンを加えると生じる赤褐色沈殿。'),
+I('水酸化銅(II)','Cu(OH)2','塩基','銅(II)イオンに適量の水酸化物イオンを加えると青白色〜青色の沈殿を生じる。'),
+I('水酸化アルミニウム','Al(OH)3','両性','アルミニウムイオンから生じる白色ゲル状沈殿。酸にも強塩基にも溶ける。'),
+I('水酸化亜鉛','Zn(OH)2','両性','亜鉛イオンから生じる白色沈殿。過剰の水酸化ナトリウム水溶液に溶ける。'),
+I('酸化アルミニウム','Al2O3','両性','アルミナ。両性酸化物で、コランダムの主成分。'),
+I('酸化亜鉛','ZnO','両性','亜鉛の白色酸化物。酸にも強塩基にも反応する。'),
+I('二酸化マンガン','MnO2','酸化物','黒色の固体。過酸化水素の分解や塩素の実験室的製法に関係するマンガン(IV)酸化物。'),
+I('二酸化ケイ素','SiO2','酸化物','石英・石英ガラスの主成分。ケイ素と酸素からなる共有結合の結晶。'),
+I('硫化鉄(II)','FeS','塩','鉄と硫黄を反応させて得られる黒色固体。酸を加えると硫化水素を生じる。'),
+O('メタン','CH4','CH4','炭化水素','天然ガスの主成分。炭素原子1個からなる最も簡単なアルカン。'),
+O('エタン','C2H6','CH3−CH3','炭化水素','炭素原子2個のアルカン。'),
+O('プロパン','C3H8','CH3−CH2−CH3','炭化水素','炭素原子3個のアルカン。液化石油ガスの主成分の一つ。'),
+O('エチレン','C2H4','CH2=CH2','炭化水素','最も簡単なアルケン。付加重合するとポリエチレンになる。'),
+O('アセチレン','C2H2','HC≡CH','炭化水素','最も簡単なアルキン。炭化カルシウムに水を加えると発生する。'),
+O('ベンゼン','C6H6','C6H6（芳香環）','芳香族','炭素6個の芳香環をもち、置換反応でニトロ化などを起こす。'),
+O('トルエン','C7H8','C6H5−CH3','芳香族','ベンゼン環にメチル基1個が結合した化合物。'),
+O('フェノール','C6H6O','C6H5−OH','芳香族','ベンゼン環に直接ヒドロキシ基が結合した弱酸性物質。塩化鉄(III)で呈色する。'),
+O('アニリン','C6H7N','C6H5−NH2','芳香族','ベンゼン環に直接アミノ基が結合した弱塩基。'),
+O('ニトロベンゼン','C6H5NO2','C6H5−NO2','芳香族','ベンゼンをニトロ化すると得られ、還元するとアニリンになる。'),
+O('安息香酸','C7H6O2','C6H5−COOH','芳香族','ベンゼン環にカルボキシ基が直接結合したカルボン酸。'),
+O('メタノール','CH4O','CH3OH','アルコール','炭素原子1個のアルコール。酸化するとホルムアルデヒドを生じる。'),
+O('エタノール','C2H6O','CH3CH2OH','アルコール','炭素原子2個のアルコール。酸化するとアセトアルデヒドを生じる。'),
+O('エチレングリコール','C2H6O2','HO−CH2−CH2−OH','アルコール','2価のアルコールで、ポリエチレンテレフタラートの原料の一つ。'),
+O('グリセリン','C3H8O3','HOCH2−CH(OH)−CH2OH','アルコール','3価のアルコール。油脂の加水分解で生じる。'),
+O('ホルムアルデヒド','CH2O','HCHO','カルボニル','最も簡単なアルデヒド。水溶液はホルマリンと呼ばれる。'),
+O('アセトアルデヒド','C2H4O','CH3CHO','カルボニル','エタノールの酸化で生じるアルデヒド。さらに酸化すると酢酸になる。'),
+O('アセトン','C3H6O','CH3−CO−CH3','カルボニル','最も簡単なケトン。ヨードホルム反応は陽性だが銀鏡反応は陰性。'),
+O('ギ酸','CH2O2','HCOOH','カルボン酸','最も簡単なカルボン酸。カルボン酸だが銀鏡反応を示す。'),
+O('酢酸','C2H4O2','CH3COOH','カルボン酸','食酢の酸味成分。エタノールとエステル化すると酢酸エチルを生じる。'),
+O('酢酸エチル','C4H8O2','CH3COOCH2CH3','エステル','酢酸とエタノールから生じるエステル。'),
+O('ギ酸メチル','C2H4O2','HCOOCH3','エステル','ギ酸とメタノールから生じるエステル。'),
+O('ジエチルエーテル','C4H10O','CH3CH2−O−CH2CH3','エーテル','2個のエチル基が酸素原子を介して結合したエーテル。'),
+O('尿素','CH4N2O','CO(NH2)2','その他','炭酸のジアミドに相当し、ヴェーラーがシアン酸アンモニウムから合成した物質。')
+];
+
+// 共通テスト向け有機化合物の追加（早押し専用）
+const extraOrganic=[{"name":"ブタン","formula":"C4H10","family":"炭化水素","prop":"炭素4個が直鎖状につながった飽和炭化水素。","graph":{"kind":"chain","labels":["CH3","CH2","CH2","CH3"],"orders":[],"branches":[]},"display":"CH3−CH2−CH2−CH3"},{"name":"2-メチルプロパン（イソブタン）","formula":"C4H10","family":"炭化水素","prop":"ブタンの構造異性体で、中央のCHにメチル基が3個結合する。","graph":{"kind":"chain","labels":["CH3","CH","CH3"],"orders":[],"branches":[[1,"CH3",-43]]},"display":"CH3−CH(CH3)−CH3"},{"name":"ペンタン","formula":"C5H12","family":"炭化水素","prop":"炭素5個の直鎖アルカン。","graph":{"kind":"chain","labels":["CH3","(CH2)3","CH3"],"orders":[],"branches":[]},"display":"CH3−(CH2)3−CH3"},{"name":"ヘキサン","formula":"C6H14","family":"炭化水素","prop":"炭素6個の直鎖アルカン。非極性の溶媒として用いられる。","graph":{"kind":"chain","labels":["CH3","(CH2)4","CH3"],"orders":[],"branches":[]},"display":"CH3−(CH2)4−CH3"},{"name":"シクロヘキサン","formula":"C6H12","family":"炭化水素","prop":"炭素6個からなる飽和の環状炭化水素。ベンゼンとは異なり炭素間二重結合をもたない。","graph":{"kind":"cycle","n":6},"display":"環状(CH2)6"},{"name":"プロペン（プロピレン）","formula":"C3H6","family":"炭化水素","prop":"炭素3個のアルケン。付加重合でポリプロピレンを生じる。","graph":{"kind":"chain","labels":["CH2","CH","CH3"],"orders":[2,1],"branches":[]},"display":"CH2=CH−CH3"},{"name":"1-ブテン","formula":"C4H8","family":"炭化水素","prop":"炭素4個のアルケンで、炭素間二重結合が主鎖の端にある。","graph":{"kind":"chain","labels":["CH2","CH","CH2","CH3"],"orders":[2,1,1],"branches":[]},"display":"CH2=CH−CH2−CH3"},{"name":"シス-2-ブテン","formula":"C4H8","family":"炭化水素","prop":"2-ブテンの幾何異性体で、二つのメチル基が二重結合の同じ側にある。","graph":{"kind":"geo","left":"CH3","right":"CH3","cis":true},"display":"cis-CH3CH=CHCH3"},{"name":"トランス-2-ブテン","formula":"C4H8","family":"炭化水素","prop":"2-ブテンの幾何異性体で、二つのメチル基が二重結合の反対側にある。","graph":{"kind":"geo","left":"CH3","right":"CH3","cis":false},"display":"trans-CH3CH=CHCH3"},{"name":"1,3-ブタジエン","formula":"C4H6","family":"炭化水素","prop":"炭素4個の共役ジエン。合成ゴムの原料の一つ。","graph":{"kind":"chain","labels":["CH2","CH","CH","CH2"],"orders":[2,1,2],"branches":[]},"display":"CH2=CH−CH=CH2"},{"name":"イソプレン","formula":"C5H8","family":"炭化水素","prop":"2-メチル-1,3-ブタジエン。天然ゴムの構成単位に対応する単量体。","graph":{"kind":"chain","labels":["CH2","C","CH","CH2"],"orders":[2,1,2],"branches":[[1,"CH3",-43]]},"display":"CH2=C(CH3)−CH=CH2"},{"name":"クロロメタン","formula":"CH3Cl","family":"ハロゲン化物","prop":"メタンの水素1個を塩素原子で置換した化合物。","graph":{"kind":"chain","labels":["CH3","Cl"],"orders":[],"branches":[]},"display":"CH3−Cl"},{"name":"ジクロロメタン","formula":"CH2Cl2","family":"ハロゲン化物","prop":"メタンの水素2個を塩素原子で置換した化合物。","graph":{"kind":"chain","labels":["Cl","CH2","Cl"],"orders":[],"branches":[]},"display":"Cl−CH2−Cl"},{"name":"クロロホルム","formula":"CHCl3","family":"ハロゲン化物","prop":"メタンの水素3個を塩素原子で置換したトリクロロメタン。","graph":{"kind":"chain","labels":["Cl","CH","Cl"],"orders":[],"branches":[[1,"Cl",-43]]},"display":"Cl−CH(Cl)−Cl"},{"name":"四塩化炭素","formula":"CCl4","family":"ハロゲン化物","prop":"メタンの水素をすべて塩素原子に置換した化合物。","graph":{"kind":"chain","labels":["Cl","C","Cl"],"orders":[],"branches":[[1,"Cl",-43],[1,"Cl",43]]},"display":"Cl−C(Cl)(Cl)−Cl"},{"name":"塩化ビニル","formula":"C2H3Cl","family":"ハロゲン化物","prop":"炭素間二重結合をもつ塩素化合物で、付加重合するとポリ塩化ビニルになる。","graph":{"kind":"chain","labels":["CH2","CH","Cl"],"orders":[2,1],"branches":[]},"display":"CH2=CH−Cl"},{"name":"1-プロパノール","formula":"C3H8O","family":"アルコール","prop":"炭素3個の第一級アルコール。酸化でプロパナールになる。","graph":{"kind":"chain","labels":["CH3","CH2","CH2","OH"],"orders":[],"branches":[]},"display":"CH3−CH2−CH2−OH"},{"name":"2-プロパノール","formula":"C3H8O","family":"アルコール","prop":"炭素3個の第二級アルコール。酸化でアセトンを生じ、ヨードホルム反応を示す。","graph":{"kind":"chain","labels":["CH3","CH","CH3"],"orders":[],"branches":[[1,"OH",-43]]},"display":"CH3−CH(OH)−CH3"},{"name":"1-ブタノール","formula":"C4H10O","family":"アルコール","prop":"炭素4個の直鎖の第一級アルコール。","graph":{"kind":"chain","labels":["CH3","CH2","CH2","CH2","OH"],"orders":[],"branches":[]},"display":"CH3−CH2−CH2−CH2−OH"},{"name":"2-ブタノール","formula":"C4H10O","family":"アルコール","prop":"炭素4個の直鎖の第二級アルコール。不斉炭素原子を1個もつ。","graph":{"kind":"chain","labels":["CH3","CH","CH2","CH3"],"orders":[],"branches":[[1,"OH",-43]]},"display":"CH3−CH(OH)−CH2−CH3"},{"name":"2-メチル-2-プロパノール","formula":"C4H10O","family":"アルコール","prop":"第三級ブチルアルコール。OHの付いた炭素にメチル基が3個結合する。","graph":{"kind":"chain","labels":["CH3","C","CH3"],"orders":[],"branches":[[1,"OH",-43],[1,"CH3",43]]},"display":"CH3−C(OH)(CH3)−CH3"},{"name":"ジメチルエーテル","formula":"C2H6O","family":"エーテル","prop":"エタノールの構造異性体。酸素原子を介して2個のメチル基が結合する。","graph":{"kind":"chain","labels":["CH3","O","CH3"],"orders":[],"branches":[]},"display":"CH3−O−CH3"},{"name":"メチルエチルエーテル","formula":"C3H8O","family":"エーテル","prop":"メチル基とエチル基が酸素原子を介して結合したエーテル。","graph":{"kind":"chain","labels":["CH3","O","CH2","CH3"],"orders":[],"branches":[]},"display":"CH3−O−CH2−CH3"},{"name":"プロパナール","formula":"C3H6O","family":"カルボニル","prop":"炭素3個のアルデヒド。銀鏡反応を示し、酸化でプロパン酸になる。","graph":{"kind":"chain","labels":["CH3","CH2","C","H"],"orders":[],"branches":[[2,"O",-43,2]]},"display":"CH3−CH2−C(=O)−H"},{"name":"2-ブタノン","formula":"C4H8O","family":"カルボニル","prop":"炭素4個のケトン。メチルケトンなのでヨードホルム反応を示す。","graph":{"kind":"chain","labels":["CH3","C","CH2","CH3"],"orders":[],"branches":[[1,"O",-43,2]]},"display":"CH3−C(=O)−CH2−CH3"},{"name":"プロピオン酸（プロパン酸）","formula":"C3H6O2","family":"カルボン酸","prop":"炭素3個の飽和モノカルボン酸。","graph":{"kind":"chain","labels":["CH3","CH2","C","OH"],"orders":[],"branches":[[2,"O",-43,2]]},"display":"CH3−CH2−C(=O)−OH"},{"name":"シュウ酸","formula":"C2H2O4","family":"カルボン酸","prop":"炭素2個からなり、カルボキシ基を2個もつ。過マンガン酸イオンで酸化される。","graph":{"kind":"chain","labels":["HOOC","COOH"],"orders":[],"branches":[]},"display":"HOOC−COOH"},{"name":"乳酸","formula":"C3H6O3","family":"カルボン酸","prop":"ヒドロキシ基とカルボキシ基をもつ炭素3個の酸。不斉炭素原子が1個ある。","graph":{"kind":"chain","labels":["CH3","CH","COOH"],"orders":[],"branches":[[1,"OH",-43]]},"display":"CH3−CH(OH)−COOH"},{"name":"アクリル酸","formula":"C3H4O2","family":"カルボン酸","prop":"炭素間二重結合とカルボキシ基をもつ。アクリル酸系高分子の原料。","graph":{"kind":"chain","labels":["CH2","CH","COOH"],"orders":[2,1],"branches":[]},"display":"CH2=CH−COOH"},{"name":"マレイン酸","formula":"C4H4O4","family":"カルボン酸","prop":"2個のカルボキシ基が炭素間二重結合の同じ側にある。加熱で分子内脱水しやすい。","graph":{"kind":"geo","left":"HOOC","right":"COOH","cis":true},"display":"cis-HOOCCH=CHCOOH"},{"name":"フマル酸","formula":"C4H4O4","family":"カルボン酸","prop":"2個のカルボキシ基が炭素間二重結合の反対側にある。マレイン酸の幾何異性体。","graph":{"kind":"geo","left":"HOOC","right":"COOH","cis":false},"display":"trans-HOOCCH=CHCOOH"},{"name":"パルミチン酸","formula":"C16H32O2","family":"高級脂肪酸","prop":"炭素16個の飽和高級脂肪酸。","graph":{"kind":"chain","labels":["CH3(CH2)14","COOH"],"orders":[],"branches":[]},"display":"CH3(CH2)14−COOH"},{"name":"ステアリン酸","formula":"C18H36O2","family":"高級脂肪酸","prop":"炭素18個の飽和高級脂肪酸。","graph":{"kind":"chain","labels":["CH3(CH2)16","COOH"],"orders":[],"branches":[]},"display":"CH3(CH2)16−COOH"},{"name":"オレイン酸","formula":"C18H34O2","family":"高級脂肪酸","prop":"炭素18個で、9位と10位の間にシス型二重結合を1個もつ不飽和脂肪酸。","graph":{"kind":"geo","left":"CH3(CH2)7","right":"(CH2)7COOH","cis":true},"display":"cis-CH3(CH2)7CH=CH(CH2)7COOH"},{"name":"酢酸メチル","formula":"C3H6O2","family":"エステル","prop":"酢酸とメタノールに対応するエステル。","graph":{"kind":"chain","labels":["CH3","C","O","CH3"],"orders":[],"branches":[[1,"O",-43,2]]},"display":"CH3−C(=O)−O−CH3"},{"name":"ギ酸エチル","formula":"C3H6O2","family":"エステル","prop":"ギ酸とエタノールに対応するエステル。","graph":{"kind":"chain","labels":["H","C","O","CH2","CH3"],"orders":[],"branches":[[1,"O",-43,2]]},"display":"H−C(=O)−O−CH2−CH3"},{"name":"メタクリル酸メチル","formula":"C5H8O2","family":"エステル","prop":"付加重合でポリメタクリル酸メチル（アクリル樹脂）を生じる単量体。","graph":{"kind":"chain","labels":["CH2","C","C","O","CH3"],"orders":[2,1,1,1],"branches":[[1,"CH3",-43],[2,"O",-43,2]]},"display":"CH2=C(CH3)−C(=O)−O−CH3"},{"name":"酢酸ビニル","formula":"C4H6O2","family":"エステル","prop":"酢酸のビニルエステル。付加重合でポリ酢酸ビニルを生じる。","graph":{"kind":"chain","labels":["CH2","CH","O","C","CH3"],"orders":[2,1,1,1],"branches":[[3,"O",-43,2]]},"display":"CH2=CH−O−C(=O)−CH3"},{"name":"無水酢酸","formula":"C4H6O3","family":"エステル","prop":"酢酸2分子から水1分子を除いた構造。アセチル化に用いられる。","graph":{"kind":"chain","labels":["CH3","C","O","C","CH3"],"orders":[],"branches":[[1,"O",-43,2],[3,"O",-43,2]]},"display":"CH3−C(=O)−O−C(=O)−CH3"},{"name":"アセトアミド","formula":"C2H5NO","family":"窒素化合物","prop":"酢酸のカルボキシ基のOHがNH2に置き換わったアミド。","graph":{"kind":"chain","labels":["CH3","C","NH2"],"orders":[],"branches":[[1,"O",-43,2]]},"display":"CH3−C(=O)−NH2"},{"name":"メチルアミン","formula":"CH5N","family":"窒素化合物","prop":"アンモニアの水素1個がメチル基に置換された、塩基性の脂肪族アミン。","graph":{"kind":"chain","labels":["CH3","NH2"],"orders":[],"branches":[]},"display":"CH3−NH2"},{"name":"アクリロニトリル","formula":"C3H3N","family":"窒素化合物","prop":"ビニル基とシアノ基をもち、アクリル繊維の原料となる。","graph":{"kind":"chain","labels":["CH2","CH","C","N"],"orders":[2,1,3],"branches":[]},"display":"CH2=CH−C≡N"},{"name":"ヘキサメチレンジアミン","formula":"C6H16N2","family":"窒素化合物","prop":"炭素6個の直鎖の両端にアミノ基がある。ナイロン66の単量体の一つ。","graph":{"kind":"chain","labels":["H2N","(CH2)6","NH2"],"orders":[],"branches":[]},"display":"H2N−(CH2)6−NH2"},{"name":"アジピン酸","formula":"C6H10O4","family":"カルボン酸","prop":"炭素6個で両端にカルボキシ基をもつ。ナイロン66の単量体の一つ。","graph":{"kind":"chain","labels":["HOOC","(CH2)4","COOH"],"orders":[],"branches":[]},"display":"HOOC−(CH2)4−COOH"},{"name":"クロロベンゼン","formula":"C6H5Cl","family":"芳香族","prop":"ベンゼン環の水素1個を塩素原子で置換した化合物。","graph":{"kind":"arom","subs":[[0,"Cl"]]},"display":"C6H5−Cl"},{"name":"ベンゼンスルホン酸","formula":"C6H6O3S","family":"芳香族","prop":"ベンゼン環にスルホ基−SO3Hが結合した強酸。","graph":{"kind":"arom","subs":[[0,"SO3H"]]},"display":"C6H5−SO3H"},{"name":"o-キシレン","formula":"C8H10","family":"芳香族","prop":"ベンゼン環の隣接する2か所にメチル基がある。位置関係は1,2。","graph":{"kind":"arom","subs":[[0,"CH3"],[1,"CH3"]]},"display":"o-C6H4(CH3)2"},{"name":"m-キシレン","formula":"C8H10","family":"芳香族","prop":"ベンゼン環の1,3位にメチル基がある。","graph":{"kind":"arom","subs":[[0,"CH3"],[2,"CH3","H3C"]]},"display":"m-C6H4(CH3)2"},{"name":"p-キシレン","formula":"C8H10","family":"芳香族","prop":"ベンゼン環の向かい合う1,4位にメチル基がある。","graph":{"kind":"arom","subs":[[0,"CH3"],[3,"CH3","H3C"]]},"display":"p-C6H4(CH3)2"},{"name":"エチルベンゼン","formula":"C8H10","family":"芳香族","prop":"ベンゼン環にエチル基1個が結合する。脱水素でスチレンになる。","graph":{"kind":"arom","subs":[[0,"CH2CH3"]]},"display":"C6H5−CH2CH3"},{"name":"スチレン","formula":"C8H8","family":"芳香族","prop":"ベンゼン環にビニル基が結合し、付加重合でポリスチレンになる。","graph":{"kind":"arom","subs":[[0,"CH=CH2"]]},"display":"C6H5−CH=CH2"},{"name":"フタル酸","formula":"C8H6O4","family":"芳香族","prop":"ベンゼン環の1,2位にカルボキシ基がある。加熱で無水フタル酸を生じやすい。","graph":{"kind":"arom","subs":[[0,"COOH"],[1,"COOH"]]},"display":"o-C6H4(COOH)2"},{"name":"イソフタル酸","formula":"C8H6O4","family":"芳香族","prop":"ベンゼン環の1,3位にカルボキシ基がある。","graph":{"kind":"arom","subs":[[0,"COOH"],[2,"COOH","HOOC"]]},"display":"m-C6H4(COOH)2"},{"name":"テレフタル酸","formula":"C8H6O4","family":"芳香族","prop":"ベンゼン環の1,4位にカルボキシ基がある。PETの単量体の一つ。","graph":{"kind":"arom","subs":[[0,"COOH"],[3,"COOH","HOOC"]]},"display":"p-C6H4(COOH)2"},{"name":"サリチル酸","formula":"C7H6O3","family":"芳香族","prop":"ヒドロキシ基とカルボキシ基がベンゼン環の隣り合う位置にある。","graph":{"kind":"arom","subs":[[0,"COOH"],[1,"OH"]]},"display":"o-HOC6H4COOH"},{"name":"サリチル酸メチル","formula":"C8H8O3","family":"芳香族","prop":"サリチル酸のカルボキシ基がメタノールとのエステルになった構造。フェノール性OHを残す。","graph":{"kind":"arom","subs":[[0,"COOCH3"],[1,"OH"]]},"display":"o-HOC6H4COOCH3"},{"name":"アセチルサリチル酸","formula":"C9H8O4","family":"芳香族","prop":"サリチル酸のフェノール性OHがアセチル化された構造。アスピリンの成分。","graph":{"kind":"arom","subs":[[0,"COOH"],[1,"OCOCH3"]]},"display":"o-CH3COOC6H4COOH"},{"name":"アセトアニリド","formula":"C8H9NO","family":"芳香族","prop":"アニリンのアミノ基がアセチル化されてアミド結合をもつ化合物。","graph":{"kind":"arom","subs":[[0,"NHCOCH3"]]},"display":"C6H5−NHCOCH3"},{"name":"2,4,6-トリブロモフェノール","formula":"C6H3Br3O","family":"芳香族","prop":"フェノールと臭素水の反応で生じる白色沈殿。OHに対して2,4,6位に臭素原子がある。","graph":{"kind":"arom","subs":[[0,"OH"],[1,"Br"],[3,"Br"],[5,"Br"]]},"display":"2,4,6-Br3C6H2OH"},{"name":"p-ジクロロベンゼン","formula":"C6H4Cl2","family":"芳香族","prop":"ベンゼン環の1,4位に塩素原子がある。","graph":{"kind":"arom","subs":[[0,"Cl"],[3,"Cl"]]},"display":"p-C6H4Cl2"},{"name":"ベンジルアルコール","formula":"C7H8O","family":"芳香族","prop":"ベンゼン環にCH2OHが結合している。フェノールとは異なりOHは側鎖にある。","graph":{"kind":"arom","subs":[[0,"CH2OH"]]},"display":"C6H5−CH2OH"},{"name":"ナフタレン","formula":"C10H8","family":"芳香族","prop":"2個のベンゼン環が1辺を共有する縮合芳香族炭化水素。","graph":{"kind":"naph"},"display":"縮合芳香環 C10H8"},{"name":"塩化ベンゼンジアゾニウム","formula":"C6H5ClN2","family":"芳香族","prop":"アニリンのジアゾ化で生じるジアゾニウム塩。カップリング反応に使われる。","graph":{"kind":"diazo"},"display":"C6H5−N≡N⁺  Cl⁻"},{"name":"p-ヒドロキシアゾベンゼン","formula":"C12H10N2O","family":"芳香族","prop":"フェノールとベンゼンジアゾニウムイオンのカップリング生成物の一つ。アゾ結合をもつ。","graph":{"kind":"azo"},"display":"C6H5−N=N−C6H4−OH（p位）"},{"name":"グリシン","formula":"C2H5NO2","family":"アミノ酸","prop":"側鎖が水素原子で、不斉炭素をもたない最も単純なα-アミノ酸。","graph":{"kind":"chain","labels":["H2N","CH2","COOH"],"orders":[],"branches":[]},"display":"H2N−CH2−COOH"},{"name":"アラニン","formula":"C3H7NO2","family":"アミノ酸","prop":"側鎖がメチル基のα-アミノ酸。","graph":{"kind":"chain","labels":["H2N","CH","COOH"],"orders":[],"branches":[[1,"CH3",-43]]},"display":"H2N−CH(CH3)−COOH"},{"name":"バリン","formula":"C5H11NO2","family":"アミノ酸","prop":"側鎖がイソプロピル基（CH(CH3)2）のα-アミノ酸。","graph":{"kind":"chain","labels":["H2N","CH","COOH"],"orders":[],"branches":[[1,"CH(CH3)2",-43]]},"display":"H2N−CH(CH(CH3)2)−COOH"},{"name":"セリン","formula":"C3H7NO3","family":"アミノ酸","prop":"側鎖がCH2OHのα-アミノ酸。","graph":{"kind":"chain","labels":["H2N","CH","COOH"],"orders":[],"branches":[[1,"CH2OH",-43]]},"display":"H2N−CH(CH2OH)−COOH"},{"name":"システイン","formula":"C3H7NO2S","family":"アミノ酸","prop":"側鎖にチオール基−SHをもち、ジスルフィド結合を作る。","graph":{"kind":"chain","labels":["H2N","CH","COOH"],"orders":[],"branches":[[1,"CH2SH",-43]]},"display":"H2N−CH(CH2SH)−COOH"},{"name":"アスパラギン酸","formula":"C4H7NO4","family":"アミノ酸","prop":"側鎖がCH2COOHの酸性アミノ酸。","graph":{"kind":"chain","labels":["H2N","CH","COOH"],"orders":[],"branches":[[1,"CH2COOH",-43]]},"display":"H2N−CH(CH2COOH)−COOH"},{"name":"グルタミン酸","formula":"C5H9NO4","family":"アミノ酸","prop":"側鎖が(CH2)2COOHの酸性アミノ酸。","graph":{"kind":"chain","labels":["H2N","CH","COOH"],"orders":[],"branches":[[1,"(CH2)2COOH",-43]]},"display":"H2N−CH((CH2)2COOH)−COOH"},{"name":"リシン","formula":"C6H14N2O2","family":"アミノ酸","prop":"側鎖が(CH2)4NH2の塩基性アミノ酸。","graph":{"kind":"chain","labels":["H2N","CH","COOH"],"orders":[],"branches":[[1,"(CH2)4NH2",-43]]},"display":"H2N−CH((CH2)4NH2)−COOH"},{"name":"ロイシン","formula":"C6H13NO2","family":"アミノ酸","prop":"側鎖がCH2CH(CH3)2のα-アミノ酸。","graph":{"kind":"chain","labels":["H2N","CH","COOH"],"orders":[],"branches":[[1,"CH2CH(CH3)2",-43]]},"display":"H2N−CH(CH2CH(CH3)2)−COOH"},{"name":"フェニルアラニン","formula":"C9H11NO2","family":"アミノ酸","prop":"側鎖がベンジル基（CH2C6H5）の芳香族アミノ酸。","graph":{"kind":"chain","labels":["H2N","CH","COOH"],"orders":[],"branches":[[1,"CH2C6H5",-43]]},"display":"H2N−CH(CH2C6H5)−COOH"},{"name":"D-グルコース","formula":"C6H12O6","family":"糖類","prop":"ブドウ糖と呼ばれるアルドヘキソース。デンプンやセルロースの構成糖。","graph":{"kind":"fischer","pattern":"RLRR","ketone":false},"display":"CHO−CH(OH右)−CH(OH左)−CH(OH右)−CH(OH右)−CH2OH（鎖状）"},{"name":"D-フルクトース","formula":"C6H12O6","family":"糖類","prop":"果糖。鎖状構造では2位にケトン型カルボニル基をもつケトヘキソース。","graph":{"kind":"fischer","pattern":"LRR","ketone":true},"display":"CH2OH−CO−CH(OH左)−CH(OH右)−CH(OH右)−CH2OH（鎖状）"},{"name":"D-ガラクトース","formula":"C6H12O6","family":"糖類","prop":"乳糖の構成糖の一つ。D-グルコースとは4位の立体配置が異なる。","graph":{"kind":"fischer","pattern":"RLLR","ketone":false},"display":"CHO−CH(OH右)−CH(OH左)−CH(OH左)−CH(OH右)−CH2OH（鎖状）"},{"name":"D-リボース","formula":"C5H10O5","family":"糖類","prop":"RNAの構成糖であるアルドペントース。","graph":{"kind":"fischer","pattern":"RRR","ketone":false},"display":"CHO−CH(OH右)−CH(OH右)−CH(OH右)−CH2OH（鎖状）"},{"name":"2-デオキシ-D-リボース","formula":"C5H10O4","family":"糖類","prop":"DNAの構成糖。D-リボースの2位のOHがHに置き換わった構造。","graph":{"kind":"fischer","pattern":"DRR","ketone":false},"display":"CHO−CH2−CH(OH右)−CH(OH右)−CH2OH（鎖状）"}];
+for(const r of extraOrganic)substances.push(O(r.name,r.formula,r.display,r.family,r.prop));
+
+const stems=['メタ','エタ','プロパ','ブタ','ペンタ','ヘキサ'];
+const groupNames={Me:'メチル基',Et:'エチル基',OH:'ヒドロキシ基',O:'カルボニル酸素 (=O)',Cl:'塩素 (−Cl)',Br:'臭素 (−Br)',NH2:'アミノ基',NO2:'ニトロ基',COOH:'カルボキシ基 (−COOH)'};
+const groupLabel={Me:'CH3',Et:'CH2CH3',OH:'OH',O:'O',Cl:'Cl',Br:'Br',NH2:'NH2',NO2:'NO2',COOH:'COOH'};
+const M=(n,b=[],a=[],ring=false)=>({n,ring,b:Array.from({length:ring?0:n-1},(_,i)=>b[i]||1),a:a.map(([p,g])=>({p:p-1,g}))});
+const S=(label,value,opts)=>({label,value,opts:[...new Set([value,...opts])]});
+const stem=n=>S('主鎖の炭素数',stems[n-1],stems);
+/* 名前の部品は日本語表記に合わせる（プロパ＋ン、ブタ＋ン、エタ＋ノール等） */
+const tail=v=>S('語尾',v,['ン','エン','イン','ノール','ナール','ノン','ン酸','ンジオール','ントリオール']);
+const loc=(v,opts=['1-','2-','3-','4-'])=>S('位置番号',v,opts);
+const pre=(v,opts=['メチル','エチル','ジメチル','クロロ','ブロモ'])=>S('置換基',v,opts);
+// 高校教科書で一般的な「プロペン」「ブテン」型の語幹
+const whole=(v)=>S('主鎖名',v,['メタン','エタン','プロパン','ブタン','ペンタン','ヘキサン','ベンゼン']);
+const rloc=v=>S('環の位置関係',v,['o-','m-','p-']);
+const ringBase=v=>S('母体',v,['ベンゼン','トルエン','フェノール','アニリン']);
+const R=(name,level,mol,parts,why)=>({name,level,mol,parts,why});
+const naming=[
+...stems.map((s,i)=>R(s+'ン',1,M(i+1),[stem(i+1),tail('ン')],`炭素原子が${i+1}個、炭素間はすべて単結合のアルカン。`)),
+R('エテン',1,M(2,[2]),[S('炭素数・語幹','エ',['エ','プロ','ブ','ペン','ヘキ']),S('語尾','テン',['タン','テン','チン','タノール'])],'炭素2個と二重結合1個。慣用名はエチレン。'),
+R('プロペン',1,M(3,[2]),[S('炭素数・語幹','プロ',['エ','プロ','ブ','ペン','ヘキ']),S('語尾','ペン',['パン','ペン','ピン','パノール'])],'炭素3個の主鎖に二重結合が1個。位置は端に限られる。'),
+R('エチン',1,M(2,[3]),[S('炭素数・語幹','エ',['エ','プロ','ブ','ペン','ヘキ']),S('語尾','チン',['タン','テン','チン','タノール'])],'炭素2個と三重結合1個。慣用名はアセチレン。'),
+R('プロピン',1,M(3,[3]),[S('炭素数・語幹','プロ',['エ','プロ','ブ','ペン','ヘキ']),S('語尾','ピン',['パン','ペン','ピン','パノール'])],'炭素3個と三重結合1個。'),
+R('メタノール',1,M(1,[],[[1,'OH']]),[stem(1),tail('ノール')],'炭素1個にヒドロキシ基が1個。'),
+R('エタノール',1,M(2,[],[[1,'OH']]),[stem(2),tail('ノール')],'炭素2個にヒドロキシ基が1個。'),
+R('メタナール',1,M(1,[],[[1,'O']]),[stem(1),tail('ナール')],'炭素1個のアルデヒド。慣用名はホルムアルデヒド。'),
+R('エタナール',1,M(2,[],[[1,'O']]),[stem(2),tail('ナール')],'末端に−CHOをもつ炭素2個のアルデヒド（アセトアルデヒド）。'),
+R('プロパナール',1,M(3,[],[[1,'O']]),[stem(3),tail('ナール')],'炭素3個で末端に−CHOをもつ。'),
+R('プロパノン',1,M(3,[],[[2,'O']]),[stem(3),tail('ノン')],'炭素3個の中央がカルボニル炭素。慣用名はアセトン。'),
+R('メタン酸',1,M(1,[],[[1,'O'],[1,'OH']]),[stem(1),tail('ン酸')],'カルボキシ基の炭素も数える。炭素1個、慣用名はギ酸。'),
+R('エタン酸',1,M(2,[],[[1,'O'],[1,'OH']]),[stem(2),tail('ン酸')],'カルボキシ基の炭素を含めて2個。慣用名は酢酸。'),
+R('プロパン酸',1,M(3,[],[[1,'O'],[1,'OH']]),[stem(3),tail('ン酸')],'−COOHの炭素を含めて3個。慣用名はプロピオン酸。'),
+R('1-ブテン',2,M(4,[2]),[loc('1-'),S('主鎖の語幹','ブ',['プロ','ブ','ペン','ヘキ']),S('語尾','テン',['タン','テン','チン'])],'炭素4個。二重結合が端から1番目と2番目の間にある。'),
+R('2-ブテン',2,M(4,[1,2]),[loc('2-'),S('主鎖の語幹','ブ',['プロ','ブ','ペン','ヘキ']),S('語尾','テン',['タン','テン','チン'])],'二重結合が2番目と3番目の間。ここでは幾何異性を指定しない。'),
+R('1-ブチン',2,M(4,[3]),[loc('1-'),S('主鎖の語幹','ブ',['プロ','ブ','ペン','ヘキ']),S('語尾','チン',['タン','テン','チン'])],'三重結合が1番目と2番目の間にある。'),
+R('2-ブチン',2,M(4,[1,3]),[loc('2-'),S('主鎖の語幹','ブ',['プロ','ブ','ペン','ヘキ']),S('語尾','チン',['タン','テン','チン'])],'炭素4個、三重結合は2番目と3番目の間。'),
+R('1-プロパノール',2,M(3,[],[[1,'OH']]),[loc('1-'),stem(3),tail('ノール')],'OHが端の炭素に結合する第一級アルコール。'),
+R('2-プロパノール',2,M(3,[],[[2,'OH']]),[loc('2-'),stem(3),tail('ノール')],'OHが中央の炭素に結合する第二級アルコール。'),
+R('1-ブタノール',2,M(4,[],[[1,'OH']]),[loc('1-'),stem(4),tail('ノール')],'OHの位置が1になる方向から数える。'),
+R('2-ブタノール',2,M(4,[],[[2,'OH']]),[loc('2-'),stem(4),tail('ノール')],'4炭素の主鎖の2番目にOHがある。'),
+R('2-ブタノン',2,M(4,[],[[2,'O']]),[loc('2-'),stem(4),tail('ノン')],'主鎖は炭素4個、カルボニル基の位置は2。'),
+R('2-メチルプロパン',2,M(3,[],[[2,'Me']]),[loc('2-'),pre('メチル'),whole('プロパン')],'最長の炭素鎖は3個。2番目にメチル基が1個結合。'),
+R('2-メチルブタン',2,M(4,[],[[2,'Me']]),[loc('2-'),pre('メチル'),whole('ブタン')],'最長の炭素鎖は4個。枝の位置番号を小さくする。'),
+R('2-メチルペンタン',2,M(5,[],[[2,'Me']]),[loc('2-'),pre('メチル'),whole('ペンタン')],'主鎖は5個。枝に近い端から数えると2。'),
+R('3-メチルペンタン',2,M(5,[],[[3,'Me']]),[loc('3-'),pre('メチル'),whole('ペンタン')],'主鎖は5個。中央の3番目にメチル基。'),
+R('クロロエタン',2,M(2,[],[[1,'Cl']]),[pre('クロロ'),whole('エタン')],'炭素2個にClが1個。どちらの端から数えても同じ。'),
+R('1-クロロプロパン',2,M(3,[],[[1,'Cl']]),[loc('1-'),pre('クロロ'),whole('プロパン')],'炭素3個。塩素原子は端の炭素に付く。'),
+R('2-クロロプロパン',2,M(3,[],[[2,'Cl']]),[loc('2-'),pre('クロロ'),whole('プロパン')],'炭素3個。塩素原子は中央の炭素に付く。'),
+R('2,2-ジメチルプロパン',3,M(3,[],[[2,'Me'],[2,'Me']]),[loc('2,2-',['2,2-','2,3-','3,3-','1,2-']),pre('ジメチル'),whole('プロパン')],'中央の炭素にメチル基が2個、ジは2個を表す。'),
+R('2,3-ジメチルブタン',3,M(4,[],[[2,'Me'],[3,'Me']]),[loc('2,3-',['2,2-','2,3-','3,3-','1,2-']),pre('ジメチル'),whole('ブタン')],'4炭素の主鎖の2番目・3番目にそれぞれメチル基。'),
+R('2,2-ジメチルブタン',3,M(4,[],[[2,'Me'],[2,'Me']]),[loc('2,2-',['2,2-','2,3-','3,3-','1,2-']),pre('ジメチル'),whole('ブタン')],'4炭素の主鎖の2番目にメチル基が2個。'),
+R('3-エチルペンタン',3,M(5,[],[[3,'Et']]),[loc('3-'),pre('エチル'),whole('ペンタン')],'最長の主鎖は5個、中央の炭素からエチル基が枝分かれ。'),
+R('1,2-エタンジオール',3,M(2,[],[[1,'OH'],[2,'OH']]),[loc('1,2-',['1,1-','1,2-','1,3-','2,2-']),stem(2),tail('ンジオール')],'2個のOHをもつ。慣用名はエチレングリコール。'),
+R('1,2,3-プロパントリオール',3,M(3,[],[[1,'OH'],[2,'OH'],[3,'OH']]),[loc('1,2,3-',['1,2,3-','1,1,2-','1,2,2-','1,1,3-']),stem(3),tail('ントリオール')],'各炭素にOHが1個ずつ。慣用名はグリセリン。'),
+R('1,2-ジクロロエタン',3,M(2,[],[[1,'Cl'],[2,'Cl']]),[loc('1,2-',['1,1-','1,2-','1,3-','2,2-']),pre('ジクロロ',['クロロ','ジクロロ','トリクロロ','ジブロモ']),whole('エタン')],'炭素2個に塩素原子が1個ずつ結合。'),
+R('1,1-ジクロロエタン',3,M(2,[],[[1,'Cl'],[1,'Cl']]),[loc('1,1-',['1,1-','1,2-','1,3-','2,2-']),pre('ジクロロ',['クロロ','ジクロロ','トリクロロ','ジブロモ']),whole('エタン')],'同じ炭素に塩素原子が2個結合。'),
+R('メチルベンゼン',3,M(6,[],[[1,'Me']],true),[pre('メチル'),ringBase('ベンゼン')],'ベンゼン環にメチル基1個。慣用名はトルエン。'),
+R('エチルベンゼン',3,M(6,[],[[1,'Et']],true),[pre('エチル'),ringBase('ベンゼン')],'ベンゼン環にエチル基1個。'),
+R('クロロベンゼン',3,M(6,[],[[1,'Cl']],true),[pre('クロロ'),ringBase('ベンゼン')],'ベンゼン環の水素1個を塩素で置換。'),
+R('ニトロベンゼン',3,M(6,[],[[1,'NO2']],true),[pre('ニトロ',['ニトロ','アミノ','クロロ','ブロモ']),ringBase('ベンゼン')],'ベンゼン環に−NO₂が結合する。'),
+...[[2,'o-','隣り合う1,2位'],[3,'m-','1個の炭素を挟む1,3位'],[4,'p-','向かい合う1,4位']].flatMap(([p,l,desc])=>[
+R(l+'ジクロロベンゼン',3,M(6,[],[[1,'Cl'],[p,'Cl']],true),[rloc(l),pre('ジクロロ',['クロロ','ジクロロ','ジメチル','ジブロモ']),ringBase('ベンゼン')],desc+'にClが1個ずつ。'),
+R(l+'キシレン',3,M(6,[],[[1,'Me'],[p,'Me']],true),[rloc(l),S('母体','キシレン',['キシレン','トルエン','フェノール','アニリン'])],desc+'にメチル基が1個ずつ。キシレンはジメチルベンゼン。')])
+];
+// 構造に関するグラフ判定。鎖の左右反転や別の炭素鎖の選び方でも同一なら正解。
+function valence(m,p){return (m.ring?3:(m.b[p-1]||0)+(m.b[p]||0))+m.a.filter(x=>x.p===p).reduce((s,x)=>s+(x.g==='O'?2:1),0)}
+function valid(m){return m.n>=1&&m.n<=6&&m.a.every(a=>a.p>=0&&a.p<m.n&&(!m.ring||a.g!=='O'))&&Array.from({length:m.n},(_,i)=>valence(m,i)<=4).every(Boolean)}
+function signature(m){
+ if(m.ring){let a=Array.from({length:6},(_,i)=>m.a.filter(x=>x.p===i).map(x=>x.g).sort().join('+'));let variants=[];for(const seq of [a,[...a].reverse()])for(let i=0;i<6;i++)variants.push(seq.slice(i).concat(seq.slice(0,i)).join('|'));return 'ring:'+variants.sort()[0]}
+ const nodes=[],edges=[];function node(el){nodes.push(el);edges.push([]);return nodes.length-1}function bond(i,j,o=1){edges[i].push([j,o]);edges[j].push([i,o])}
+ for(let i=0;i<m.n;i++)node('C');m.b.forEach((o,i)=>bond(i,i+1,o));
+ for(const {p,g} of m.a){if(g==='Me')bond(p,node('C'));else if(g==='Et'){const c=node('C');bond(p,c);bond(c,node('C'))}else if(g==='O')bond(p,node('O'),2);else if(g==='OH')bond(p,node('O'));else if(g==='COOH'){const c=node('C');bond(p,c);bond(c,node('O'),2);bond(c,node('O'))}else if(g==='NH2')bond(p,node('N'));else if(g==='NO2')bond(p,node('NO2'));else bond(p,node(g))}
+ function walk(i,parent){return nodes[i]+'('+edges[i].filter(([j])=>j!==parent).map(([j,o])=>o+walk(j,i)).sort().join(',')+')'}return nodes.map((_,i)=>walk(i,-1)).sort()[0]
+}
+function hlabel(h){return h===0?'C':h===1?'CH':'CH'+h}
+function svgText(s,x,y,size=17,extra=''){let spans=/^\d+$/.test(String(s))?esc(s):String(s).split(/(\d+)/).map(t=>/^\d+$/.test(t)?`<tspan font-size="70%" baseline-shift="sub">${t}</tspan>`:esc(t)).join('');return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" font-size="${size}" fill="#18343d" ${extra}>${spans}</text>`}
+function line(x1,y1,x2,y2,order=1){let dx=x2-x1,dy=y2-y1,len=Math.hypot(dx,dy)||1,ux=-dy/len,uy=dx/len;return Array.from({length:order},(_,i)=>{const d=(i-(order-1)/2)*4;return `<line x1="${x1+ux*d}" y1="${y1+uy*d}" x2="${x2+ux*d}" y2="${y2+uy*d}" stroke="#314e56" stroke-width="2" stroke-linecap="round"/>`}).join('')}
+function svgMol(m,numbered=false){let shapes='';const W=640,H=m.ring?180:150;
+ if(m.ring){const cx=320,cy=90,r=43;const pos=Array.from({length:6},(_,i)=>{let t=-Math.PI/2+i*Math.PI/3;return [cx+r*Math.cos(t),cy+r*Math.sin(t),t]});shapes+=`<polygon points="${pos.map(p=>p.slice(0,2).join(',')).join(' ')}" fill="none" stroke="#314e56" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="24" fill="none" stroke="#314e56" stroke-width="1.6"/>`;pos.forEach(([x,y,t],i)=>{if(numbered)shapes+=svgText(i+1,cx+(r-10)*Math.cos(t),cy+(r-10)*Math.sin(t),9,'font-weight="bold"');let att=m.a.find(a=>a.p===i);if(att){let ux=Math.cos(t),uy=Math.sin(t);shapes+=line(x,y,x+ux*16,y+uy*16);let tx=x+ux*34,ty=y+uy*26;if(Math.abs(ux)>.5)tx+=Math.sign(ux)*(groupLabel[att.g].length*3);shapes+=svgText(groupLabel[att.g],tx,ty,15)}})
+ }else{let dx=90,start=(W-(m.n-1)*dx)/2,y=75;for(let i=0;i<m.n;i++){let x=start+i*dx;let h=4-valence(m,i),a=m.a.filter(a=>a.p===i),label=hlabel(Math.max(0,h));if(i<m.n-1)shapes+=line(x+22,y,x+dx-22,y,m.b[i]);shapes+=svgText(label,x,y,19);if(numbered)shapes+=svgText(i+1,x+27,y-12,10,'opacity=".62"');a.forEach((t,j)=>{let dir=j%2===0?-1:1,dist=j>=2?34:0,ax=x+(j>=2?(j%2?dist:-dist):0),ay=y+dir*50;shapes+=line(x+(ax===x?0:(ax-x)*.34),y+dir*12,ax,ay-dir*12,t.g==='O'?2:1);shapes+=svgText(groupLabel[t.g],ax,ay,16)})}}
+ return `<svg class="molecule" viewBox="0 0 ${W} ${H}" role="img" aria-label="化学構造式">${shapes}</svg>`
+}
+const MODE={rapid:'01 物質名・早押し',name:'02 A 構造 → 名前',build:'02 B 名前 → 構造'};
+const TYPE={fn:'化学式 → 物質名',nf:'物質名 → 化学式',pn:'性質 → 物質名',sn:'構造式 → 物質名'};
+const DATA_KEY='chemical-name-lab-v1';
+let db={players:{},last:'プレイヤー'}, storage=true;
+try{const raw=localStorage.getItem(DATA_KEY);if(raw){const obj=JSON.parse(raw);if(obj&&obj.players)db=obj}}catch(e){storage=false}
+$('player').value=db.last||'プレイヤー';
+function save(){try{localStorage.setItem(DATA_KEY,JSON.stringify(db))}catch(e){storage=false;$('storageNote').hidden=false}}
+function player(){return $('player').value.trim()||'プレイヤー'}
+function pdata(){const p=player();if(!Object.hasOwn(db.players,p))Object.defineProperty(db.players,p,{value:{history:[],weak:{}},enumerable:true,writable:true,configurable:true});return db.players[p]}
+function renderHistory(){const d=pdata();const h=d.history;$('historyList').innerHTML=h.length?`<table><thead><tr><th>日時</th><th>モード</th><th>正解</th><th>所要時間</th></tr></thead><tbody>${h.slice(0,50).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.mode)}</td><td>${x.score}/${x.total}（${Math.round(x.score/x.total*100)}%）</td><td>${x.seconds.toFixed(1)}秒</td></tr>`).join('')}</tbody></table>`:'<p class="muted">まだ成績はありません。</p>';}
+$('player').addEventListener('change',()=>{db.last=player();save();renderHistory()});
+$('resetBtn').onclick=()=>{if(confirm('「'+player()+'」の成績・苦手記録をすべて削除しますか？')){delete db.players[player()];save();renderHistory()}};
+$('storageNote').hidden=storage;
+$('counts').textContent=`収録：物質 ${substances.length}種（無機${substances.filter(d=>d.cat==='無機').length}・有機${substances.filter(d=>d.cat==='有機').length}）、命名・構造 ${naming.length}種。`;
+let session=null,q=null,locked=false,choices=[],selected=[],model=null,started=0,elapsed=0,autoTimer=0,ticker=0;
+const show=(id,on)=>$(id).hidden=!on;
+const historyKey=(mode,x)=>mode==='rapid'?'r:'+x.item.name:mode+':'+x.name;
+function availableRapid(){
+ const cat=$('category').value,format=$('format').value;
+ return substances.filter(x=>cat==='all'||cat===x.cat).flatMap(item=>{
+ let types=['nf','pn',item.cat==='有機'&&format!=='fn'?'sn':'fn'];
+ return types.filter(t=>format==='all'||format===t).map(type=>({item,type}))
+ });
+}
+function start(mode){
+ const count=+$('count').value,d=pdata();db.last=player();save();
+ let pool=mode==='rapid'?availableRapid():naming.filter(x=>+$('level').value===0||x.level===+$('level').value);
+ if(!pool.length){alert('この条件で出題できる問題がありません。出題範囲・形式を変更してください。');return}
+ pool=shuffle(pool);
+ if($('priority').value==='weak'){
+ const weight=x=>{const p=d.weak[historyKey(mode,x)];return p? (p.wrong+1)/(p.seen+1)-p.seen*.005: .65};
+ pool.sort((a,b)=>weight(b)-weight(a))
+ }
+ if(mode==='rapid'&&$('format').value==='all'){let unique=[],rest=[],seen=new Set;for(const x of pool){if(seen.has(x.item.name))rest.push(x);else{unique.push(x);seen.add(x.item.name)}}pool=[...unique,...rest]}
+ const questions=pool.slice(0,count);
+ session={mode,questions,i:0,score:0,streak:0,best:0,records:[],player:player(),auto:$('pace').value==='auto'};
+ show('menu',false);show('history',false);show('result',false);show('game',true);show('homeBtn',true);
+ $('modeLabel').textContent=MODE[mode];document.activeElement?.blur();newQuestion();
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>start(b.dataset.mode));
+function clearTimers(){clearTimeout(autoTimer);clearInterval(ticker);autoTimer=0;ticker=0}
+function home(){clearTimers();session=null;q=null;show('game',false);show('result',false);show('menu',true);show('history',true);show('homeBtn',false);renderHistory()}
+$('homeBtn').onclick=()=>{if(session&&!$('game').hidden&&!confirm('現在の学習を終了してメニューに戻りますか？'))return;home()};
+function clock(){if(!locked)$('clock').textContent=((performance.now()-started)/1000).toFixed(1)}
+function newQuestion(){
+ clearTimers();locked=false;choices=[];selected=[];model=null;
+ q=session.questions[session.i];
+ $('score').textContent=session.score;$('streak').textContent=session.streak;$('clock').textContent='0.0';
+ $('progressLabel').textContent=`${session.i+1} / ${session.questions.length}`;
+ $('progress').style.width=(session.i/session.questions.length*100)+'%';
+ $('feedback').className='feedback';$('feedback').innerHTML='<span class="muted">回答してください。</span>';
+ $('nextBtn').disabled=true;$('nextBtn').textContent='次へ →';$('skipBtn').disabled=false;
+ if(session.mode==='rapid'){renderRapid()}else if(session.mode==='name'){renderName()}else{renderBuild()}
+ started=performance.now();ticker=setInterval(clock,100);
+}
+function formulaHtml(s){return s.split('·').map((p,i)=>{const m=i?p.match(/^(\d+)(.*)$/):null;return m?esc(m[1])+fhtml(m[2]):fhtml(p)}).join('·')}
+
+// 早押し専用。縮合構造式の原子団と結合を描く。カルボニルの C=O は明示。
+function rapidChain(labels,orders=[],branches=[]){
+ const nodes=labels.map((label,i)=>({label,x:62*i,y:0}));
+ const bonds=labels.slice(1).map((_,i)=>[i,i+1,orders[i]||1]);
+ for(const [index,label,dy,order=1] of branches){
+  nodes.push({label,x:nodes[index].x,y:dy});bonds.push([index,nodes.length-1,order]);
+ }
+ return {nodes,bonds};
+}
+const rapidStructures={
+ 'メタン':rapidChain(['C'],[],[[0,'H',-46],[0,'H',46]]),
+ 'エタン':rapidChain(['CH3','CH3']),
+ 'プロパン':rapidChain(['CH3','CH2','CH3']),
+ 'エチレン':rapidChain(['CH2','CH2'],[2]),
+ 'アセチレン':rapidChain(['HC','CH'],[3]),
+ 'メタノール':rapidChain(['CH3','OH']),
+ 'エタノール':rapidChain(['CH3','CH2','OH']),
+ 'エチレングリコール':rapidChain(['HO','CH2','CH2','OH']),
+ 'グリセリン':rapidChain(['HO','CH2','CH','CH2','OH'],[],[[2,'OH',-43]]),
+ 'ホルムアルデヒド':rapidChain(['H','C','H'],[],[[1,'O',-43,2]]),
+ 'アセトアルデヒド':rapidChain(['CH3','C','H'],[],[[1,'O',-43,2]]),
+ 'アセトン':rapidChain(['CH3','C','CH3'],[],[[1,'O',-43,2]]),
+ 'ギ酸':rapidChain(['H','C','OH'],[],[[1,'O',-43,2]]),
+ '酢酸':rapidChain(['CH3','C','OH'],[],[[1,'O',-43,2]]),
+ '酢酸エチル':rapidChain(['CH3','C','O','CH2','CH3'],[],[[1,'O',-43,2]]),
+ 'ギ酸メチル':rapidChain(['H','C','O','CH3'],[],[[1,'O',-43,2]]),
+ 'ジエチルエーテル':rapidChain(['CH3','CH2','O','CH2','CH3']),
+ '尿素':rapidChain(['H2N','C','NH2'],[],[[1,'O',-43,2]])
+};
+// メタンは4本の C−H 結合を全て描く。
+rapidStructures['メタン'].nodes.push({label:'H',x:-46,y:0},{label:'H',x:46,y:0});
+rapidStructures['メタン'].bonds.push([0,3,1],[0,4,1]);
+const rapidRings={'ベンゼン':'','トルエン':'CH3','フェノール':'OH','アニリン':'NH2','ニトロベンゼン':'NO2','安息香酸':'COOH'};
+// 早押し用の追加構造式。縮合構造式＋明示した結合を使い、環・幾何異性体・Fischer投影にも対応。
+const extraRapid=new Map(extraOrganic.map(r=>[r.name,r.graph]));
+function drawExtraRapid(item,g){
+ const nodes=[],bonds=[];let shapes='',bounds=[],kind=g.kind;
+ const width=s=>Math.max(12,s.length*5.9);
+ const add=(label,x,y)=>{nodes.push({label,x,y});return nodes.length-1};
+ const edge=(a,b,o=1)=>bonds.push([a,b,o]);
+ const box=(x,y,w,h)=>bounds.push([x-w,y-h,x+w,y+h]);
+ const ring=(cx,cy,r=38,aromatic=true)=>{let pts=Array.from({length:6},(_,i)=>[cx+r*Math.cos(i*Math.PI/3),cy-r*Math.sin(i*Math.PI/3)]);shapes+='<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#314e56" stroke-width="2"/>';if(aromatic)shapes+='<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*.55)+'" fill="none" stroke="#314e56" stroke-width="1.6"/>';box(cx,cy,r,r);return pts};
+ if(kind==='chain'){
+  let x=0;
+  g.labels.forEach((lab,i)=>{if(i)x+=width(g.labels[i-1])+width(lab)+25;add(lab,x,0);if(i)edge(i-1,i,g.orders[i-1]||1)});
+  for(const [i,lab,dy,o=1] of g.branches)edge(i,add(lab,nodes[i].x,dy),o);
+ }else if(kind==='arom'){
+  const r=38,pts=ring(0,0,r);
+  for(const [i,lab,leftLab] of g.subs){
+   let [x,y]=pts[i],ux=x/r,uy=y/r,txt=ux<-.1?(leftLab||lab):lab, lx=x+ux*28,ly=y+uy*29;
+   if(Math.abs(ux)>.1)lx+=Math.sign(ux)*width(txt);
+   const ex=x+ux*22,ey=y+uy*22;
+   shapes+=line(x,y,ex,ey);
+   add(txt,lx,ly);
+  }
+ }else if(kind==='geo'){
+  let c1=add('C',-27,0),c2=add('C',27,0);edge(c1,c2,2);
+  const dy=-42,dy2=g.cis?-42:42;
+  edge(c1,add(g.left,-27-width(g.left)-18,dy));
+  edge(c1,add('H',-63,42));
+  edge(c2,add(g.right,27+width(g.right)+18,dy2));
+  edge(c2,add('H',63,-dy2));
+ }else if(kind==='cycle'){
+  const pts=ring(0,0,40,false);
+  // 全頂点をCH2と表示（炭素骨格を省略しない）。結合の上から背景色で隠さず、別途描き直す。
+  shapes='';bounds=[];
+  pts.forEach(([x,y])=>add('CH2',x*1.43,y*1.43));for(let i=0;i<6;i++)edge(i,(i+1)%6);
+ }else if(kind==='naph'){
+  // 2つの六員環が一辺を共有する。芳香族の二重結合はKekulé式（5本）。
+  const a=37,h=a*Math.sqrt(3)/2;
+  // 共有辺が縦になる標準的な縮合六角形を直接構成
+  const pts=[[-2*h,-a/2],[-h,-a],[0,-a/2],[0,a/2],[-h,a],[-2*h,a/2],[h,-a],[2*h,-a/2],[2*h,a/2],[h,a]];
+  const es=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0],[2,6],[6,7],[7,8],[8,9],[9,3]];
+  const doubles=new Set(['0:1','2:3','4:5','6:7','8:9']);
+  es.forEach(([a,b])=>{const [x,y]=pts[a],[xx,yy]=pts[b];shapes+=line(x,y,xx,yy,doubles.has(a+':'+b)?2:1)});
+  box(0,0,2*h+3,a+3);
+ }else if(kind==='diazo'){
+  ring(-65,0,36);shapes+=line(-29,0,-10,0);let a=add('N',0,0),b=add('N⁺',49,0);edge(a,b,3);add('Cl⁻',100,0);
+ }else if(kind==='azo'){
+  ring(-95,0,34);ring(95,0,34);let a=add('N',-32,0),b=add('N',32,0);edge(a,b,2);
+  shapes+=line(-61,0,-43,0)+line(43,0,61,0)+line(129,0,151,0);add('OH',171,0);
+ }else if(kind==='fischer'){
+  const dy=27;let y=0;
+  add(g.ketone?'CH2OH':'CHO',0,y);
+  if(g.ketone){shapes+=line(0,12,0,dy-10);y=dy;add('C',0,y);add('O',40,y);shapes+=line(11,y,27,y,2)}
+  let centerLabel=true;
+  for(const side of g.pattern){
+   shapes+=line(0,y+(centerLabel?11:0),0,y+dy-(side==='D'?11:0));
+   y+=dy;centerLabel=side==='D';
+   if(side==='D'){add('CH2',0,y);continue}
+   add(side==='R'?'H':'HO',-40,y);add(side==='R'?'OH':'H',40,y);
+   shapes+=line(-26,y,26,y);box(0,y,2,2);
+  }
+  shapes+=line(0,y+(g.pattern.endsWith('D')?11:0),0,y+dy-11);
+  add('CH2OH',0,y+dy);
+ }
+ function pad(n,ux,uy){
+  // 長い原子団ラベルを避けた位置から結合線を開始する。
+  const wx=width(n.label)+1,hy=12;
+  return 1/Math.max(Math.abs(ux)/wx,Math.abs(uy)/hy);
+ }
+ for(const [a,b,o] of bonds){const n=nodes[a],m=nodes[b],dx=m.x-n.x,dy=m.y-n.y,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l;
+  const p=Math.min(pad(n,ux,uy),l*.42),q=Math.min(pad(m,ux,uy),l*.42);
+  shapes+=line(n.x+ux*p,n.y+uy*p,m.x-ux*q,m.y-uy*q,o)
+ }
+ for(const n of nodes){shapes+=svgText(n.label,n.x,n.y,kind==='fischer'?18:21);box(n.x,n.y,width(n.label),13)}
+ const xmin=Math.min(...bounds.map(b=>b[0]))-10,xmax=Math.max(...bounds.map(b=>b[2]))+10,
+       ymin=Math.min(...bounds.map(b=>b[1]))-9,ymax=Math.max(...bounds.map(b=>b[3]))+9;
+ const w=Math.max(120,xmax-xmin),h=Math.max(100,ymax-ymin);
+ const vb=[(xmin+xmax-w)/2,(ymin+ymax-h)/2,w,h].join(' ');
+ return '<svg class="rapid-structure'+(kind==='fischer'?' fischer':'')+'" xmlns="http://www.w3.org/2000/svg" viewBox="'+vb+'" role="img" aria-label="'+esc(item.display)+'">'+shapes+'</svg>';
+}
+
+function rapidStructure(item){
+ if(extraRapid.has(item.name))return drawExtraRapid(item,extraRapid.get(item.name));
+ let shapes='',viewBox='';
+ if(Object.hasOwn(rapidRings,item.name)){
+  const sub=rapidRings[item.name],r=36;
+  const pts=Array.from({length:6},(_,i)=>[r*Math.cos(i*Math.PI/3),r*Math.sin(i*Math.PI/3)]);
+  shapes='<polygon points="'+pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#314e56" stroke-width="2"/><circle cx="0" cy="0" r="21" fill="none" stroke="#314e56" stroke-width="1.6"/>';
+  if(sub==='COOH'){
+   shapes+=line(36,0,65,0)+svgText('C',77,0,21)+line(90,0,112,0)+svgText('OH',130,0,21)+line(77,-12,77,-33,2)+svgText('O',77,-45,21);
+   viewBox='-51 -64 215 112';
+  }else if(sub){
+   shapes+=line(36,0,65,0)+svgText(sub,88,0,21);viewBox='-51 -53 174 106';
+  }else viewBox='-55 -53 110 106';
+ }else{
+  const graph=rapidStructures[item.name];
+  if(!graph)throw new Error('早押し構造データがありません: '+item.name);
+  const {nodes,bonds}=graph;
+  function edgePadding(n,dx,dy){
+   // 原子団ラベルの外側まで結合を伸ばす。
+   return Math.abs(dx)>Math.abs(dy)?Math.max(10,n.label.length*5.7+3):13;
+  }
+  for(const [a,b,o] of bonds){
+   const n=nodes[a],m=nodes[b],dx=m.x-n.x,dy=m.y-n.y,len=Math.hypot(dx,dy),u=dx/len,v=dy/len;
+   const p=edgePadding(n,dx,dy),q=edgePadding(m,dx,dy);
+   shapes+=line(n.x+u*p,n.y+v*p,m.x-u*q,m.y-v*q,o);
+  }
+  for(const n of nodes)shapes+=svgText(n.label,n.x,n.y,21);
+  const xmin=Math.min(...nodes.map(n=>n.x-Math.max(12,n.label.length*6.5)))-12;
+  const xmax=Math.max(...nodes.map(n=>n.x+Math.max(12,n.label.length*6.5)))+12;
+  const ymin=Math.min(...nodes.map(n=>n.y))-22,ymax=Math.max(...nodes.map(n=>n.y))+22;
+  const w=Math.max(132,xmax-xmin),h=Math.max(100,ymax-ymin);
+  viewBox=[(xmin+xmax-w)/2,(ymin+ymax-h)/2,w,h].join(' ');
+ }
+ return '<svg class="rapid-structure" xmlns="http://www.w3.org/2000/svg" viewBox="'+viewBox+'" role="img" aria-label="'+esc(item.display)+'">'+shapes+'</svg>';
+}
+function rapidTypeLabel(type,item){
+ return item.cat==='有機'?(type==='nf'?'物質名 → 構造式':type==='fn'||type==='sn'?'構造式 → 物質名':TYPE[type]):TYPE[type];
+}
+function rapidAnswerLabel(item){return item.cat==='有機'?item.name:item.name+' · '+item.formula}
+function rapidResult(good,item,attempt){
+ finishAnswer(good,rapidAnswerLabel(item),item.prop,attempt);
+ if(item.cat==='有機'){
+  // 早押しの性質問題も解答後に構造を確認する。
+  if(q.type==='pn')$('feedback').innerHTML+='<div class="rapid-feedback-structure">'+rapidStructure(item)+'</div>';
+  session.records[session.records.length-1].answer=item.name+' · '+item.display;
+ }
+}
+
+function renderRapid(){
+ const {item,type}=q,formula=type==='nf',category=item.cat;
+ const same=substances.filter(x=>x!==item&&x.cat===category);
+ const groups=shuffle(same.filter(x=>x.family===item.family)).concat(shuffle(same.filter(x=>x.family!==item.family)),shuffle(substances.filter(x=>x.cat!==category)));
+ const key=x=>formula?(x.cat==='有機'?x.display:x.formula):x.name;
+ let opts=[item],used=new Set([key(item)]);
+ for(const x of groups){if(!used.has(key(x))){opts.push(x);used.add(key(x))}if(opts.length===4)break}
+ choices=shuffle(opts);
+ $('typeLabel').textContent=rapidTypeLabel(type,item);
+ $('extra').textContent=item.cat+'物質';
+ const structuralPrompt=item.cat==='有機'&&(type==='fn'||type==='sn');
+ const txt=type==='fn'?formulaHtml(item.formula):type==='sn'?formulaHtml(item.display):esc(type==='nf'?item.name:item.prop);
+ $('question').innerHTML=structuralPrompt?'<div class="drawing">'+rapidStructure(item)+'</div>':`<div class="prompt ${type==='pn'?'property':''} ${type==='fn'||type==='sn'?'chem':''}">${txt}</div>`;
+ $('interaction').innerHTML=`<div class="choices">${choices.map((x,i)=>`<button class="choice ${formula?'chem':''} ${formula&&x.cat==='有機'?'structure-choice':''}" data-choice="${i}"><span class="key">${i+1}</span>${formula?(x.cat==='有機'?rapidStructure(x):formulaHtml(x.formula)):esc(x.name)}</button>`).join('')}</div>`;
+ document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>answerRapid(+b.dataset.choice));
+ $('shortcut').textContent='1〜4：回答　Space / Enter：次へ';
+}
+function answerRapid(i){
+ if(locked||!choices[i])return;
+ const good=choices[i]===q.item;
+ document.querySelectorAll('[data-choice]').forEach((b,j)=>{b.disabled=true;if(choices[j]===q.item)b.classList.add('good');else if(j===i)b.classList.add('bad')});
+ rapidResult(good,q.item,q.type==='nf'?(choices[i].cat==='有機'?choices[i].display:choices[i].formula):choices[i].name);
+ if(good&&session.auto)autoTimer=setTimeout(next,850)
+}
+function renderName(){
+ $('typeLabel').textContent='部品を組み合わせる';$('extra').textContent='Lv.'+q.level+' · 系統名・指定表記';
+ selected=q.parts.map(()=>null);
+ $('question').innerHTML='<div class="drawing">'+svgMol(q.mol)+'</div>';
+ const opts=q.parts.map(p=>shuffle(p.opts));
+ $('interaction').innerHTML=`<div id="slotrow" class="slotrow"></div><div class="parts">${q.parts.map((p,i)=>`<div class="part"><span class="partlabel">${esc(p.label)}</span>${opts[i].map((s,j)=>`<button data-part="${i}" data-opt="${j}">${esc(s)}</button>`).join('')}</div>`).join('')}</div><div class="row" style="margin-top:7px"><button id="judge" class="primary" disabled>名前を判定</button><button id="clearParts" class="small">組み立て直す</button></div>`;
+ document.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{if(locked)return;selected[+b.dataset.part]=opts[+b.dataset.part][+b.dataset.opt];syncName(opts)});
+ $('clearParts').onclick=()=>{selected.fill(null);syncName(opts)};
+ $('judge').onclick=answerName;
+ syncName(opts);$('shortcut').textContent='Enter：判定　Space：次へ';
+}
+function syncName(opts){
+ $('slotrow').innerHTML=selected.map(v=>`<span class="slot ${v?'filled':''}">${esc(v||'？')}</span>`).join('');
+ document.querySelectorAll('[data-part]').forEach(b=>b.classList.toggle('selected',selected[+b.dataset.part]===opts[+b.dataset.part][+b.dataset.opt]));
+ $('judge').disabled=selected.some(v=>v===null)
+}
+function answerName(){
+ if(locked||selected.some(v=>v===null))return;
+ const answer=selected.join('');const good=answer===q.name;
+ document.querySelectorAll('#interaction button').forEach(b=>b.disabled=true);
+ finishAnswer(good,q.name,q.why,answer);
+}
+function renderBuild(){
+ $('typeLabel').textContent='構造を組み立てる';$('extra').textContent='Lv.'+q.level+' · 結合・官能基';
+ $('question').innerHTML=`<div class="prompt" style="min-height:56px;font-size:clamp(22px,3vw,31px)">${esc(q.name)}</div>`;
+ model=M(2);
+ $('interaction').innerHTML=`<div class="drawing" id="liveMol"></div><div class="editor" style="margin-top:5px"><div class="line"><label>骨格</label><button id="chainBtn" class="small selected">炭素鎖</button><button id="ringBtn" class="small">ベンゼン環</button><label id="carbonLabel" for="carbonCount" style="min-width:0">主鎖炭素数</label><select id="carbonCount" aria-label="主鎖炭素数">${[1,2,3,4,5,6].map(n=>`<option value="${n}" ${n===2?'selected':''}>${n}</option>`).join('')}</select></div><div class="line" id="bondLine"><label>炭素間の結合</label><div class="row compact" id="bondControls"></div></div><div class="line"><label for="position">基を付ける</label><select id="position" aria-label="結合させる位置"></select><select id="group" aria-label="付ける基"></select><button id="addGroup" class="small">＋追加</button></div><div class="line"><label>付加した基</label><div class="chips" id="attached"></div></div><div class="row spread"><span id="editorMessage" class="muted" aria-live="polite">炭素の水素数は原子価4に合わせて自動調整。</span><div class="row"><button id="clearBuild" class="small">初期化</button><button id="judge" class="primary">構造を判定</button></div></div></div>`;
+ $('chainBtn').onclick=()=>{if(!model.ring)return;model=M(2);syncBuild('炭素鎖に変更しました。')};
+ $('ringBtn').onclick=()=>{if(model.ring)return;model=M(6,[],[],true);syncBuild('ベンゼン環に変更しました。')};
+ $('carbonCount').onchange=()=>{const n=+$('carbonCount').value;model={n,ring:false,b:Array.from({length:n-1},(_,i)=>model.b[i]||1),a:model.a.filter(a=>a.p<n)};syncBuild('主鎖炭素数を変更しました。')};
+ $('addGroup').onclick=()=>{const p=+$('position').value,g=$('group').value;let m={...model,a:[...model.a,{p,g}]};if(!valid(m)){syncBuild('原子価を超えるため追加できません。',true);return}model=m;syncBuild('基を追加しました。')};
+ $('clearBuild').onclick=()=>{model=M(2);syncBuild('初期化しました。')};
+ $('judge').onclick=answerBuild;syncBuild();$('shortcut').textContent='Enter：判定　Space：次へ';
+}
+function syncBuild(message='',warn=false){
+ $('liveMol').innerHTML=svgMol(model,true);
+ $('chainBtn').classList.toggle('selected',!model.ring);$('ringBtn').classList.toggle('selected',model.ring);
+ $('carbonCount').hidden=model.ring;$('carbonLabel').hidden=model.ring;$('carbonCount').value=String(model.n);
+ $('bondLine').hidden=model.ring||model.n===1;
+ $('bondControls').innerHTML=model.b.map((b,i)=>`<button data-bond="${i}" class="small" aria-label="${i+1}番目と${i+2}番目の炭素間の結合、現在${b}重">${i+1} ${['','−','=','≡'][b]} ${i+2}</button>`).join('')+'<span class="muted">クリックで切替</span>';
+ document.querySelectorAll('[data-bond]').forEach(btn=>btn.onclick=()=>{const i=+btn.dataset.bond;const m={...model,b:[...model.b]};m.b[i]=m.b[i]%3+1;if(!valid(m)){if(m.b[i]!==1){m.b[i]=1}else return}model=m;syncBuild()});
+ let pos=$('position').value;let group=$('group').value;
+ $('position').innerHTML=Array.from({length:model.n},(_,i)=>`<option value="${i}">${i+1} 番</option>`).join('');if(+pos<model.n&&pos!=='')$('position').value=pos;
+ $('group').innerHTML=Object.entries(groupNames).filter(([g])=>model.ring?g!=='O':g!=='NO2').map(([g,v])=>`<option value="${g}">${esc(v)}</option>`).join('');if([...$('group').options].some(o=>o.value===group))$('group').value=group;
+ $('attached').innerHTML=model.a.length?model.a.map(({p,g},i)=>`<button data-remove="${i}" class="chip" title="取り除く">${p+1}:${esc(groupLabel[g])} ×</button>`).join(''):'<span class="muted">なし</span>';
+ document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{model.a.splice(+b.dataset.remove,1);syncBuild()});
+ $('editorMessage').textContent=message||'水素は原子価4に合わせて自動調整。';$('editorMessage').className=warn?'warn':'muted';
+}
+function hideBuildEditor(){const el=document.querySelector('#interaction .editor');if(el)el.hidden=true}
+function answerBuild(){
+ if(locked)return;
+ if(!valid(model)){return}
+ const good=signature(model)===signature(q.mol);
+ document.querySelectorAll('#interaction button,#interaction select').forEach(b=>b.disabled=true);
+ finishAnswer(good,q.name,q.why,'組み立てた構造');
+ hideBuildEditor();$('liveMol').insertAdjacentHTML('afterbegin','<div class="muted" style="text-align:center">あなたの構造</div>');if(!good){$('feedback').innerHTML+=`<div><span class="muted">正解の構造</span>${svgMol(q.mol)}</div>`}
+}
+function finishAnswer(good,answer,why,attempt){
+ if(locked)return;
+ locked=true;clearTimers();elapsed=(performance.now()-started)/1000;$('clock').textContent=elapsed.toFixed(1);
+ if(good){session.score++;session.streak++;session.best=Math.max(session.best,session.streak)}else session.streak=0;
+ $('score').textContent=session.score;$('streak').textContent=session.streak;
+ $('feedback').className='feedback '+(good?'ok':'ng');
+ $('feedback').innerHTML=`<div class="mark">${good?'○ 正解！':'× 不正解'} <span style="font-size:16px">${esc(answer)}</span></div><p>${esc(why)}</p>`;
+ $('skipBtn').disabled=true;$('nextBtn').disabled=false;$('nextBtn').textContent=session.i===session.questions.length-1?'結果を見る →':'次へ →';
+ const key=historyKey(session.mode,q);const d=pdata();const w=d.weak[key]||{seen:0,wrong:0};w.seen++;w.wrong+=good?0:1;d.weak[key]=w;save();
+ session.records.push({good,answer,why,attempt,elapsed,type:session.mode==='rapid'?rapidTypeLabel(q.type,q.item):MODE[session.mode]})
+}
+function skip(){
+ if(locked)return;
+ if(session.mode==='rapid'){document.querySelectorAll('[data-choice]').forEach((b,j)=>{b.disabled=true;if(choices[j]===q.item)b.classList.add('good')});rapidResult(false,q.item,'未回答')}
+ else {document.querySelectorAll('#interaction button,#interaction select').forEach(b=>b.disabled=true);finishAnswer(false,q.name,q.why,'未回答');if(session.mode==='build'){hideBuildEditor();$('feedback').innerHTML+='<div><span class="muted">正解の構造</span>'+svgMol(q.mol)+'</div>'}}
+}
+function next(){
+ if(!locked||!session)return;
+ clearTimers();session.i++;
+ if(session.i>=session.questions.length)results();else newQuestion()
+}
+$('nextBtn').onclick=next;$('skipBtn').onclick=skip;
+function results(){
+ clearTimers();const s=session,seconds=s.records.reduce((v,r)=>v+r.elapsed,0),pct=Math.round(100*s.score/s.questions.length);
+ const d=pdata();d.history.unshift({date:new Date().toLocaleString('ja-JP'),mode:MODE[s.mode],score:s.score,total:s.questions.length,seconds:seconds});d.history=d.history.slice(0,150);save();
+ show('game',false);show('result',true);show('history',true);
+ $('result').innerHTML=`<h2>学習結果</h2><p class="muted">${esc(s.player)} · ${MODE[s.mode]}</p><div class="stats"><span>正解 <b>${s.score}/${s.questions.length}</b></span><span>正答率 <b>${pct}%</b></span><span>最長連続 <b>${s.best}</b></span><span>平均回答 <b>${(seconds/s.questions.length).toFixed(1)}</b> 秒</span></div><div class="row" style="margin:10px 0"><button id="again" class="primary">同じモードでもう一度</button><button id="back">メニューへ</button></div><h3>解答記録</h3><div class="scroll"><table><thead><tr><th>正誤</th><th>答え</th><th>解説</th><th>時間</th></tr></thead><tbody>${s.records.map(r=>`<tr><td class="${r.good?'':'warn'}">${r.good?'○':'×'}</td><td>${esc(r.answer)}${r.good?'':'<br><small>回答：'+esc(r.attempt)+'</small>'}</td><td>${esc(r.why)}</td><td>${r.elapsed.toFixed(1)}秒</td></tr>`).join('')}</tbody></table></div>`;
+ $('again').onclick=()=>start(s.mode);$('back').onclick=home;renderHistory();session=null
+}
+document.addEventListener('keydown',e=>{
+ if(!session||$('game').hidden||e.repeat||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(['INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName))return;
+ if(locked&&(e.code==='Space'||e.key==='Enter')){e.preventDefault();next();return}
+ if(!locked&&session.mode==='rapid'&&/^[1-4]$/.test(e.key)){e.preventDefault();answerRapid(+e.key-1);return}
+ if(!locked&&session.mode!=='rapid'&&e.key==='Enter'){if(document.activeElement?.tagName==='BUTTON'&&document.activeElement!==$('judge'))return;e.preventDefault();session.mode==='name'?answerName():answerBuild()}
+});
+renderHistory();
+</script></body></html>
