@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>コロイド瞬発クイズ</title>
+<style>
+:root{color-scheme:dark;--bg:#112128;--panel:#1a3038;--line:#36525b;--ink:#edf6f4;--muted:#abc4c7;--accent:#a9e9d4;--good:#8ce6b3;--bad:#ffaba1;--gold:#f8ce82;--shade:#10262e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse 120% 120% at 20% 0%,#274c4c,var(--bg) 55%);color:var(--ink);font-family:"Yu Gothic UI","Meiryo",sans-serif;font-size:16px;line-height:1.5;min-height:100vh}button,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}button:disabled{cursor:default}.shell{max-width:1020px;margin:auto;padding:18px 23px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-bottom:13px}.brand{display:flex;align-items:center;gap:12px}.logo{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#315957;border:1px solid #608982;color:var(--accent);font-size:26px;font-weight:900}.brand h1{font-size:25px;line-height:1.2;margin:0;letter-spacing:.035em}.micro{font-weight:bold;letter-spacing:.06em;color:var(--muted);font-size:11px;margin-bottom:3px}.nav{display:flex;gap:6px}.btn,.nav button{background:#28434b;border:1px solid var(--line);border-radius:9px;padding:9px 15px;font-weight:700;white-space:nowrap}.btn:hover,.nav button:hover{border-color:var(--accent)}.primary{background:var(--accent);border-color:var(--accent);color:#103934}.primary:hover{background:#c2f7e7}.nav button.active{background:var(--accent);color:#103934;border-color:var(--accent)}.btn:disabled{opacity:.4}.small{font-size:13px;color:var(--muted)}main{padding-top:16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 8px 28px #08171b50}.start{max-width:720px;margin:auto;padding:30px}.title{font-size:25px;margin:0 0 6px;line-height:1.35}.sub{color:var(--muted);margin:0 0 23px;font-size:14px}.setting{margin:20px 0}.setting label{display:block;color:var(--muted);font-size:13px;font-weight:700;margin-bottom:7px}.seg{display:flex;gap:8px}.seg button{flex:1;border:1px solid var(--line);background:#213f48;border-radius:9px;padding:13px 9px;text-align:center;font-weight:700}.seg button.active{background:#335e58;border-color:var(--accent);color:#e0fff5;box-shadow:inset 0 -3px var(--accent)}.seg button:hover{border-color:var(--accent)}.seg strong{font-size:20px}.seg small{display:block;color:var(--muted);font-weight:400;font-size:12px}.setting #start{width:100%;font-size:18px;padding:13px}.key{font-family:inherit;display:inline-flex;align-items:center;justify-content:center;min-width:23px;min-height:22px;border:1px solid #6b858b;border-radius:5px;padding:0 5px;font-size:12px;vertical-align:middle;color:var(--muted);background:#162d35}.controls{text-align:center;color:var(--muted);font-size:13px}.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.play{padding:21px 26px 19px}.hud{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-bottom:11px}.hud .number{font-size:24px;font-weight:800;white-space:nowrap}.hud .number small{font-size:14px;color:var(--muted);font-weight:500}.hud .score{text-align:right;font-size:22px;font-weight:800;color:var(--accent);white-space:nowrap}.streak{color:var(--gold);font-size:13px;white-space:nowrap}.progress{display:flex;gap:3px;margin:0 0 14px;height:8px}.progress i{flex:1;background:#38515a;border-radius:2px}.progress .good{background:#80d8ad}.progress .bad{background:#e78b84}.progress .current{background:#e5c288}.clock{display:flex;align-items:center;gap:14px;margin-bottom:15px}.clock .track{height:13px;border-radius:9px;overflow:hidden;background:#0d252d;flex:1}.clock .fill{background:var(--accent);height:100%;width:100%;transition:background-color .1s}.clock.urgent .fill{background:#f3a18d}.clock strong{font-variant-numeric:tabular-nums;font-size:24px;min-width:70px;text-align:right}.qarea{height:clamp(125px,22vh,200px);display:flex;align-items:center;justify-content:center;padding:8px 23px;text-align:center;background:#11272f;border:1px solid #36515a;border-radius:12px}.statement{font-size:clamp(22px,3.1vw,35px);line-height:1.6;font-weight:700;overflow-wrap:anywhere}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:13px 0 10px}.answer{display:flex;align-items:center;justify-content:center;gap:16px;min-height:103px;border:2px solid #44646d;background:#203e49;border-radius:12px;font-weight:700;font-size:19px}.answer:hover:not(:disabled){transform:translateY(-2px);border-color:var(--accent);background:#2d4f58}.answer .mark{font-size:51px;line-height:1}.answer[data-value="1"] .mark{color:#9ae7bc}.answer[data-value="0"] .mark{color:#ffb4aa}.answer .key{margin-left:8px}.answer.right{border-color:#84d9a7;background:#265440;box-shadow:0 0 0 1px #84d9a7}.answer.wrong{border-color:#f6a098;background:#613c3d}.answer:disabled:not(.right):not(.wrong){opacity:.42}.feedback{height:91px;display:flex;align-items:center;gap:13px;padding:10px 15px;border-radius:11px;border:1px solid var(--line);background:#152d36;visibility:hidden;overflow:hidden}.feedback.show{visibility:visible}.feedback.good{background:#1e493a;border-color:#65b48a}.feedback.bad{background:#492f35;border-color:#c68179}.feedback strong{font-size:21px;white-space:nowrap}.feedback.good strong{color:#a8f5c4}.feedback.bad strong{color:#ffbcaf}.feedback p{margin:0;line-height:1.45;font-size:15px}.feedback p b{font-weight:700}.playfoot{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}.playfoot .btn{font-size:13px;padding:7px 12px}.tip{background:radial-gradient(ellipse at 10% 0%,#6c542c,#292f2a 70%);border-color:#9d8154;min-height:430px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 26px}.tip-tag{color:#ffda92;font-size:12px;letter-spacing:.18em;font-weight:900;margin-bottom:8px}.tip h2{font-size:clamp(23px,4vw,34px);margin:0 0 10px;color:#fff3d6}.tip .lead{font-size:clamp(16px,2.2vw,21px);margin:0;color:#ffeacb;font-weight:700}.tip .detail{color:#f2dcb6;font-size:15px;max-width:700px;margin:12px 0 18px}.tipvisual{display:flex;align-items:center;justify-content:center;gap:12px;min-height:133px;width:100%;max-width:720px;padding:16px 0}.tipvisual .diagram{display:flex;align-items:center;justify-content:center;gap:12px;flex:1}.chip{padding:15px 14px;background:#514b39;border:1px solid #9a8a61;border-radius:9px;min-width:88px;flex:1;max-width:235px;color:#fff2cf;font-weight:700;line-height:1.4}.chip b{display:block;font-size:23px;margin:2px;color:#fdf1cf}.chip small{font-size:12px;color:#e5cb99;display:block}.arrow{font-size:27px;color:#fbe1ac}.dots{display:flex;gap:10px;align-items:center;justify-content:center;height:55px}.ball{display:block;border-radius:50%;background:#b7e2cf;border:1px solid #dcfae8;width:13px;height:13px}.ball.med{width:23px;height:23px;background:#b6d0df}.ball.big{width:42px;height:42px;background:#d3b184;border-color:#f6d7ae}.ball.yellow{background:#f1c77e;border-color:#ffe9c3}.ball.dark{background:#513a2b;border-color:#bb9e78}.ball.ion{display:grid;place-items:center;font-size:19px;font-weight:900;color:#29302a;width:50px;height:50px;background:#c3e5d6}.tipclock{width:min(80%,360px);height:5px;background:#191d18;border-radius:4px;overflow:hidden;margin:5px auto 12px}.tipclock i{display:block;height:100%;width:100%;background:#f4ce80}.tip .btn{background:#534f3d;border-color:#947b4a;color:#fff2c9;font-size:14px}.tipstatus{font-size:13px;color:#dcc899}.resulthead h2{margin:0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}.metric{background:var(--shade);border:1px solid var(--line);border-radius:10px;padding:13px}.metric span{display:block;color:var(--muted);font-size:12px}.metric b{font-size:25px;color:var(--accent)}.topicgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 18px}.topic{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;padding:8px 10px;border-radius:8px;background:var(--shade)}.topic span{color:var(--muted)}.review{max-height:300px;overflow:auto;margin-top:13px;border-top:1px solid var(--line)}.reviewitem{border-bottom:1px solid var(--line);padding:9px 2px;font-size:14px}.reviewitem p{margin:2px 0;color:var(--muted)}.reviewitem .cor{color:#b8ead0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.actions .primary{flex:1}.history{overflow:auto;max-height:360px}.history table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}.history th,.history td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}.history th{color:var(--muted)}.history td:last-child{text-align:right}.danger{color:#ffb4a9;border-color:#93635f}.notice{color:#f9da9f;background:#493e2d;border:1px solid #8e784e;border-radius:7px;padding:8px;margin-bottom:10px;font-size:13px}.item-hidden{display:none!important}.pauseoverlay{position:fixed;inset:0;background:#061216bd;z-index:5;display:grid;place-items:center;padding:20px}.pausebox{max-width:400px;width:100%;background:#203a43;border:1px solid #738d91;border-radius:14px;padding:27px;text-align:center}.pausebox h2{margin:0 0 15px}.pausebox .btn{width:100%;margin:5px}.footer{margin:13px 0;text-align:center;font-size:11px;color:var(--muted)}.footer a{color:var(--muted)}
+@media(max-width:680px){.shell{padding:12px}header{flex-wrap:wrap}.brand h1{font-size:21px}.nav{width:100%}.nav button{flex:1;font-size:13px;padding:7px}.panel,.start,.play{padding:14px}.title{font-size:21px}.seg button{padding:10px 4px}.seg strong{font-size:17px}.hud .number,.hud .score{font-size:19px}.streak{font-size:12px}.qarea{padding:8px;height:clamp(146px,25vh,210px)}.statement{font-size:clamp(19px,5.5vw,26px)}.answers{gap:8px}.answer{min-height:94px;gap:5px;font-size:14px}.answer .mark{font-size:40px}.answer .key{display:none}.feedback{height:115px;gap:6px;padding:9px;align-items:flex-start;flex-direction:column}.feedback strong{font-size:18px}.feedback p{font-size:13px}.playfoot .small{font-size:11px}.tip{min-height:400px;padding:18px 12px}.tipvisual{gap:5px}.chip{padding:9px 5px;min-width:65px;font-size:12px}.chip b{font-size:18px}.chip small{font-size:10px}.arrow{font-size:18px}.ball.ion{width:38px;height:38px;font-size:15px}.metrics{grid-template-columns:1fr 1fr}.topicgrid{grid-template-columns:1fr}.actions .btn{flex:1;font-size:14px}.tipvisual .diagram{gap:4px}.dots{gap:5px}.controls{font-size:11px}}
+@media(min-width:681px) and (max-height:740px){.shell{padding-top:9px}header{padding-bottom:8px}main{padding-top:9px}.play{padding:13px 21px 12px}.hud{margin-bottom:8px}.progress{margin-bottom:9px}.clock{margin-bottom:9px}.qarea{height:clamp(112px,20vh,155px)}.answers{margin:9px 0 7px}.answer{min-height:84px}.feedback{height:81px}.playfoot{margin-top:6px}.footer{margin:7px 0}.start{padding:19px}.setting{margin:15px 0}}
+@media(prefers-reduced-motion:reduce){.answer:hover:not(:disabled){transform:none}}
+/* The TIPS intermission has its own stage and cheerful particle mascot. */
+.tip{position:relative;overflow:hidden;min-height:448px}
+.tip-topline{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 6px}
+.tip-topline .tip-tag{margin:0}
+.tip-break{border-radius:20px;padding:4px 12px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#392b14;background:#f8d591}
+.tip-intro{display:flex;align-items:center;justify-content:center;gap:22px;width:100%;max-width:810px;min-height:169px;text-align:left}
+.tip-copy{flex:1;min-width:0;text-align:left}
+.tip-copy h2{margin-bottom:10px}
+.mascot-stage{position:relative;isolation:isolate;flex:none;width:180px;height:174px;text-align:center}
+.mascot-ground{position:absolute;left:37px;top:134px;width:106px;height:15px;border-radius:50%;background:#151b16;opacity:.42;animation:mascotShadow 1.35s ease-in-out infinite}
+.mascot-dancer{position:absolute;left:27px;top:0;width:126px;height:145px;transform-origin:50% 91%;animation:mascotDance 1.35s ease-in-out infinite}
+.mascot-head{position:absolute;z-index:4;left:21px;top:6px;width:84px;height:78px;border-radius:48% 50% 46% 48%;border:2px solid #d2f6e6;background:radial-gradient(circle at 24% 16%,#f4ffef 0 4%,transparent 5%),radial-gradient(ellipse at 34% 23%,#bbf4d6,#70c9b3 58%,#3c9d91 100%);box-shadow:inset -5px -7px 0 #317d6a55,0 2px 7px #142d2355;transform-origin:50% 92%;animation:mascotHead 1.35s ease-in-out infinite}
+.mascot-head:before{content:"";position:absolute;width:23px;height:10px;border-radius:50%;background:#f3fff0b8;top:13px;left:13px;transform:rotate(-32deg)}
+.mascot-grain{position:absolute;border-radius:50%;background:#e9f9cf;border:1px solid #efffe3;box-shadow:inset -1px -2px #73aa85;width:9px;height:9px;z-index:1}
+.mascot-grain.g1{left:45px;top:10px;width:11px;height:11px;background:#f6db95;border-color:#fff0c2}
+.mascot-grain.g2{left:62px;top:23px;width:8px;height:8px}
+.mascot-grain.g3{left:12px;top:37px;width:8px;height:8px;background:#d5efdd}
+.mascot-grain.g4{left:63px;top:49px;width:9px;height:9px;background:#f4e1a7}
+.mascot-eye{position:absolute;z-index:2;top:34px;width:8px;height:13px;background:#214039;border-radius:55%}
+.mascot-eye.left{left:23px}.mascot-eye.right{right:23px}
+.mascot-eye:after{content:"";position:absolute;top:2px;left:2px;width:3px;height:4px;border-radius:50%;background:#e6fff3}
+.mascot-cheek{position:absolute;top:48px;width:11px;height:6px;border-radius:50%;background:#f9bca0;opacity:.9}
+.mascot-cheek.left{left:14px}.mascot-cheek.right{right:14px}
+.mascot-smile{position:absolute;z-index:2;top:48px;left:34px;width:13px;height:9px;border-radius:0 0 65% 65%;border:2px solid #214039;border-top:0;background:#f8ad98}
+.mascot-body{position:absolute;z-index:3;left:40px;top:77px;width:47px;height:50px;border:2px solid #d4f4e7;border-radius:19px 19px 15px 15px;background:linear-gradient(155deg,#9be2ca,#4ba99c);box-shadow:inset -4px -5px #287a7155}
+.mascot-badge{position:absolute;top:12px;left:12px;width:19px;height:19px;border:1px solid #fff4c7;background:#f2c579;border-radius:50%;box-shadow:0 1px 0 #40897a}
+.mascot-badge:before,.mascot-badge:after{content:"";position:absolute;border-radius:50%;width:5px;height:5px;background:#4c977f;left:4px;top:4px;box-shadow:6px 3px #4c977f,2px 8px #4c977f}
+.mascot-badge:after{display:none}
+.mascot-arm{position:absolute;z-index:2;top:83px;width:14px;height:37px;transform-origin:50% 6px;border:2px solid #c4eddb;border-radius:12px;background:linear-gradient(#7fd1b9,#5ab19f)}
+.mascot-arm.left{left:34px;animation:mascotArmL 1.35s ease-in-out infinite}
+.mascot-arm.right{right:33px;animation:mascotArmR 1.35s ease-in-out infinite}
+.mascot-arm:after{content:"";position:absolute;left:-3px;bottom:-4px;width:16px;height:15px;border-radius:50%;background:#f0d6a0;border:1.5px solid #fff3c7}
+.mascot-leg{position:absolute;z-index:2;top:115px;width:15px;height:25px;border:2px solid #b5e9d7;background:#60b7a7;border-radius:8px;transform-origin:50% 4px}
+.mascot-leg.left{left:43px;animation:mascotLegL 1.35s ease-in-out infinite}
+.mascot-leg.right{right:43px;animation:mascotLegR 1.35s ease-in-out infinite}
+.mascot-leg:after{content:"";position:absolute;bottom:-3px;left:-4px;width:24px;height:12px;border:1.5px solid #ffedba;background:#dbab62;border-radius:11px}
+.mascot-float{position:absolute;border-radius:50%;border:1px solid #d7ffed;background:#a9dfc4;box-shadow:0 0 7px #a0e8b775;animation:mascotFloat 2s ease-in-out infinite}
+.mascot-float.f1{width:10px;height:10px;left:13px;top:35px}.mascot-float.f2{width:8px;height:8px;right:20px;top:16px;animation-delay:-.65s;background:#f1d086;border-color:#ffe6a7}.mascot-float.f3{width:7px;height:7px;right:7px;top:58px;animation-delay:-1.2s}
+.mascot-note{position:absolute;color:#ffe1a2;font-size:23px;font-weight:900;animation:mascotNote 2.7s ease-in-out infinite}
+.mascot-note.n1{top:7px;left:3px;transform:rotate(-14deg)}.mascot-note.n2{top:55px;right:2px;animation-delay:-1.3s;transform:rotate(13deg)}
+.mascot-name{position:absolute;bottom:0;left:0;right:0;color:#ffedc9;font-size:13px;font-weight:700;letter-spacing:.06em;text-align:center}
+@keyframes mascotDance{0%,100%{transform:translate(-8px,-2px) rotate(-7deg)}25%{transform:translate(0,-12px) rotate(1deg)}50%{transform:translate(8px,-2px) rotate(7deg)}75%{transform:translate(0,-12px) rotate(-1deg)}}
+@keyframes mascotHead{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-8deg)}}
+@keyframes mascotArmL{0%,100%{transform:rotate(110deg)}50%{transform:rotate(42deg)}}
+@keyframes mascotArmR{0%,100%{transform:rotate(-42deg)}50%{transform:rotate(-110deg)}}
+@keyframes mascotLegL{0%,100%{transform:rotate(18deg) translateY(1px)}50%{transform:rotate(36deg) translateY(-2px)}}
+@keyframes mascotLegR{0%,100%{transform:rotate(-36deg) translateY(-2px)}50%{transform:rotate(-18deg) translateY(1px)}}
+@keyframes mascotShadow{0%,50%,100%{transform:scaleX(1);opacity:.42}25%,75%{transform:scaleX(.8);opacity:.25}}
+@keyframes mascotFloat{0%,100%{transform:translateY(3px)}50%{transform:translateY(-7px)}}
+@keyframes mascotNote{0%,100%{opacity:.6;translate:0 4px}50%{opacity:1;translate:0 -3px}}
+@media(max-width:680px){
+ .tip-intro{gap:6px;min-height:125px}
+ .tip-copy h2{font-size:clamp(20px,5.2vw,26px)}
+ .tip-copy .lead{font-size:14px}
+ .mascot-stage{width:115px;height:132px}
+ .mascot-stage .mascot-dancer{left:0;top:-29px;scale:.8;transform-origin:50% 91%}
+ .mascot-ground{left:12px;top:107px;width:90px;height:11px}
+ .mascot-note{font-size:18px}.mascot-note.n1{left:0;top:5px}.mascot-note.n2{right:0;top:47px}
+ .mascot-float.f1{left:4px}.mascot-float.f2{right:6px}.mascot-float.f3{right:0}
+ .mascot-name{font-size:12px}
+ .tip-topline{gap:7px;margin-bottom:2px}
+ .tip-break{font-size:11px;padding:3px 9px}
+ .tipvisual{min-height:110px;padding:9px 0}
+ .tip{min-height:400px;padding:17px 12px}
+}
+@media(min-width:681px) and (max-height:740px){.tip{min-height:401px;padding:16px 26px}.tip-intro{min-height:152px}.tipvisual{min-height:105px;padding:7px 0}.tip .detail{margin:7px 0 12px}}
+@media(prefers-reduced-motion:reduce){.mascot-stage *{animation:none!important}.mascot-arm.left{transform:rotate(65deg)}.mascot-arm.right{transform:rotate(-65deg)}}
+
+
+/* The exam mode uses reading space for the stem and its evidence, with options beside it. */
+.mode-select{display:flex;gap:9px;margin:4px 0 20px}
+.mode-select button{flex:1;padding:12px 10px;border-radius:10px;border:1px solid var(--line);background:#213f48;font-weight:800;text-align:left}
+.mode-select button.active{border-color:var(--accent);background:#345952;box-shadow:inset 0 -3px var(--accent)}
+.mode-select small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:3px}
+.practice{padding:17px 22px}
+.practice-content{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:15px;align-items:start}
+.practice-stem{padding:17px;border:1px solid var(--line);border-radius:10px;background:#11272f;min-width:0}
+.practice-stem .format{display:inline-block;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:9px}
+.practice-q{font-size:17px;line-height:1.7;font-weight:600;margin:0;overflow-wrap:anywhere}
+.practice-data{margin-top:12px}
+.practice-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.practice-list li{padding:7px 9px;border-radius:5px;background:#203a42;font-size:14px;line-height:1.55}
+.datawrap{overflow-x:auto}
+.exam-table{border-collapse:collapse;width:100%;font-size:13px;text-align:center;margin:8px 0 0;word-break:normal}
+.exam-table td,.exam-table th{border:1px solid #58717a;padding:7px 5px;line-height:1.45;min-width:46px}
+.exam-table th{background:#2a454d;color:#c9e6e0;font-weight:700}
+.exam-table td:first-child{text-align:left;color:#c9e6e0}
+.practice-options{display:grid;gap:7px;min-width:0}
+.practice-option{display:flex;align-items:center;text-align:left;gap:9px;padding:10px 11px;border:1px solid #4c626b;background:#223e48;border-radius:9px;line-height:1.5;font-size:14.5px;min-height:53px;white-space:normal}
+.practice-option:hover:not(:disabled){border-color:var(--accent);background:#2e5059}
+.practice-option .n{flex:none;width:25px;height:25px;display:grid;place-items:center;border:1px solid #6d858c;border-radius:6px;background:#142d36;color:#d3e4e5;font-size:12px}
+.practice-option.right{border-color:#84d9a7;background:#265440;color:#e9fff0;box-shadow:0 0 0 1px #84d9a7}
+.practice-option.wrong{border-color:#f6a098;background:#613c3d;color:#ffe3df}
+.practice-option:disabled:not(.right):not(.wrong){opacity:.45}
+.practice-feedback{padding:11px 12px;margin-top:13px;border-radius:9px;border:1px solid var(--line);background:#1a3440;font-size:14px;line-height:1.55}
+.practice-feedback.good{border-color:#65b48a;background:#204b3b}
+.practice-feedback.bad{border-color:#c68179;background:#4a3136}
+.practice-feedback b{font-size:18px;display:block;margin-bottom:4px}
+.practice-feedback.good b{color:var(--good)}.practice-feedback.bad b{color:var(--bad)}
+.practice-feedback p{margin:0 0 5px}.practice-feedback p:last-child{margin-bottom:0}
+.practice-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px}
+.practice-footer .btn{font-size:13px;padding:7px 12px}
+.practice-next{width:100%;margin-top:8px}
+.history-filter{margin:9px 0 15px;max-width:530px}
+.history-filter button{font-size:14px;padding:8px 5px}
+.practice-review-data{margin:5px 0 9px;max-width:680px}
+@media(max-width:680px){.practice{padding:13px}.practice-content{grid-template-columns:1fr;gap:9px}.practice-stem{padding:11px}.practice-q{font-size:16px}.practice-option{min-height:49px;padding:9px;font-size:14px}.practice-feedback{font-size:13px}.mode-select button{font-size:14px;padding:11px 7px}.mode-select small{font-size:11px}.practice-stem .format{margin-bottom:6px}.exam-table th,.exam-table td{font-size:12px;padding:6px 5px}.practice-footer .small{font-size:11px}}
+@media(min-width:681px) and (max-height:740px){.practice{padding:11px 17px}.practice-stem{padding:12px}.practice-option{font-size:14px;min-height:47px;padding:7px 9px}.practice-q{font-size:16px}.practice-data{margin-top:7px}.exam-table td,.exam-table th{padding:5px}.practice-feedback{margin-top:7px;padding:8px 10px;line-height:1.5}}
+
+</style></head><body>
+<div class="shell"><header><div class="brand"><div class="logo" aria-hidden="true">○×</div><div><div class="micro">共通テスト 化学</div><h1>コロイド瞬発クイズ</h1></div></div><nav class="nav"><button id="homeNav" class="active">クイズ</button><button id="histNav">成績記録</button></nav></header><main id="main"></main><footer class="footer">参考：<a href="https://www.dnc.ac.jp/kyotsu/kakomondai/" target="_blank" rel="noopener">大学入試センター 過去問</a> ／ <a href="https://doi.org/10.20665/kakyoshi.63.10_498" target="_blank" rel="noopener">化学と教育 63巻10号</a>　·　高校化学での一般的な条件・定義に基づくオリジナル問題</footer></div><div id="pause" class="pauseoverlay item-hidden" role="dialog" aria-modal="true" aria-label="一時停止"><div class="pausebox"><h2>一時停止</h2><button id="resume" class="btn primary">再開する（Space）</button><button id="abandon" class="btn">今回のプレイを終了</button></div></div>
+<script>
+"use strict";
+const raw = [
+["粒子径・ろ過・透析",[
+["コロイド粒子は通常、小さな溶質分子より大きい。",1,"コロイド粒子は真の溶液中の小分子やイオンより大きい。"],
+["コロイド粒子の大きさは原子よりも小さい。",0,"粒子の大きさは一般に原子より大きい。"],
+["普通のろ紙を通るコロイド粒子もある。",1,"普通のろ紙は孔が比較的大きく、コロイド粒子を通す場合がある。"],
+["普通のろ紙でコロイド粒子を必ず完全に分離できる。",0,"普通のろ紙を通るコロイド粒子もある。"],
+["砂は普通のろ紙で取り除ける。",1,"砂粒は普通のろ紙の孔より大きい。"],
+["グルコースは通常のセロハン膜を通れない。",0,"グルコースは小分子なので、透析用のセロハン膜を通れる。"],
+["透析では大きなコロイド粒子を膜内に残せる。",1,"小分子やイオンを通し、大きなコロイド粒子を保持する膜を使う。"],
+["透析膜はコロイド粒子を通し、小さなイオンを止める。",0,"透析膜は小さなイオンを通し、大きなコロイド粒子を保持する。"],
+["透析中に外液を新しい水に替えると、イオンをさらに除ける。",1,"外液のイオン濃度が下がり、内側からの拡散が進む。"],
+["透析では、すべての溶質が同じ速さで膜を通る。",0,"通過しやすさは粒子の大きさや膜の性質によって異なる。"]
+]],
+["分散質・分散媒・分類",[
+["牛乳の脂肪滴は乳濁液の分散質である。",1,"液体の脂肪滴が水を含む液体中に分散している。"],
+["乳濁液は液体に固体が分散したものである。",0,"乳濁液は液体の中に液体が分散したものである。"],
+["泥水は懸濁液の例である。",1,"泥水では固体の泥粒子が水に分散している。"],
+["霧の分散質は気体である。",0,"霧の分散質は液体の細かな水滴で、分散媒が気体である。"],
+["煙は気体中に固体粒子が分散した例である。",1,"煙には空気中に分散したすすなどの細かな固体粒子がある。"],
+["泡では分散質も分散媒も液体である。",0,"液体中の泡では分散質は気体で、分散媒は液体である。"],
+["流動性のあるコロイドをゾルという。",1,"流動性を示すコロイドがゾルである。"],
+["ゲルはゾルより自由に流動しやすい。",0,"ゲルは流動性が小さく、半固体状である。"],
+["分散質とは、分散媒中に分散している物質のことである。",1,"分散媒は分散質を取り囲む側である。"],
+["食塩水は通常、コロイド溶液に分類される。",0,"食塩水は小さなイオンが溶けた真の溶液である。"]
+]],
+["チンダル現象・ブラウン運動",[
+["チンダル現象の原因は光の散乱である。",1,"コロイド粒子が光を散乱するため、横から光路が見える。"],
+["チンダル現象は粒子の発光によって起こる。",0,"光を発生するのではなく、入射光を散乱する。"],
+["薄い牛乳に光を当てるとチンダル現象を観察できる。",1,"分散した粒子による光の散乱を利用する。"],
+["純水の中ではコロイド溶液より光路が明瞭に見える。",0,"通常、コロイド溶液の方が光路を確認しやすい。"],
+["ブラウン運動では粒子が不規則に動く。",1,"分散媒分子の不均等な衝突により粒子の動く向きが変わる。"],
+["ブラウン運動はコロイド粒子が光を散乱する現象である。",0,"ブラウン運動は分散媒分子の衝突による不規則な運動である。"],
+["温度が高いほど、一般にブラウン運動は活発になる。",1,"同じ粒径・分散媒では一般に熱運動が活発になる。"],
+["ブラウン運動では粒子が一定の方向に直進する。",0,"一定の向きではなく不規則に動く。"],
+["霧の中で光の道筋が見えるのはチンダル現象の例である。",1,"細かな水滴によって光が散乱される。"],
+["ブラウン運動を起こすには直流電圧が必要である。",0,"電圧は不要。分散媒分子の熱運動によって起こる。"]
+]],
+["電気泳動",[
+["正に帯電したコロイド粒子は陰極へ向かう。",1,"正の粒子は負の電極（陰極）へ移動する。"],
+["負に帯電したコロイド粒子は陰極へ向かう。",0,"負の粒子は正の電極（陽極）へ移動する。"],
+["電気泳動の向きから粒子の電荷の符号がわかる。",1,"帯電粒子は反対符号の電極へ向かう。"],
+["陽極側へ移動したコロイド粒子は正に帯電している。",0,"陽極は正の電極なので、粒子は負に帯電している。"],
+["電気泳動では直流電場を利用する。",1,"電場が帯電粒子を移動させる。"],
+["電気泳動の向きは粒子の電荷と無関係である。",0,"移動方向は粒子の電荷の符号に関係する。"],
+["陰極側に集まった粒子は正に帯電していると判断できる。",1,"陰極は負なので正の粒子が向かう。"],
+["無電荷の粒子にも、帯電粒子と同じ電気泳動が必ず起こる。",0,"電気泳動は粒子の電荷による移動である。"],
+["正に帯電した水酸化鉄(III)コロイドは陰極へ移動する。",1,"正の粒子は負の電極に引かれる。"],
+["負に帯電した粒子が移動する電極はマイナスである。",0,"負の粒子はプラスの電極（陽極）へ向かう。"]
+]],
+["凝析",[
+["疎水コロイドは少量の電解質でも凝析することがある。",1,"電解質により粒子間の電気的反発が弱まる。"],
+["凝析はコロイド粒子同士の反発を強くする現象である。",0,"反発が弱まり、粒子が凝集しやすくなる。"],
+["負の疎水コロイドの凝析には陽イオンが重要である。",1,"コロイド粒子と反対符号のイオンが有効である。"],
+["正の疎水コロイドの凝析には陽イオンの価数が重要である。",0,"正の粒子には反対符号の陰イオンの価数が重要である。"],
+["負の疎水コロイドには一般にAl³⁺がNa⁺より有効である。",1,"反対符号のイオンの価数が大きいほど一般に凝析力も大きい。"],
+["負の疎水コロイドには一般にNa⁺がCa²⁺より有効である。",0,"一般に2価のCa²⁺の方が1価のNa⁺より凝析力が大きい。"],
+["粒子が同符号に帯電すると、電気的反発が分散を助ける。",1,"同符号の電荷どうしは反発する。"],
+["グルコースは水中で多価の陽イオンを生じる。",0,"グルコースは非電解質である。"],
+["正のコロイドには一般にSO₄²⁻がCl⁻より凝析に有効である。",1,"反対符号の陰イオンでは、価数が大きいほど一般に有効。"],
+["疎水コロイドの凝析には、必ず多量の電解質が必要である。",0,"疎水コロイドでは比較的少量の電解質でも凝析が起こりうる。"]
+]],
+["塩析・親水性・疎水性",[
+["親水コロイドは水との親和性が高い。",1,"水との相互作用が分散や溶解を助ける。"],
+["親水コロイドは水との親和性が低い。",0,"親水コロイドは水との親和性が高い。"],
+["タンパク質水溶液は親水コロイドの代表例である。",1,"多くのタンパク質は水との相互作用により分散する。"],
+["タンパク質の塩析には通常、少量の電解質で十分である。",0,"典型的な塩析には多量の電解質を用いる。"],
+["親水コロイドに多量の電解質を加えて析出させる現象を塩析という。",1,"高い塩濃度で溶解性が低下する。"],
+["塩析の主な対象は疎水コロイドである。",0,"典型的には親水コロイドを塩析させる。"],
+["硫酸アンモニウムはタンパク質の塩析に利用できる。",1,"高濃度の硫酸アンモニウムを使う塩析法がある。"],
+["塩析したタンパク質は必ず変性している。",0,"塩析は必ずしも変性を伴わず、再溶解できる場合がある。"],
+["未変性の塩析タンパク質は、塩濃度を下げると再溶解しうる。",1,"塩濃度を下げて溶解性を回復できる場合がある。"],
+["親水コロイドの安定性に水和は関係しない。",0,"水和など水との相互作用が分散の安定性に寄与する。"]
+]],
+["保護コロイド・身近な例",[
+["保護コロイドは疎水コロイドの分散を安定させる。",1,"親水性の物質などが粒子の凝集を防ぐ。"],
+["墨汁のにかわはすすの凝集を促進するために加える。",0,"にかわはすすの分散を安定させる保護コロイドとして働く。"],
+["デンプンは分子コロイドになりうる。",1,"大きな分子そのものがコロイド粒子となる。"],
+["分子コロイドでは、多数の小分子の会合が必須である。",0,"分子コロイドは高分子1分子が粒子となりうる。"],
+["セッケンのミセルは会合コロイドの例である。",1,"界面活性剤の分子・イオンが集合した粒子をつくる。"],
+["セッケンのミセルは常に単一の巨大分子からなる。",0,"多数の界面活性剤分子・イオンが会合してできる。"],
+["水中の金コロイドは分散コロイドの例である。",1,"金の原子が集まった微粒子が分散する。"],
+["マヨネーズは気体が液体中に分散した泡である。",0,"マヨネーズは油滴が水相に分散した乳濁液である。"],
+["寒天のゼリーはゲルの例である。",1,"網目構造によって水を保持し、流動性が小さい。"],
+["霧は固体中に気体が分散した固体コロイドである。",0,"霧は気体中に液滴が分散したエアロゾルである。"]
+]],
+["複合・応用",[
+["陽極へ移動する疎水コロイドには、一般にCa²⁺がK⁺より有効である。",1,"陽極へ向かう粒子は負。反対符号の2価イオンが一般に有効。"],
+["陰極へ移動する疎水コロイドの凝析では、陽イオンが特に有効である。",0,"陰極へ向かう正の粒子には陰イオンが有効。"],
+["同濃度なら、負のコロイドの凝析には一般にAlCl₃がKClより有効である。",1,"同程度の濃度なら、3価陽イオンを生じるAlCl₃が一般に強い。"],
+["同濃度なら、負のコロイドの凝析には一般にKClがMgSO₄より有効である。",0,"一般に2価のMg²⁺を生じるMgSO₄の方が凝析力が大きい。"],
+["透析でグルコースとデンプンを分けると、小さいグルコースが膜を通る。",1,"適切な透析膜は小分子を通し、大きなデンプンを保持する。"],
+["トリプシンの分子コロイドは、通常のろ紙もセロハン膜も通らない。",0,"普通のろ紙は通るが、一般的な透析用セロハン膜は通らない。"],
+["光路の観察と電気泳動では、異なるコロイドの性質を調べる。",1,"チンダル現象は光の散乱、電気泳動は粒子の電荷に関係する。"],
+["チンダル現象だけで粒子の電荷の正負が判定できる。",0,"電荷の符号は電気泳動の移動方向から判断できる。"],
+["親水コロイドは塩析、疎水コロイドは凝析が典型的な分離法である。",1,"高校化学では、典型的な対象と電解質の必要量を区別する。"],
+["透析と凝析は、どちらも半透膜で粒子を分離する操作である。",0,"透析は膜による分離、凝析は粒子の凝集を利用する。"]
+]]
+];
+const questions=raw.flatMap(([topic,rows],k)=>rows.map(([q,truth,explain],i)=>({id:k*10+i,topic,k,q,truth:!!truth,explain})));
+// Original practice problems modeled on the knowledge and reasoning in 2024–2026.
+const practiceRaw=[
+{ k:0, q:"水に十分に分散させた砂、デンプンのコロイド、ショ糖を、それぞれ普通のろ紙と適切な透析用セロハン膜で分離する。膜を通過できる物質の組合せとして正しいものはどれか。", choices:["ろ紙：デンプン・ショ糖／セロハン膜：ショ糖","ろ紙：砂・デンプン／セロハン膜：砂","ろ紙：砂・ショ糖／セロハン膜：デンプン","ろ紙：デンプン・ショ糖／セロハン膜：両方","ろ紙：ショ糖のみ／セロハン膜：なし"], e:"砂は粒径が大きくろ紙に残る。通常のろ紙はコロイド粒子とショ糖分子を通し、適切な透析膜はショ糖だけを通す。",format:"組合せ" },
+{ k:0, q:"デンプンと塩化ナトリウムを含む液を透析膜の袋に入れ、純水に浸した。十分な時間の後、外液の別々の試料にヨウ素液と硝酸銀水溶液を加えた。（硝酸銀との反応は塩化物イオンの検出に用いる。）最も適切な観察結果はどれか。", choices:["ヨウ素による青紫色なし／硝酸銀で白色沈殿","ヨウ素による青紫色あり／硝酸銀で白色沈殿なし","両方の反応が起きない","ヨウ素による青紫色あり／硝酸銀で白色沈殿"], e:"適切な透析膜はデンプンを保持し、Na⁺・Cl⁻を通す。外液にデンプンの呈色は見られず、Cl⁻はAg⁺と塩化銀の白色沈殿を生じる。",format:"実験結果" },
+{ k:0, q:"水に分散した試料A〜Cについて、ろ紙とセロハン膜を通過するか調べた。試料は砂、グルコース、分子コロイドとなるタンパク質のいずれかである。正しい組合せを選べ。", table:[["試料","ろ紙","セロハン膜"],["A","通過","通過しない"],["B","通過","通過"],["C","通過しない","通過しない"]], choices:["A：タンパク質／B：グルコース／C：砂","A：砂／B：タンパク質／C：グルコース","A：グルコース／B：砂／C：タンパク質","A：タンパク質／B：砂／C：グルコース","A：砂／B：グルコース／C：タンパク質"], e:"両方を通るBは最も小さいグルコース分子。ろ紙だけ通るAはタンパク質コロイド。どちらにも保持されるCは砂である。",format:"表の読み取り" },
+{ k:0, q:"タンパク質と食塩の混合液を透析したところ、外液に食塩が拡散した。さらにタンパク質を袋の中に保持したまま、袋内の食塩濃度を低下させたい。適切な操作と理由はどれか。", choices:["外液を純水に交換する。袋内外のイオン濃度差を大きくできる。","外液に食塩を加える。袋内から外への食塩の拡散を促す。","膜を取り除く。膜がなくても袋内にタンパク質を保持できる。","袋内に食塩を加える。袋内の食塩濃度が直ちに下がる。"], e:"外液を新しい水に交換すると、袋内から外へイオンが拡散するための濃度差が再び大きくなる。膜にはタンパク質が保持される。",format:"操作・理由" },
+{ k:0, q:"水中の粒子A、B、Cは次の性質を示した。A〜Cを粒子の大きい順に並べたものとして最も適当なのはどれか。適切な分離膜を用いているものとする。", statements:["A：普通のろ紙に保持される。","B：普通のろ紙は通るが、透析膜には保持される。","C：普通のろ紙と透析膜の両方を通る。"], choices:["A ＞ B ＞ C","B ＞ A ＞ C","C ＞ B ＞ A","A ＞ C ＞ B","B ＞ C ＞ A"], e:"ろ紙は比較的大きな粒子を止め、透析膜はより小さなコロイド粒子も止める。したがってA、B、Cの順になる。",format:"順位・判断" },
+{ k:1, q:"身近な分散系について、分散媒と分散質の状態の組合せがすべて適切なものはどれか。", table:[["分散系","①","②","③"],["霧","気体中の液体","気体中の固体","液体中の気体"],["墨汁","液体中の固体","液体中の液体","固体中の液体"],["ビールの泡","液体中の気体","気体中の液体","液体中の固体"]],choices:["霧①／墨汁①／ビールの泡①","霧②／墨汁①／ビールの泡②","霧①／墨汁②／ビールの泡③","霧③／墨汁③／ビールの泡①","霧②／墨汁③／ビールの泡②"],e:"霧は空気中の水滴、墨汁は液中のすす、ビールの泡は液中の気体である。",format:"表の組合せ"},
+{ k:1, q:"コロイドの分類について、次の記述のうち正しいものをすべて含む組合せを選べ。",statements:["ア　乳濁液では液体中に液滴が分散している。","イ　煙では水などの液体が分散媒である。","ウ　懸濁液では液体中に固体粒子が分散している。"],choices:["ア・ウ","アのみ","イのみ","ア・イ","イ・ウ"],e:"イが誤り。煙の分散媒は空気などの気体である。乳濁液と懸濁液は分散質が液体か固体かで区別する。",format:"正誤の組合せ"},
+{ k:1, q:"温かいゼラチン水溶液を冷却すると、流動性の小さな半固体状の物質になった。この変化の説明として適切なものはどれか。",choices:["ゾルがゲルになった。ゲルは流動性が小さい。","ゲルがゾルになった。ゲルはゾルより流れやすい。","凝析によってゼラチンが必ず変性した。","分散媒が気体に変化したため乳濁液になった。"],e:"ゾルは流動性があるが、ゲルでは構造が形成され流れにくくなる。ゼラチンの冷却によるゲル化の例である。",format:"現象の説明"},
+{ k:1, q:"次の分散系のうち、通常の条件で分散質が小さなイオンや分子として存在する真の溶液に分類されるものはどれか。",choices:["食塩を十分な水に溶かした液","薄めた牛乳","水酸化鉄(III)のコロイド溶液","空気中に分散した細かな水滴","セッケンのミセルを含む水溶液"],e:"食塩水は主にNa⁺とCl⁻が分子・イオン程度の大きさで分散している。その他はコロイド状の粒子を含む例。",format:"分類"},
+{ k:2, q:"同じ容器に入れた透明に近い試料X、Yに細い光を横から当てた。側面から観察すると、Xでは液中の光路が見え、Yではほとんど見えなかった。Xはコロイド溶液、Yは真の溶液と考えられる。この説明として適切なものはどれか。",choices:["Xでは粒子による光の散乱が観察された。","Xは光を透過せず、すべて吸収する。","Yでは粒子が電気泳動するため光路が消える。","Xではコロイド粒子が光を発生させている。","Yの溶質は必ず疎水コロイドである。"],e:"チンダル現象の原因は入射光の散乱。側面から散乱光を観察するため光路が見える。",format:"観察から推論"},
+{ k:2, q:"水中のコロイド粒子を顕微鏡で追跡すると、電場をかけていないときは不規則に動いた。直流電場をかけると、不規則な動きに加えて陰極側へ移動する傾向が現れた。正しい解釈はどれか。",choices:["前者はブラウン運動、後者は電気泳動で、粒子は正に帯電している。","前者はチンダル現象、後者は凝析で、粒子は電荷をもたない。","前者は塩析、後者は透析で、粒子は負に帯電している。","前者はブラウン運動、後者は電気泳動で、粒子は負に帯電している。"],e:"電場がないときの不規則な運動は分散媒分子の衝突によるブラウン運動。陰極へ向かう粒子は正に帯電している。",format:"複合現象"},
+{ k:2, q:"同じ粒径・同じ分散媒の粒子を、温度だけ変えて同じ時間観察した。粒子の不規則な移動が高温側でより活発であった。この結果の説明として最も適切なものはどれか。",choices:["高温ほど分散媒分子の熱運動が活発であり、拡散も一般に速くなる。","高温ではコロイド粒子を構成する分子が解離するため、不規則な運動が活発になる。","温度上昇で粒子の電荷の符号が変化するため、不規則な運動が活発になる。","高温でコロイド粒子の光散乱が強くなることが、不規則な運動を起こす直接の原因である。"],e:"温度が高いと分散媒分子の熱運動が活発になる。同じ粒子・分散媒であれば一般にブラウン運動も活発になる。",format:"実験の考察"},
+{ k:2, q:"コロイドの性質の説明のうち、誤りを含むものを一つ選べ。",choices:["ブラウン運動は、コロイド粒子が分散質の分子から受ける衝突だけで説明できる。","コロイド粒子の光散乱によって光の進路を観察できる場合がある。","透析によりコロイドと小さな溶質粒子を分けることができる。","帯電コロイド粒子は直流電場によって移動する。","疎水コロイドは電解質の添加によって凝集することがある。"],e:"ブラウン運動は分散媒（水なら水分子）の不均等な衝突による不規則な運動である。分散質と分散媒の取り違えに注意する。",format:"誤りを選ぶ"},
+{ k:3, q:"コロイド溶液に直流電圧をかけたところ、粒子が右側の陽極へ向かった。電源の接続を逆にし、右側を陰極、左側を陽極とした。粒子の電荷が変化しないとき、電気泳動の方向はどうなるか。",choices:["左側へ移動する。粒子は負に帯電している。","左側へ移動する。粒子は正に帯電している。","右側へ移動する。粒子は負に帯電している。","粒子の移動が必ず停止する。"],e:"もとの陽極へ向かう粒子は負に帯電している。陽極の位置を入れ替えても負の粒子は新たな陽極へ向かう。",format:"条件変更"},
+{ k:3, q:"互いに反応しないコロイドA、Bを別々に電気泳動させ、次の観察結果を得た。電荷の符号と、凝析に一般に有効な対イオンの組合せはどれか。",table:[["試料","移動方向"],["A","陰極側"],["B","陽極側"]],choices:["A：正、陰イオン／B：負、陽イオン","A：負、陰イオン／B：正、陽イオン","A：正、陽イオン／B：負、陰イオン","A：負、陽イオン／B：正、陰イオン"],e:"陰極へ向かうAは正なので陰イオンが有効。陽極へ向かうBは負なので陽イオンが有効。電極と凝析に有効なイオンはいずれも粒子と反対符号。",format:"表・複合推論"},
+{ k:3,q:"コロイド粒子が帯電しているか調べる実験を計画した。電荷の符号を直接判断するのに最も適した方法と理由はどれか。",choices:["直流電場をかけて移動方向を調べる。反対符号の電極へ向かう。","光を当てて液の色を調べる。粒子の色は電荷の符号だけで決まる。","ろ紙を通過するか調べる。正の粒子のみがろ紙を通る。","水温を上げる。負の粒子のみブラウン運動が活発になる。"],e:"電気泳動では電場による粒子の移動方向から電荷の符号を判断できる。光散乱、粒径による分離、熱運動とは区別する。",format:"実験選択"},
+{ k:4,q:"ある疎水コロイドの粒子は電気泳動で陽極側に移動した。同じモル濃度の次の水溶液のうち、一般に最も少量で凝析させられるものを選べ。イオンの価数による効果を考え、pHなどの影響は無視する。",choices:["硝酸アルミニウム Al(NO₃)₃","硝酸カリウム KNO₃","硝酸マグネシウム Mg(NO₃)₂","硫酸ナトリウム Na₂SO₄","ショ糖 C₁₂H₂₂O₁₁"],e:"陽極へ向かう粒子は負。凝析に有効な陽イオンを比較すると、Al³⁺はMg²⁺およびNa⁺・K⁺より価数が大きい。ショ糖は非電解質。",format:"電気泳動＋凝析"},
+{ k:4,q:"正に帯電した疎水コロイドに、同じモル濃度の電解質水溶液を加える。イオンの価数による一般的な凝析効果に着目すると、最も有効と考えられるものはどれか。",choices:["硫酸カリウム K₂SO₄","塩化アルミニウム AlCl₃","塩化カルシウム CaCl₂","硝酸ナトリウム NaNO₃","塩化カリウム KCl"],e:"正の粒子では陰イオンの価数が重要。K₂SO₄は2価のSO₄²⁻を生じる。他の塩の陰イオンは1価である。",format:"試薬選択"},
+{ k:4,q:"負に帯電した疎水コロイドを同量ずつ用い、同じ濃度の塩化物水溶液を加えた。凝析が観察された添加量について、表の仮想実験データを得た。この条件での凝析力について表から判断できるものはどれか。",table:[["電解質","凝析が観察された添加量"],["KCl","12 mL"],["CaCl₂","3.0 mL"],["AlCl₃","0.5 mL"]],choices:["Al³⁺を含む水溶液は最も少量で凝析させられた。","KClが最も少量で凝析させられた。","Cl⁻の価数が塩によって異なることが確かめられた。","CaCl₂とAlCl₃はどちらもCl⁻を含むため、凝析力が等しいと判断できる。"],e:"同濃度で必要な体積が小さいほど、その条件では少量で凝析させられる。AlCl₃が最も少ない。表の数値は演習用の仮想データである。",format:"実験データ"},
+{ k:4,q:"同じモル濃度のCaCl₂水溶液とNa₂SO₄水溶液を比較する。負の疎水コロイドX、正の疎水コロイドYに対し、イオン価数の効果をもとに一般に凝析力が強い方をそれぞれ選べ。",choices:["X：CaCl₂／Y：Na₂SO₄","X：Na₂SO₄／Y：CaCl₂","X：CaCl₂／Y：CaCl₂","X：Na₂SO₄／Y：Na₂SO₄"],e:"Xには陽イオンが有効でCa²⁺がNa⁺より高価数。Yには陰イオンが有効でSO₄²⁻がCl⁻より高価数。",format:"条件の対比"},
+{ k:5,q:"同量の水酸化鉄(III)の疎水コロイドとタンパク質の親水コロイドについて、適切な電解質を加えて分離した。観察結果の記述として高校化学の一般的な説明に合うものを選べ。",choices:["前者は比較的少量で凝析し、後者は多量で塩析する場合がある。","前者は多量で塩析し、後者は必ず少量で凝析する。","両者とも分散媒が気体に変わる。","両者の操作では電解質は全く関係しない。"],e:"典型的には疎水コロイドでは粒子の電気的反発が弱くなる凝析、親水コロイドでは高い塩濃度による溶解性の低下（塩析）を利用する。",format:"比較"},
+{ k:5,q:"タンパク質水溶液を硫酸アンモニウムで塩析させた。タンパク質は変性していないものとする。これを再び溶解させることを目的とした操作として最も適切なのはどれか。",choices:["十分な水を加えるなどして塩濃度を下げる。","硫酸アンモニウムを増やし、塩濃度をさらに上げる。","水を全て蒸発させる。","強く加熱してタンパク質を変性させる。"],e:"塩析は必ずしも変性を伴わず、塩濃度を低下させることで未変性タンパク質が再溶解できる場合がある。",format:"実験操作"},
+{ k:5,q:"親水コロイドであるタンパク質の塩析について、最も適切な説明を選べ。",choices:["多量の電解質を加えることで水との相互作用や溶解性が変化し、析出を生じる場合がある。","親水コロイドの塩析は、疎水コロイドの凝析と同じく少量の電解質で一般に起こる。","塩析ではタンパク質の変性が必ず起こるため、塩濃度を下げても再溶解しない。","塩析とは、タンパク質に結合した塩を半透膜を使って分離する操作である。"],e:"高濃度の塩は水との相互作用に影響し、タンパク質の溶解性を低下させる。塩析は光散乱・加水分解・透析とは異なる。",format:"現象の理由"},
+{ k:6,q:"すすの疎水コロイドを含む液をAとBに分け、Bだけににかわを加えた。その他の条件をそろえて放置すると、BはAよりも分散状態を保った。この結果の説明として適切なものはどれか。",choices:["にかわが保護コロイドとして作用し、すすの凝集を抑えた。","にかわがすすをすべて小さなイオンに分解した。","にかわが半透膜の働きを利用してすすを外に拡散させた。","にかわがすすの凝析を必ず促進した。"],e:"保護コロイドは疎水コロイド粒子の分散を安定させる。墨汁に添加されるにかわはその例。",format:"実験比較"},
+{ k:6,q:"次のA〜Cのコロイドについて、粒子の成り立ちによる分類の組合せとして最も適切なものはどれか。",statements:["A：水中に分散した金の微粒子","B：水中に分散した大きなタンパク質分子","C：水中でセッケン分子・イオンが集まったミセル"],choices:["A：分散コロイド／B：分子コロイド／C：会合コロイド","A：分子コロイド／B：会合コロイド／C：分散コロイド","A：会合コロイド／B：分散コロイド／C：分子コロイド","A：分散コロイド／B：会合コロイド／C：分子コロイド"],e:"微粒子に分けて分散する金は分散コロイド。大分子自体が粒子となるタンパク質は分子コロイド。多数の小さな分子やイオンが集まるミセルは会合コロイド。",format:"組合せ"},
+{ k:6,q:"セッケン水溶液に関する記述のうち正しいものはどれか。十分な濃度でミセルを形成している場合を考える。",choices:["多数の界面活性剤分子・イオンが会合し、コロイド粒子となる。","一つのセッケンイオンは、それだけで常に巨大な高分子である。","ミセルは水分子のみからできた固体粒子である。","ミセルができると分散媒は必ず気体に変化する。"],e:"ミセルは界面活性剤の分子やイオンが多数集まった会合体である。一つの巨大な分子から成る分子コロイドと区別する。",format:"構造・分類"},
+{ k:7,q:"ある液体Xは普通のろ紙を通ったが、適切な透析膜には分散質が保持された。また横から強い光を当てると液中の光路が見えた。これらの観察から最も適切に判断できることを選べ。",choices:["Xにはコロイド粒子が存在すると考えられる。","Xの粒子は必ず正に帯電している。","Xの分散媒は必ず気体である。","Xの分散質は砂粒のような肉眼で見える大粒子だけである。","Xは必ず非電解質の真の溶液である。"],e:"普通のろ紙を通る一方で透析膜に保持され、チンダル現象を示すことはコロイド粒子の特徴に合う。電荷の符号は電気泳動など別の実験で判断する。",format:"複数の観察"},
+{ k:7,q:"水中の未知のコロイド粒子が陰極側へ移動し、少量の電解質を加えると沈殿した。この観察と矛盾しない説明の組合せを選べ。",choices:["正に帯電している／凝析／陰イオンが一般に有効","負に帯電している／凝析／陽イオンが一般に有効","正に帯電している／塩析／陽イオンが一般に有効","電荷をもたない／透析／陰イオンが一般に有効"],e:"陰極へ向かう粒子は正。少量の電解質で凝集する現象は凝析の典型。正の粒子に反対符号の陰イオンが凝析に有効。",format:"複合推論"},
+{ k:7,q:"次の実験とその目的の組合せのうち、誤っているものを選べ。",choices:["電気泳動：コロイド溶液から小さいイオンだけを半透膜で除く。","透析：適切な膜を介して、小さな溶質粒子とコロイドを分離する。","チンダル現象の観察：光の散乱によりコロイド粒子の存在を確かめる。","ブラウン運動の観察：分散媒分子の衝突による粒子の不規則運動を確認する。","凝析：電解質を利用して疎水コロイド粒子を凝集させる。"],e:"小さい粒子を半透膜で除くのは透析である。電気泳動では帯電粒子の電場中での移動を利用する。",format:"誤りを選ぶ"},
+{ k:7,q:"実験A、B、Cを行った。観察された現象の名称の組合せとして正しいものはどれか。",statements:["A：光を照射したところ液中の光路が側面から見えた。","B：直流電場をかけたところ粒子が一方の電極側へ集まった。","C：タンパク質水溶液に多量の硫酸アンモニウムを加えたところ析出した。"],choices:["A：チンダル現象／B：電気泳動／C：塩析","A：ブラウン運動／B：透析／C：凝析","A：チンダル現象／B：凝析／C：透析","A：電気泳動／B：ブラウン運動／C：塩析"],e:"Aは粒子による光散乱。Bは帯電粒子の電場中での移動。Cは多量の電解質で親水コロイドが析出する塩析。",format:"現象の組合せ"}
+];
+const practiceQuestions=practiceRaw.map((p,i)=>({...p,id:80+i,kind:'practice',topic:raw[p.k][0],explain:p.e,correct:0}));
+const allQuestions=[...questions,...practiceQuestions];
+const getQ=id=>allQuestions[id];
+
+const tips=[
+{cat:0,title:"ろ紙と透析膜の違い",sub:"大きな砂 → ろ紙で止まる。コロイド → 透析膜で止まる。",type:"filter",foot:"グルコース・小イオンは適切な透析膜を通る。"},
+{cat:0,title:"透析は濃度差を利用",sub:"外液の水を交換すると、小さなイオンがさらに外へ移動。",type:"dialysis",foot:"大きなコロイド粒子は膜内に保持される。"},
+{cat:1,title:"乳濁液と懸濁液",sub:"分散媒はどちらも液体。分散質が違う。",type:"emulsion",foot:"乳濁液＝液体の滴　懸濁液＝固体粒子"},
+{cat:1,title:"ゾルとゲル",sub:"流動性があるのがゾル、流動性が小さいのがゲル。",type:"gel",foot:"寒天やゼリーはゲルの例。"},
+{cat:1,title:"霧と煙",sub:"分散媒はいずれも空気。霧は液滴、煙は固体粒子。",type:"aerosol",foot:"気体中に粒子が分散した系をエアロゾルという。"},
+{cat:2,title:"チンダル現象の正体",sub:"光を作り出すのではなく、入射光を粒子が散乱する。",type:"light",foot:"光路は入射光の横から観察する。"},
+{cat:2,title:"ブラウン運動は衝突の偏り",sub:"分散媒分子が粒子に不均等にぶつかる。",type:"brown",foot:"同条件では温度が高いと一般に運動が活発。"},
+{cat:3,title:"粒子は反対符号の電極へ",sub:"正の粒子 → 陰極　／　負の粒子 → 陽極",type:"electric",foot:"移動方向から粒子の電荷を推定できる。"},
+{cat:4,title:"凝析は反対符号のイオン",sub:"負の疎水コロイドには陽イオンが有効。",type:"valence",foot:"一般に Al³⁺ ＞ Ca²⁺ ＞ Na⁺ の凝析力。"},
+{cat:4,title:"正の粒子には陰イオン",sub:"電気的反発が弱まると凝集しやすくなる。",type:"negative",foot:"一般に SO₄²⁻ は Cl⁻ より凝析に有効。"},
+{cat:5,title:"凝析と塩析を区別する",sub:"凝析：疎水コロイド　／　塩析：親水コロイド",type:"salt",foot:"典型的には電解質が少量と多量。"},
+{cat:5,title:"塩析は必ずしも変性ではない",sub:"塩濃度を下げると、未変性のタンパク質は再溶解する場合も。",type:"dissolve",foot:"硫酸アンモニウムはタンパク質の分離に使われる。"},
+{cat:6,title:"墨汁のにかわは保護コロイド",sub:"すすの粒子が集まらないように分散を助ける。",type:"protect",foot:"親水性の物質が疎水コロイドの凝集を防ぐ。"},
+{cat:6,title:"分子コロイドと会合コロイド",sub:"高分子1分子か、小さな分子・イオンの集団か。",type:"micelle",foot:"デンプンは分子コロイド、セッケンのミセルは会合コロイド。"},
+{cat:7,title:"電気泳動から凝析を考える",sub:"陽極へ移動 → 負の粒子 → 陽イオンの価数を比較",type:"combo",foot:"2026年共通テストの考え方。"},
+{cat:7,title:"分離の道具を使い分ける",sub:"砂はろ紙で、グルコースとコロイドの分離は透析膜で。",type:"filter",foot:"2024年共通テストでは粒子の大きさの違いが問われた。"}
+];
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>Array.from(r.querySelectorAll(s)), main=$('#main');
+const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const h=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIP_MS=10000;
+let settings={count:20,limit:8,practiceCount:15,practiceLimit:60,kind:"rapid"};let records=[],storageOK=true;const storeKey="colloid-rapid-v1";
+try{const saved=JSON.parse(localStorage.getItem(storeKey)||'{}');if([15,20,30].includes(saved.settings?.count))settings.count=saved.settings.count;if([5,8,15,0].includes(saved.settings?.limit))settings.limit=saved.settings.limit;if([10,15,20,30].includes(saved.settings?.practiceCount))settings.practiceCount=saved.settings.practiceCount;if([30,60,0].includes(saved.settings?.practiceLimit))settings.practiceLimit=saved.settings.practiceLimit;if(["rapid","practice"].includes(saved.settings?.kind))settings.kind=saved.settings.kind;if(Array.isArray(saved.records))records=saved.records.filter(r=>r&&Array.isArray(r.answers)&&r.answers.every(a=>getQ(a.id)&&typeof a.correct==='boolean'&&Number.isFinite(a.ms)));}catch{storageOK=false}
+function persist(){try{localStorage.setItem(storeKey,JSON.stringify({settings,records}))}catch{storageOK=false}}
+let state="home",game=null,frame=0,deadline=Infinity,startAt=0,paused=false,pauseAt=0,phaseDuration=0,lastRecord=null,tipNow=null,historyFilter="all";
+function stopClock(){cancelAnimationFrame(frame);frame=0;deadline=Infinity}
+function nav(which){$('#homeNav').classList.toggle('active',which==='home');$('#histNav').classList.toggle('active',which==='history')}
+function makePool(count){ // Topic coverage, nearly equal true/false counts, no duplicate questions.
+ const bins=raw.map((_,k)=>shuffle(questions.filter(q=>q.k===k)));
+ const order=shuffle(raw.map((_,i)=>i));const selected=[];
+ for(let i=0;i<count;i++){let k=order[i%order.length],want=i%2===0;let idx=bins[k].findIndex(q=>q.truth===want);if(idx<0)idx=0;selected.push(bins[k].splice(idx,1)[0])}
+ // Shuffle while avoiding overly long runs where possible.
+ const a=shuffle(selected.filter(q=>q.truth)),b=shuffle(selected.filter(q=>!q.truth));let result=[],prev=null,run=0;
+ while(a.length||b.length){let choose=a.length&&(!b.length||Math.random()<a.length/(a.length+b.length));if(a.length&&b.length&&run>=3)choose=!prev;let q=(choose?a:b).pop();if(q.truth===prev)run++;else{prev=q.truth;run=1}result.push(q)}
+ return result;
+}
+function makePracticePool(count){
+ const bins=raw.map((_,k)=>shuffle(practiceQuestions.filter(q=>q.k===k)));
+ const order=shuffle(raw.map((_,i)=>i));let result=[];
+ while(result.length<count&&bins.some(b=>b.length)){
+  for(const k of order){if(bins[k].length&&result.length<count)result.push(bins[k].pop())}
+ }
+ return shuffle(result)
+}
+function renderHome(){stopClock();state='home';game=null;nav('home');let prac=settings.kind==='practice',n=prac?settings.practiceCount:settings.count,t=prac?settings.practiceLimit:settings.limit;
+ main.innerHTML='<section class="panel start"><h2 class="title">コロイドの知識を鍛えよう</h2><div class="mode-select" aria-label="出題モード"><button data-kind="rapid" class="'+(!prac?'active':'')+'" aria-pressed="'+(!prac)+'">瞬発クイズ<small>80問から○×を素早く判断</small></button><button data-kind="practice" class="'+(prac?'active':'')+'" aria-pressed="'+prac+'">共通テスト実戦<small>30問から選択式・実験考察</small></button></div><p class="sub">'+(prac?'複数の知識を組み合わせる本番形式のオリジナル問題。表の読み取り、実験の考察、正誤判定などに挑戦します。':'80問の短い文章からランダム出題。○×を選ぶと自動で次へ進み、5問ごとにTIPSで知識を補強します。')+'</p><div class="setting"><label>1プレイの問題数</label><div class="seg">'+(prac?[10,15,20,30]:[15,20,30]).map(v=>'<button data-count="'+v+'" class="'+(n===v?'active':'')+'" aria-pressed="'+(n===v)+'"><strong>'+v+'</strong> 問</button>').join('')+'</div></div><div class="setting"><label>1問の制限時間</label><div class="seg">'+(prac?[[60,'標準'],[30,'速答'],[0,'制限なし']]:[[15,'練習'],[8,'標準'],[5,'高速'],[0,'制限なし']]).map(([v,l])=>'<button data-limit="'+v+'" class="'+(t===v?'active':'')+'" aria-pressed="'+(t===v)+'"><strong>'+(v?v+'秒':'∞')+'</strong><small>'+l+'</small></button>').join('')+'</div></div><div class="setting"><button id="start" class="btn primary">スタート　▶</button></div><div class="controls">'+(prac?'<span class="key">1〜5</span> 選択肢で回答　　<span class="key">Space / Enter</span> 次の問題':'<span class="key">← / 1 / O</span> ○ 正しい　　<span class="key">→ / 2 / X</span> × 誤り')+'</div><p class="small" style="text-align:center;margin:9px 0 0">'+(prac?'回答後は解説を読んで自分のペースで次へ。TIPSは5問ごとに10秒（Spaceでスキップ）。':'正解後0.6秒・誤答後2秒で自動進行。TIPSは10秒間（Spaceでスキップ）。')+'</p></section>';
+ $$('[data-kind]').forEach(b=>b.onclick=()=>{settings.kind=b.dataset.kind;persist();renderHome()});
+ $$('[data-count]').forEach(b=>b.onclick=()=>{settings[prac?'practiceCount':'count']=Number(b.dataset.count);persist();renderHome()});
+ $$('[data-limit]').forEach(b=>b.onclick=()=>{settings[prac?'practiceLimit':'limit']=Number(b.dataset.limit);persist();renderHome()});
+ $('#start').onclick=()=>startGame(prac?makePracticePool(n):makePool(n),t,'通常',settings.kind);
+}
+function startGame(items,limit,mode,kind=items[0]?.kind==='practice'?'practice':'rapid'){if(!items.length)return;stopClock();paused=false;$('#pause').classList.add('item-hidden');game={items:[...items],kind,limit,mode,pos:0,answers:[],usedTips:[],streak:0,best:0,started:new Date().toISOString()};settings.kind=kind;nav('home');renderQuestion()}
+function progress(){return game.items.map((q,i)=>'<i class="'+(i<game.answers.length?(game.answers[i].correct?'good':'bad'):i===game.pos?'current':'')+'"></i>').join('')}
+function renderQuestion(){if(game.kind==='practice'){renderPracticeQuestion();return}stopClock();state='question';let q=game.items[game.pos];main.innerHTML='<section class="panel play"><div class="hud"><div class="number">'+(game.pos+1)+' <small>/ '+game.items.length+' 問</small></div><div class="streak">'+(game.streak?game.streak+'連続正解':'')+'</div><div class="score">'+game.answers.filter(a=>a.correct).length+' <small style="font-size:13px;color:var(--muted)">正解</small></div></div><div class="progress" aria-hidden="true">'+progress()+'</div><div id="clock" class="clock"><div class="track"><div id="fill" class="fill"></div></div><strong id="seconds">'+(game.limit?game.limit.toFixed(1)+' 秒':'∞')+'</strong></div><div class="qarea"><div class="statement">'+h(q.q)+'</div></div><div class="answers"><button class="answer" data-value="1"><span class="mark" aria-hidden="true">○</span><span>正しい</span><span class="key">1 / ←</span></button><button class="answer" data-value="0"><span class="mark" aria-hidden="true">×</span><span>誤り</span><span class="key">2 / →</span></button></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><div class="playfoot"><span class="small">1 / O / ←：○　2 / X / →：×</span><button class="btn" id="pauseBtn">一時停止</button></div></section>';
+ $$('[data-value]').forEach(b=>b.onclick=()=>answer(b.dataset.value==='1'));$('#pauseBtn').onclick=pauseGame;
+ startAt=performance.now();setClock(game.limit?game.limit*1000:Infinity)
+}
+function evidenceHTML(q){
+ let out='';
+ if(q.statements)out+='<ul class="practice-list">'+q.statements.map(t=>'<li>'+h(t)+'</li>').join('')+'</ul>';
+ if(q.table)out+='<div class="datawrap"><table class="exam-table"><thead><tr>'+q.table[0].map(t=>'<th scope="col">'+h(t)+'</th>').join('')+'</tr></thead><tbody>'+q.table.slice(1).map(row=>'<tr>'+row.map(t=>'<td>'+h(t)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ return out
+}
+function renderPracticeQuestion(){stopClock();state='question';let q=game.items[game.pos];game.order=shuffle(q.choices.map((_,i)=>i));
+ main.innerHTML='<section class="panel practice"><div class="hud"><div class="number">'+(game.pos+1)+' <small>/ '+game.items.length+' 問</small></div><div class="streak">'+(game.streak?game.streak+'連続正解':'共通テスト実戦')+'</div><div class="score">'+game.answers.filter(a=>a.correct).length+' <small style="font-size:13px;color:var(--muted)">正解</small></div></div><div class="progress" aria-hidden="true">'+progress()+'</div><div id="clock" class="clock"><div class="track"><div id="fill" class="fill"></div></div><strong id="seconds">'+(game.limit?game.limit.toFixed(1)+' 秒':'∞')+'</strong></div><div class="practice-content"><div class="practice-stem"><span class="format">'+h(q.format)+'</span><p class="practice-q">'+h(q.q)+'</p>'+(q.statements||q.table?'<div class="practice-data">'+evidenceHTML(q)+'</div>':'')+'<div id="practiceFeedback" class="practice-feedback item-hidden" role="status" aria-live="polite"></div></div><div><div class="practice-options">'+game.order.map((v,i)=>'<button type="button" class="practice-option" data-choice="'+v+'"><span class="n">'+(i+1)+'</span><span>'+h(q.choices[v])+'</span></button>').join('')+'</div><button id="practiceNext" class="btn primary practice-next item-hidden">次の問題へ　▶</button><div class="practice-footer"><span class="small">1〜'+q.choices.length+'：回答　/　Space：次へ</span><button class="btn" id="pauseBtn">一時停止</button></div></div></div></section>';
+ $$('[data-choice]').forEach(b=>b.onclick=()=>answer(Number(b.dataset.choice)));$('#pauseBtn').onclick=pauseGame;$('#practiceNext').onclick=()=>{if(state==='feedback'&&!paused)advance()};startAt=performance.now();setClock(game.limit?game.limit*1000:Infinity);
+}
+function answerPractice(value){if(state!=='question'||paused)return;let q=game.items[game.pos],at=performance.now();if(value!==null&&!q.choices[value])return;if(value!==null&&at>=deadline)value=null;let ms=value===null&&game.limit?game.limit*1000:Math.min(at-startAt,game.limit?game.limit*1000:Infinity);let correct=value===q.correct;
+ game.answers.push({id:q.id,value,correct,ms:Math.max(0,Math.round(ms))});game.streak=correct?game.streak+1:0;game.best=Math.max(game.best,game.streak);stopClock();state='feedback';
+ $('.hud .score').innerHTML=game.answers.filter(a=>a.correct).length+' <small style="font-size:13px;color:var(--muted)">正解</small>';$('.progress').innerHTML=progress();$('.streak').textContent=game.streak?game.streak+'連続正解':'共通テスト実戦';
+ $$('[data-choice]').forEach(b=>{let v=Number(b.dataset.choice);b.disabled=true;if(v===q.correct)b.classList.add('right');if(v===value&&!correct)b.classList.add('wrong')});let f=$('#practiceFeedback');f.className='practice-feedback '+(correct?'good':'bad');f.innerHTML='<b>'+(correct?'○ 正解！':value===null?'時間切れ':'× 不正解')+'</b><p><strong>正解：'+(game.order.indexOf(q.correct)+1)+'　</strong>'+h(q.choices[q.correct])+'</p><p>'+h(q.explain)+'</p>';$('#practiceNext').classList.remove('item-hidden');$('#practiceNext').textContent=game.pos+1===game.items.length?'結果を見る　▶':'次の問題へ　▶';
+}
+function setClock(ms){cancelAnimationFrame(frame);phaseDuration=ms;deadline=Number.isFinite(ms)?performance.now()+ms:Infinity;if(Number.isFinite(ms))frame=requestAnimationFrame(tick)}
+function tick(now){if(paused)return;const remain=Math.max(0,deadline-now);if(state==='question'){if($('#seconds'))$('#seconds').textContent=(Math.ceil(remain/100)/10).toFixed(1)+' 秒';if($('#fill'))$('#fill').style.width=(remain/phaseDuration*100)+'%';$('#clock')?.classList.toggle('urgent',remain<2500);}else if(state==='tip'){if($('#tipFill'))$('#tipFill').style.width=(remain/phaseDuration*100)+'%';if($('#tipSeconds'))$('#tipSeconds').textContent=Math.ceil(remain/1000)+'秒後に再開'}
+ if(remain<=0){if(state==='question')answer(null);else if(state==='feedback')advance();else if(state==='tip')endTip();return;}frame=requestAnimationFrame(tick)
+}
+function answer(value){if(game?.kind==='practice'){answerPractice(value);return}if(state!=='question'||paused)return;const q=game.items[game.pos],at=performance.now();if(value!==null&&at>=deadline)value=null;let ms=at-startAt;if(value===null&&game.limit)ms=game.limit*1000;else if(game.limit)ms=Math.min(ms,game.limit*1000);
+ const correct=value===q.truth;game.answers.push({id:q.id,value,correct,ms:Math.max(0,Math.round(ms))});game.streak=correct?game.streak+1:0;game.best=Math.max(game.best,game.streak);stopClock();state='feedback';
+ $('.hud .score').innerHTML=game.answers.filter(a=>a.correct).length+' <small style="font-size:13px;color:var(--muted)">正解</small>';$('.progress').innerHTML=progress();$('.streak').textContent=game.streak?game.streak+'連続正解':'';
+ $$('[data-value]').forEach(b=>{const v=b.dataset.value==='1';b.disabled=true;if(v===q.truth)b.classList.add('right');if(v===value&&!correct)b.classList.add('wrong')});
+ const f=$('#feedback');f.className='feedback show '+(correct?'good':'bad');f.innerHTML='<strong>'+(correct?'○ 正解！':value===null?'時間切れ':'× 不正解')+'</strong><p>'+(correct?h(q.explain):'<b>正解：'+(q.truth?'○':'×')+'</b>　'+h(q.explain))+'</p>';
+ // Short feedback while preserving the full explanation for review after play.
+ setClock(correct?600:2000)
+}
+function advance(){stopClock();if(!game)return;if(game.answers.length>=game.items.length){finish();return}if(game.answers.length%5===0){renderTip();return}game.pos++;renderQuestion()}
+function chooseTip(){const recent=game.answers.slice(-5).filter(a=>!a.correct);const counts=new Map();for(const a of recent){let k=getQ(a.id).k;counts.set(k,(counts.get(k)||0)+1)}let order=[...counts.entries()].sort((a,b)=>b[1]-a[1]).map(a=>a[0]);let pool=tips.filter((t,i)=>!game.usedTips.includes(i));let chosen;for(const k of order){let match=pool.filter(t=>t.cat===k);if(match.length){chosen=shuffle(match)[0];break}}if(!chosen)chosen=shuffle(pool.length?pool:tips)[0];game.usedTips.push(tips.indexOf(chosen));return chosen}
+// Schematic visual aids, entirely embedded; no external images required.
+function balls(sizes){return '<div class="dots">'+sizes.map(s=>'<i class="ball '+s+'"></i>').join('')+'</div>'}
+function chip(title,body,foot=''){return '<div class="chip">'+body+'<b>'+title+'</b>'+(foot?'<small>'+foot+'</small>':'')+'</div>'}
+function tipArt(t){let a='<span class="arrow">→</span>';switch(t.type){
+ case 'filter':return chip('砂',balls(['big','big']),'ろ紙 ×／膜 ×')+chip('コロイド',balls(['med','med','med']),'ろ紙 ○／膜 ×')+chip('小分子',balls(['','','']),'ろ紙 ○／膜 ○');
+ case 'dialysis':return chip('膜の内側',balls(['med','med','']),'大粒子を保持')+a+chip('膜の外側',balls(['','','']),'小さな粒子が拡散');
+ case 'emulsion':return chip('乳濁液',balls(['med','med','med']),'液体の滴')+chip('懸濁液',balls(['dark','dark','dark']),'固体粒子');
+ case 'gel':return chip('ゾル',balls(['','','','']),'流れる')+a+chip('ゲル',balls(['big','med','big']),'網目が水を保持');
+ case 'aerosol':return chip('霧',balls(['med','med','med']),'液滴＋空気')+chip('煙',balls(['dark','dark','dark']),'固体＋空気');
+ case 'light':return chip('入射光','<div class="dots" style="color:#f9d176;font-size:25px">━━━━▶</div>')+a+chip('散乱','<div class="dots" style="color:#f9d176;font-size:29px">↖ ● ↗</div>','光路が見える');
+ case 'brown':return chip('分散媒分子',balls(['','','','','']),'熱運動')+a+chip('粒子の軌跡','<div class="dots" style="font-size:25px;color:#c0e5d8">↗↘↖↗</div>','不規則に移動');
+ case 'electric':return chip('陽極 ＋','<div class="dots"><i class="ball ion">−</i><span class="arrow">←</span></div>','負の粒子')+chip('陰極 −','<div class="dots"><span class="arrow">→</span><i class="ball ion">＋</i></div>','正の粒子');
+ case 'valence':return ['Na⁺','Ca²⁺','Al³⁺'].map((x,i)=>chip(x,'<div class="dots"><i class="ball ion">'+(i+1)+'+</i></div>',['小','中','大'][i]+'（一般に）')).join('');
+ case 'negative':return chip('Cl⁻','<div class="dots"><i class="ball ion">1−</i></div>','凝析力：小')+chip('SO₄²⁻','<div class="dots"><i class="ball ion">2−</i></div>','凝析力：大');
+ case 'salt':return chip('凝析',balls(['med','med','med']),'疎水性／少量')+chip('塩析',balls(['big','big']),'親水性／多量');
+ case 'dissolve':return chip('塩析後',balls(['big','big']),'析出')+a+chip('塩濃度を下げる',balls(['med','med','med']),'再分散しうる');
+ case 'protect':return chip('すす',balls(['dark','dark','dark']),'疎水性')+a+chip('にかわで保護',balls(['med','dark','med']),'分散を安定化');
+ case 'micelle':return chip('分子コロイド',balls(['big']),'高分子1分子')+chip('会合コロイド',balls(['','','','','']),'多数が集合');
+ case 'combo':return chip('陽極へ移動','<div class="dots" style="font-size:25px">＋ ← ●</div>')+a+chip('負の粒子','<div class="dots"><i class="ball ion">−</i></div>')+a+chip('多価の陽イオン','<div class="dots"><i class="ball ion">3+</i></div>');
+ default:return ''}
+}
+function mascotHTML(){return '<div class="mascot-stage" aria-label="マスコットのコロまる"><div class="mascot-ground" aria-hidden="true"></div><div class="mascot-float f1" aria-hidden="true"></div><div class="mascot-float f2" aria-hidden="true"></div><div class="mascot-float f3" aria-hidden="true"></div><span class="mascot-note n1" aria-hidden="true">♪</span><span class="mascot-note n2" aria-hidden="true">♫</span><div class="mascot-dancer" aria-hidden="true"><div class="mascot-arm left"></div><div class="mascot-arm right"></div><div class="mascot-leg left"></div><div class="mascot-leg right"></div><div class="mascot-body"><div class="mascot-badge"></div></div><div class="mascot-head"><i class="mascot-grain g1"></i><i class="mascot-grain g2"></i><i class="mascot-grain g3"></i><i class="mascot-grain g4"></i><i class="mascot-eye left"></i><i class="mascot-eye right"></i><i class="mascot-cheek left"></i><i class="mascot-cheek right"></i><i class="mascot-smile"></i></div></div><div class="mascot-name">コロまる</div></div>'}
+function renderTip(){stopClock();state='tip';tipNow=chooseTip();let t=tipNow;main.innerHTML='<section class="panel tip"><div class="tip-topline"><p class="tip-tag">CHEMISTRY TIPS</p><span class="tip-break">ミニ知識タイム・回答不要</span></div><div class="tip-intro"><div class="tip-copy"><h2>'+h(t.title)+'</h2><p class="lead">'+h(t.sub)+'</p></div>'+mascotHTML()+'</div><div class="tipvisual" aria-hidden="true">'+tipArt(t)+'</div><p class="detail">'+h(t.foot)+'</p><div class="tipstatus" id="tipSeconds">'+(TIP_MS/1000)+'秒後に再開</div><div class="tipclock"><i id="tipFill"></i></div><button class="btn" id="skipTip">次の問題へ　<kbd class="key">Space</kbd></button></section>';
+ $('#skipTip').onclick=endTip;setClock(TIP_MS)
+}
+function endTip(){if(state!=='tip'||paused)return;stopClock();game.pos++;renderQuestion()}
+function pauseGame(){if(!['question','feedback','tip'].includes(state)||paused)return;paused=true;pauseAt=performance.now();cancelAnimationFrame(frame);$('#pause').classList.remove('item-hidden');$('#resume').focus()}
+function resumeGame(){if(!paused)return;let d=performance.now()-pauseAt;deadline+=d;startAt+=d;paused=false;$('#pause').classList.add('item-hidden');if(Number.isFinite(deadline))frame=requestAnimationFrame(tick)}
+function abortGame(){if(!confirm('現在のプレイを終了しますか？　未完了の成績は記録されません。'))return;paused=false;$('#pause').classList.add('item-hidden');renderHome()}
+$('#resume').onclick=resumeGame;$('#abandon').onclick=abortGame;
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
+function summary(answers){let correct=answers.filter(a=>a.correct).length,timeout=answers.filter(a=>a.value===null).length,answered=answers.filter(a=>a.value!==null),avg=answered.length?answered.reduce((s,a)=>s+a.ms,0)/answered.length/1000:null;return {correct,timeout,avg,total:answers.length}}
+function finish(){stopClock();let r={date:new Date().toISOString(),mode:game.mode,kind:game.kind,limit:game.limit,best:game.best,answers:game.answers};records.unshift(r);records=records.slice(0,100);lastRecord=r;persist();renderResult(r)}
+function statsHTML(r){let s=summary(r.answers);return '<div class="metrics"><div class="metric"><span>正解数</span><b>'+s.correct+' / '+s.total+'</b></div><div class="metric"><span>正答率</span><b>'+Math.round(s.correct/s.total*100)+'%</b></div><div class="metric"><span>平均回答時間</span><b>'+(s.avg===null?'—':s.avg.toFixed(1)+'秒')+'</b></div><div class="metric"><span>最大連続正解</span><b>'+r.best+'</b></div></div>'}
+function topicHTML(answers){return '<div class="topicgrid">'+raw.map(([t],k)=>{let a=answers.filter(x=>getQ(x.id).k===k);return a.length?'<div class="topic">'+h(t)+'<span>'+a.filter(x=>x.correct).length+' / '+a.length+'</span></div>':''}).join('')+'</div>'}
+function recordKind(r){return r.kind||(r.answers[0]&&getQ(r.answers[0].id).kind==='practice'?'practice':'rapid')}
+function recordMode(r){return (recordKind(r)==='practice'?'実戦':'瞬発')+(r.mode==='復習'?'・復習':'')}
+function displayAnswer(q,v){return v===null?'時間切れ':q.kind==='practice'?(q.choices[v]??'—'):v?'○':'×'}
+function correctAnswer(q){return q.kind==='practice'?q.choices[q.correct]:q.truth?'○':'×'}
+function renderResult(r){stopClock();state='result';nav('home');let s=summary(r.answers),wrong=r.answers.filter(a=>!a.correct),kind=recordKind(r),prac=kind==='practice';settings.kind=kind;
+ main.innerHTML='<section class="panel"><div class="row resulthead"><h2>プレイ結果</h2><span class="small">'+h(recordMode(r))+' · '+(r.limit?r.limit+'秒制限':'制限なし')+' · 時間切れ '+s.timeout+'問</span></div>'+(storageOK?'':'<p class="notice">このブラウザでは長期保存を利用できません。</p>')+statsHTML(r)+topicHTML(r.answers)+'<div class="actions">'+(wrong.length?'<button id="retry" class="btn primary">間違えた問題を再挑戦（'+wrong.length+'問）</button>':'<button id="again" class="btn primary">新しい問題で挑戦</button>')+'<button id="settings" class="btn">設定へ戻る</button></div>'+(wrong.length?'<div class="review"><h3 style="font-size:15px">間違えた問題の復習</h3>'+wrong.map(a=>{let q=getQ(a.id);return '<div class="reviewitem"><b>'+h(q.q)+'</b>'+(q.kind==='practice'&&(q.table||q.statements)?'<div class="practice-review-data">'+evidenceHTML(q)+'</div>':'')+'<p>あなたの回答：'+h(displayAnswer(q,a.value))+'</p><p><span class="cor">正解：'+h(correctAnswer(q))+'</span></p><p>'+h(q.explain)+'</p></div>'}).join('')+'</div>':'<p style="color:var(--good)">全問正解！よくできました。</p>')+'</section>';
+ $('#settings').onclick=renderHome;if($('#retry'))$('#retry').onclick=()=>startGame(shuffle(wrong.map(a=>getQ(a.id))),r.limit,'復習',kind);if($('#again'))$('#again').onclick=()=>startGame(prac?makePracticePool(settings.practiceCount):makePool(settings.count),prac?settings.practiceLimit:settings.limit,'通常',kind)
+}
+function renderHistory(){stopClock();state='history';nav('history');let filtered=records.map((r,i)=>({r,i})).filter(({r})=>historyFilter==='all'||recordKind(r)===historyFilter),all=filtered.flatMap(({r})=>r.answers),total=all.length,s=summary(all);
+ main.innerHTML='<section class="panel"><div class="row"><h2 class="title">成績記録</h2><button id="clear" class="btn danger" '+(!records.length?'disabled':'')+'>履歴をリセット</button></div><div class="seg history-filter">'+[['all','全体'],['rapid','瞬発クイズ'],['practice','共通テスト実戦']].map(([v,t])=>'<button data-hfilter="'+v+'" class="'+(historyFilter===v?'active':'')+'" aria-pressed="'+(historyFilter===v)+'">'+t+'</button>').join('')+'</div>'+(storageOK?'':'<p class="notice">長期保存は利用できません。現在の画面内にのみ記録します。</p>')+'<div class="metrics"><div class="metric"><span>プレイ回数</span><b>'+filtered.length+'</b></div><div class="metric"><span>累計問題数</span><b>'+total+'</b></div><div class="metric"><span>累計正答率</span><b>'+(total?Math.round(s.correct/total*100)+'%':'—')+'</b></div><div class="metric"><span>平均回答時間</span><b>'+(s.avg===null?'—':s.avg.toFixed(1)+'秒')+'</b></div></div>'+topicHTML(all)+(filtered.length?'<div class="history"><table><thead><tr><th>日時</th><th>モード</th><th>正解</th><th>平均</th><th>詳細</th></tr></thead><tbody>'+filtered.map(({r,i})=>{let s=summary(r.answers);return '<tr><td>'+h(new Date(r.date).toLocaleString('ja-JP',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}))+'</td><td>'+h(recordMode(r))+'</td><td>'+s.correct+'/'+s.total+'</td><td>'+(s.avg===null?'—':s.avg.toFixed(1)+'秒')+'</td><td><button class="btn" data-record="'+i+'" style="padding:5px 8px">見る</button></td></tr>'}).join('')+'</tbody></table></div>':'<p class="small">このモードのプレイを完了すると成績が記録されます。</p>')+'<p class="small">直近100回を、このブラウザ内に保存します。平均回答時間は回答した問題のみの平均です。</p></section>';
+ $('#clear').onclick=()=>{if(confirm('すべての成績記録をリセットしますか？')){records=[];persist();renderHistory()}};$$('[data-record]').forEach(b=>b.onclick=()=>renderResult(records[Number(b.dataset.record)]));$$('[data-hfilter]').forEach(b=>b.onclick=()=>{historyFilter=b.dataset.hfilter;renderHistory()});
+}
+function switchNav(which){if(['question','feedback','tip'].includes(state)){pauseGame();if(!confirm('プレイを中断して移動しますか？　未完了の成績は保存されません。')){resumeGame();return}paused=false;$('#pause').classList.add('item-hidden')}if(which==='home')renderHome();else renderHistory()}
+$('#homeNav').onclick=()=>switchNav('home');$('#histNav').onclick=()=>switchNav('history');
+document.addEventListener('keydown',e=>{if(e.repeat||e.altKey||e.ctrlKey||e.metaKey)return;let key=e.key.toLowerCase();if(paused){if(key===' '||key==='escape'){e.preventDefault();resumeGame()}return}
+ if(state==='question'){
+  if(game.kind==='practice'){
+   if(/^[1-5]$/.test(key)&&Number(key)<=game.order.length){e.preventDefault();answer(game.order[Number(key)-1])}
+   else if(key==='escape'||key===' '){e.preventDefault();pauseGame()}
+  }else if(['1','o','arrowleft','2','x','arrowright'].includes(key)){e.preventDefault();answer(['1','o','arrowleft'].includes(key))}else if(key===' '||key==='escape'){e.preventDefault();pauseGame()}
+ }else if(state==='tip'&&(key===' '||key==='enter')){e.preventDefault();endTip()}
+ else if(state==='feedback'){
+  if(key==='escape'){e.preventDefault();pauseGame()}else if(game.kind==='practice'&&(key===' '||key==='enter')){e.preventDefault();advance()}
+ }else if(state==='home'&&key==='enter'&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();$('#start').click()}
+});
+renderHome();
+</script></body></html>
