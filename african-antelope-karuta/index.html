@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="アフリカのレイヨウ18種。名前を聞いて絵札を取る、または絵を見て名前札を取るカルタ。">
+<meta name="theme-color" content="#163934">
+<title>アフリカレイヨウカルタ</title>
+<link rel="stylesheet" href="game.css?v=4">
+<script defer src="deck.js"></script>
+<script defer src="game.js?v=3"></script>
+</head>
+<body>
+<main class="wrap">
+<header class="heading">
+  <div><p class="tag">野生動物の絵札</p><h1>アフリカレイヨウカルタ</h1></div>
+  <a class="guide" href="../">トップページ</a>
+</header>
+<div class="playfield">
+<aside class="sidebar" aria-label="遊び方と操作">
+<section class="setup" aria-label="モード選択">
+  <div class="setup-label">遊び方</div>
+  <div class="direction-row" role="group" aria-label="遊び方">
+    <button type="button" id="bySound" aria-pressed="true">聞いて絵札</button>
+    <button type="button" id="byPicture" aria-pressed="false">絵を見て名前</button>
+  </div>
+  <div class="setup-label range-label">出題範囲</div>
+  <div class="mode-row" role="group" aria-label="出題範囲">
+    <button type="button" id="standard" aria-pressed="true">通常</button>
+    <button type="button" id="similar" aria-pressed="false">似た種だけ</button>
+  </div>
+  <div class="group-row" id="groupRow" hidden>
+    <label for="group">見比べる組</label>
+    <select id="group"></select>
+  </div>
+</section>
+<section class="round" aria-label="ラウンド">
+  <div class="stats"><div><strong id="left">8</strong><span> 残りの札</span></div><div><strong id="wrong">0</strong><span> お手つき</span></div><div><strong id="time">0:00</strong><span> タイム</span></div></div>
+  <div class="controls">
+    <div class="prompt" aria-live="polite" id="prompt">聞こえた名前の札を取ろう</div>
+    <div class="buttons">
+      <button class="primary" type="button" id="start">はじめる</button>
+      <button type="button" id="replay" disabled>もう一度読む</button>
+      <button type="button" id="reveal" aria-pressed="false">名前を表示</button>
+    </div>
+  </div>
+  <p class="note" id="feedback" role="status">18種から8枚を出題します。</p>
+</section>
+<audio id="caller" preload="auto" hidden></audio>
+<section id="results" aria-label="ラウンド結果" hidden>
+  <h2>ラウンド終了</h2>
+  <p id="resultText"></p>
+  <p id="review" hidden></p>
+</section>
+<p class="hint"><span id="keys">数字キー 1〜8：札を取る</span><span id="replayHint">スペース：読み直す</span></p>
+</aside>
+<section class="table" aria-label="札の場">
+  <div class="question" id="question" hidden>
+    <img id="questionImage" alt="出題されたレイヨウの全身図" hidden>
+    <p id="questionPlaceholder">はじめると、ここに動物の絵が出ます。</p>
+  </div>
+  <div class="board" id="board" aria-label="8枚の絵札"></div>
+</section>
+</div>
+<footer class="foot"><span>左の人物は身長175 cm。全18種が同じ縮尺です。</span><a href="voice/credits.txt">音声：Open JTalk・Mei</a></footer>
+</main>
+</body>
+</html>

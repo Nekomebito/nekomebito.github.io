@@ -1,0 +1,8 @@
+Japanese prompt recordings were synthesized using Open JTalk / pyopenjtalk-plus.
+HTS Voice "Mei" (normal), MMDAgent Project Team / Nagoya Institute of Technology, 2009–2013.
+Voice license: Creative Commons Attribution 3.0. https://creativecommons.org/licenses/by/3.0/
+Source: https://github.com/r9y9/pyopenjtalk/tree/master/pyopenjtalk/htsvoice
+Only synthesized prompts are included; voice model and dictionary are not distributed with the site.
+Recording attribution for the generated prompts: Copyright 2009–2013 Nagoya Institute of Technology (MMDAgent HTS Voice “Mei”).
+Generated recordings are shared under CC BY 3.0.
+Project license notice: https://mmdagent.wordpress.com/2013/12/13/license-terms-of-for-the-all-files-other-than-the-3-d-model-mei/
