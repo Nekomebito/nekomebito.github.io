@@ -3,15 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="アフリカのレイヨウ18種の図鑑とカルタ。日英音声で名前を学び、同じ縮尺の絵札を見比べよう。">
+<meta name="description" content="アフリカのレイヨウ18種の図鑑とカルタ。日英音声で名前を学び、拡大図と共通縮尺の大きさ比較図を見比べよう。">
 <meta name="theme-color" content="#163934">
 <title>アフリカレイヨウカルタ</title>
 <link rel="stylesheet" href="game.css?v=4">
 <script defer src="deck.js"></script>
 <link rel="stylesheet" href="guide.css?v=1">
 <script defer src="guide-data.js?v=1"></script>
-<script defer src="guide.js?v=2"></script>
-<script defer src="game-v2.js?v=1"></script>
+<link rel="stylesheet" href="card-art.css?v=1">
+<script defer src="card-art.js?v=1"></script>
+<script defer src="guide-v3.js?v=1"></script>
+<script defer src="game-v3.js?v=1"></script>
 </head>
 <body>
 <main class="wrap">
@@ -66,14 +68,14 @@
 </aside>
 <section class="table" aria-label="札の場">
   <div class="question" id="question" hidden>
-    <img id="questionImage" alt="出題されたレイヨウの全身図" hidden>
+    <div id="questionImage" class="question-art" hidden></div>
     <p id="questionPlaceholder">はじめると、ここに動物の絵が出ます。</p>
   </div>
   <div class="board" id="board" aria-label="8枚の絵札"></div>
 </section>
 </div>
 <section id="guidePanel" role="tabpanel" aria-labelledby="tabGuide" hidden>
-  <header class="guide-head"><div><h2>アフリカレイヨウ図鑑</h2><p>同じ縮尺で描いた18種の成獣を観察。絵を選ぶと詳しい解説を読めます。</p></div>
+  <header class="guide-head"><div><h2>アフリカレイヨウ図鑑</h2><p>18種の成獣を観察。左は拡大図、右は同じ縮尺の大きさ比較図です。絵を選ぶと解説が読めます。</p></div>
   <div class="guide-modes" role="group" aria-label="図鑑表示"><button id="guideListMode" aria-pressed="true">一覧</button><button id="guideCompareMode" aria-pressed="false">並べて比較</button></div></header>
   <div class="guide-toolbar">
     <div id="catalogFilters"><label>名前・特徴で検索<input type="search" id="guideSearch" placeholder="例：クーズー、角、Kudu"></label>
@@ -84,9 +86,9 @@
   </div>
   <p class="guide-empty" id="guideEmpty" hidden>該当する種が見つかりません。検索語を変えてください。</p>
   <div id="guideCards" class="guide-grid"></div>
-  <p class="guide-footnote">人物の身長は175 cm。イラストは大きさの目安です。肩高・体重・体長は資料に基づく成獣の概数（土地・性別・資料により差があります）。仲間の区分は観察用です。保全状況は種全体のIUCN評価を掲載しています。</p>
+  <p class="guide-footnote">右の比較図は人物の身長を175 cmとして全18種の縮尺を統一しています。左の拡大図の縮尺は種によって異なります。イラストは大きさの目安です。肩高・体重・体長は資料に基づく成獣の概数（土地・性別・資料により差があります）。仲間の区分は観察用です。保全状況は種全体のIUCN評価を掲載しています。</p>
 </section>
-<footer class="foot"><span>左の人物は身長175 cm。全18種が同じ縮尺です。</span><span>音声：端末の音声合成（Web Speech API）</span></footer>
+<footer class="foot"><span>左：観察用の拡大図　右：身長175 cmの人物との共通縮尺比較</span><span>音声：端末の音声合成（Web Speech API）</span></footer>
 <dialog id="soundSettings" class="app-dialog" aria-labelledby="soundTitle">
   <div class="dialog-head"><h2 id="soundTitle">音声設定</h2><button id="soundClose" aria-label="音声設定を閉じる">✕ 閉じる</button></div>
   <p>Word Invaders と同じブラウザの音声合成を使います。設定はこの端末に保存されます。</p>
@@ -103,7 +105,7 @@
   <div class="dialog-head"><div><span id="speciesGroup" class="tag"></span><h2 id="speciesName"></h2><div id="speciesEnglish" class="species-en"></div><i id="speciesLatin"></i></div><button id="speciesClose" aria-label="個別図鑑を閉じる">✕ 閉じる</button></div>
   <div class="species-layout">
     <section class="species-visual">
-      <img id="speciesImage" alt="">
+      <div id="speciesImage" class="species-art"></div>
       <div class="dialog-actions"><button id="speciesSpeakja">🔊 日本語</button><button id="speciesSpeaken">🔊 English</button></div>
       <p id="speciesAudioMessage" role="status"></p>
       <div class="measurements"><div>肩高<strong id="speciesHeight"></strong></div><div>体重<strong id="speciesMass"></strong></div><div>体長<strong id="speciesLength"></strong></div></div>
