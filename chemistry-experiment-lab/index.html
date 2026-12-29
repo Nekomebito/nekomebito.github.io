@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>化学実験設計室</title>
+<style>
+:root{--ink:#192d35;--muted:#61717a;--paper:#f2f5f2;--white:#fff;--line:#d4dfd9;--green:#176f61;--mint:#e1f1e9;--nav:#173c3a;--amber:#9a641e;--red:#a43f39;--blue:#28658a}*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans JP","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--paper);font-size:15px;line-height:1.6}button,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);padding:9px 13px;transition:.15s}button:hover:not(:disabled){border-color:var(--green);background:#e7f4ee}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,select:focus-visible{outline:3px solid #e5ae55;outline-offset:2px}button.primary{background:var(--green);color:white;border-color:var(--green);font-weight:700}button.primary:hover:not(:disabled){background:#10564c}button.active{background:var(--mint);border-color:var(--green);color:var(--green);font-weight:700}button.danger{color:var(--red)}header{background:var(--nav);color:white;padding:18px 28px 0}header .head{display:flex;align-items:center;gap:16px;max-width:1660px;margin:auto}.symbol{width:48px;height:48px;border:1px solid #8ac2ad;border-radius:14px;display:grid;place-items:center;font-size:28px;background:#285c50}h1{margin:0;font-size:26px;letter-spacing:.04em}header p{margin:0;color:#c6e1d7;font-size:13px}nav{max-width:1660px;margin:18px auto 0;display:flex;gap:4px;overflow:auto}nav button{white-space:nowrap;border:0;border-radius:8px 8px 0 0;background:transparent;color:#d2e6df;padding:12px 18px}nav button.active{background:var(--paper);color:var(--green)}nav button:hover:not(:disabled){background:#315b52;color:white}nav button.active:hover{background:var(--paper);color:var(--green)}main{max-width:1660px;margin:auto;padding:20px 24px 32px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}h2,h3,h4{margin:0;line-height:1.4}h2{font-size:22px}h3{font-size:17px}h4{font-size:15px}small,.muted{color:var(--muted)}.tag{display:inline-block;border-radius:100px;padding:2px 9px;font-size:12px;background:var(--mint);color:var(--green);font-weight:700}.layout{display:grid;grid-template-columns:minmax(215px,255px) minmax(410px,1fr) minmax(260px,310px);gap:16px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 2px 7px #19392a08;margin-bottom:13px}.panel h3{margin-bottom:11px}.mission{background:#fafffc;border-left:4px solid var(--green)}.mission p{margin:7px 0}.mission select{max-width:100%;width:100%;padding:8px;border:1px solid var(--line);background:white;border-radius:7px;color:var(--ink)}.group{display:grid;grid-template-columns:1fr 1fr;gap:7px}.group button{padding:9px 7px;text-align:left;min-height:65px}.group b{display:block;font-size:14px}.group small{font-size:11px;display:block;line-height:1.35}.group .wide{grid-column:1/-1;min-height:49px}.group .chemical{background:#f7fbff}.group .physical{background:#fbf9f1}.line{border-top:1px solid var(--line);margin:14px 0}.bench{background:linear-gradient(180deg,#213f40,#183334);border:1px solid #244e48;border-radius:12px;color:#eff9f7;padding:13px;min-height:260px}.benchhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.bench button{background:#244e48;border-color:#63837c;color:#fff;padding:5px 9px;font-size:13px}.bench button.active{background:#e0f2e6;color:#125749}.rack{display:grid;grid-template-columns:repeat(auto-fit,minmax(113px,1fr));gap:8px;align-items:stretch}.vessel{position:relative;text-align:center;border:1px solid #65847d;border-radius:9px;background:#122c2b;padding:10px 6px 8px;color:#fff;cursor:pointer;font:inherit;min-width:0;overflow-wrap:anywhere}.vessel:hover:not(:disabled){background:#234f49;color:#fff}.vessel.selected{border:2px solid #f7c672;padding:9px 5px 7px;box-shadow:0 0 0 2px #e9bb6240}.tube{height:114px;width:56px;border:2px solid #d1e1e0;border-top:0;border-radius:0 0 25px 25px;position:relative;margin:11px auto 12px;overflow:visible;background:#d0e8ed0c;box-shadow:inset 5px 0 9px #fff2}.tube:before{content:"";position:absolute;left:-5px;right:-5px;top:-5px;height:7px;border:2px solid #d1e1e0;border-radius:4px;background:#557775;z-index:4}.inside{position:absolute;inset:0;border-radius:0 0 21px 21px;overflow:hidden}.liquid{position:absolute;bottom:0;left:0;right:0;height:65%;border-radius:40% 40% 0 0/7% 7% 0 0;border-top:1px solid #e4ffff88;animation:appear .25s ease-out}.solid{position:absolute;bottom:0;left:0;right:0;min-height:20px;display:flex;flex-direction:column-reverse;border-radius:45% 45% 0 0/12% 12% 0 0;overflow:hidden;animation:settle .4s ease-out}.solid span{height:14px;border-top:1px dashed #5555;background-image:radial-gradient(#5554 1px,transparent 1px);background-size:6px 6px}.shine{position:absolute;top:10px;bottom:25px;width:4px;left:7px;border-radius:4px;background:#fff6;z-index:3}.vessel strong{display:block;font-size:15px}.vessel .state{display:block;font-size:11px;color:#c4d9d5}.vessel .ion{display:block;line-height:1.35;font-size:12px;background:#e7f9f2;color:#16463b;padding:3px 5px;border-radius:4px;margin:3px 0;word-break:normal}.vessel .ion.s{background:#f8e5ba;color:#53411a}.vessel .obs{display:block;font-size:12px;line-height:1.4;min-height:32px}.placeholder{color:#9db2ae;font-size:13px;padding:35px;text-align:center}.feedback{border-radius:9px;background:#edf6f1;border:1px solid #c2e3d1;padding:11px 13px;margin:13px 0;min-height:54px}.feedback.warn{background:#fff4e1;border-color:#ead3a5;color:#794e17}.feedback.bad{background:#fceae5;border-color:#e9b9b3;color:var(--red)}.feedback.good{background:#dff3e4;border-color:#a7d8b9;color:#165a34}.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.steps{display:flex;flex-direction:column;gap:6px}.step{border:1px solid var(--line);border-radius:8px;padding:8px;display:flex;align-items:flex-start;gap:9px;background:#fafcfb}.step .num{background:#e2ede7;border-radius:6px;color:var(--green);min-width:25px;text-align:center;font-weight:700}.step .content{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}.step small{display:block;font-size:12px;line-height:1.4}.step button{padding:1px 6px;font-size:12px}.step.executed{border-color:#90c7ae;background:#edf7ef}.step.failed{border-color:#e1bf8b;background:#fff5e7}.branch{font-size:12px;color:var(--green);font-weight:700;margin-top:3px}.statuslist{list-style:none;padding:0;margin:0}.statuslist li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid #edf1ee;padding:6px 0}.statuslist b{color:var(--green)}.statuslist .bad{color:var(--red)}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:700;color:var(--green)}.ref{width:100%;border-collapse:collapse;font-size:13px}.ref th,.ref td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}.ref th{background:#e8f1eb;font-weight:700}.ref .dot{display:inline-block;width:12px;height:12px;border:1px solid #979f9a;border-radius:50%;vertical-align:middle;margin-right:4px}.refwrap{overflow:auto}dialog{border:1px solid var(--line);border-radius:14px;max-width:min(1050px,94vw);width:100%;max-height:88vh;overflow:auto;box-shadow:0 12px 60px #122c2b55;color:var(--ink);padding:20px}dialog::backdrop{background:#162f36aa}.dialoghead{display:flex;justify-content:space-between;align-items:center;gap:10px}.quizlayout{max-width:1050px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}.choice{display:block;width:100%;text-align:left;padding:12px 16px;margin:8px 0;background:white}.choice.correct{border-color:#4b9870;background:#e3f5e7;color:#185b34}.choice.wrong{border-color:#cb7e76;background:#ffebe8;color:#8b332e}.flow{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:15px 0}.flow div{border:1px solid #b8d0c6;background:#f1f7f4;padding:9px 11px;border-radius:8px}.flow .arrow{color:#578776;font-weight:700}.help{font-size:13px;line-height:1.55;color:var(--muted)}.notice{font-size:12px;color:var(--muted);margin-top:14px}.titlebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}.progress{height:7px;border-radius:10px;background:#dce8e0;overflow:hidden;margin:10px 0}.progress i{display:block;height:100%;background:var(--green)}.count{font-size:13px;color:var(--muted)}.foot{text-align:center;font-size:12px;color:var(--muted);padding:8px}@keyframes settle{from{transform:translateY(-14px);opacity:.1}to{transform:translateY(0);opacity:1}}@keyframes appear{from{opacity:.3}to{opacity:1}}@media(max-width:1160px){.layout{grid-template-columns:220px minmax(360px,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px}}@media(max-width:740px){header{padding:12px 12px 0}h1{font-size:21px}nav button{padding:10px}main{padding:12px}.layout,.quizlayout{grid-template-columns:1fr}.right{grid-template-columns:1fr}.rack{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}.panel{padding:12px}.group{grid-template-columns:repeat(2,1fr)}}
+
+.chapterbar{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-bottom:19px}.chapterbar button{text-align:left;min-width:210px;flex:1;max-width:360px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px}.chapterbar button b{display:block;font-size:16px}.chapterbar button small{display:block}.chapterbar .upcoming{font-size:12px;color:var(--muted);align-self:center;max-width:220px}.observegrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(250px,1fr);gap:16px}.compare-tubes{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare-tubes .vessel{cursor:default}.compare-tubes .tube{width:72px;height:145px}.compare-tubes .vessel .obs{font-size:15px}.compare-tubes .vessel .ion{font-size:14px}.levelbar{height:16px;border-radius:10px;background:#dce8e0;overflow:hidden;margin:8px 0}.levelbar i{display:block;height:100%;background:#3b9a83;transition:width .3s}.formulaBox{padding:10px;background:#f0f6f2;border-radius:8px;font-size:16px;line-height:1.8}.sulf-tag{color:#ffe0a0;font-size:11px;display:block}.group .advanced{background:#f3edf8}.chapter-2{background:#f4effb;color:#70628f}.chapterbar button.active{box-shadow:inset 0 -3px 0 var(--green)}@media(max-width:740px){.observegrid{grid-template-columns:1fr}.chapterbar button{min-width:145px;flex:1}.chapterbar .upcoming{max-width:none}}
+
+.chapterbar button{min-width:190px;flex:1;max-width:none}.mystery-layout{grid-template-columns:minmax(210px,245px) minmax(350px,1fr) minmax(300px,355px)}.mystery-layout .group{margin-bottom:13px}.mystery-layout .group button{min-height:52px}.noterow{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:5px;padding:7px 0;border-bottom:1px solid var(--line)}.noterow select{grid-column:2;min-width:0;width:100%;border:1px solid var(--line);border-radius:6px;font-size:12px;color:var(--muted);background:white;padding:4px}.markgroup{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}.markgroup button{padding:5px 3px;font-size:12px}.noterow .hit,.noterow .miss{grid-column:2;font-size:12px;font-weight:700}.hit{color:var(--green)}.miss{color:var(--red)}#memo4{width:100%;border:1px solid var(--line);background:#fbfcfb;border-radius:7px;resize:vertical;font:inherit;padding:8px;margin-top:6px}.flame-demo{text-align:center;padding:15px;color:white}.flame-outer{width:72px;height:125px;margin:0 auto;position:relative;border-radius:85% 15% 55% 45%/79% 53% 47% 21%;transform:rotate(-5deg);background:linear-gradient(0deg,var(--flame2),var(--flame));box-shadow:0 0 30px var(--flame);animation:flame-sway .8s ease-in-out infinite alternate;opacity:.95}.flame-inner{position:absolute;bottom:5px;left:24%;width:50%;height:56%;background:#fff6d9;border-radius:75% 25% 50% 50%;opacity:.6}.flame-burner{height:31px;width:34px;margin:0 auto 8px;border-radius:5px;background:linear-gradient(90deg,#78918e,#e0e5df,#78918e)}@keyframes flame-sway{from{transform:rotate(-5deg) scaleY(.97)}to{transform:rotate(4deg) scaleY(1.04)}}@media(prefers-reduced-motion:reduce){.flame-outer{animation:none}}@media(max-width:1160px){.mystery-layout{grid-template-columns:215px 1fr}.mystery-layout .right{grid-column:1/-1;display:block}}@media(max-width:740px){.mystery-layout{grid-template-columns:1fr}.chapterbar button{min-width:138px}}
+
+/* Chapter-specific reference tabs and always-available operation shelf. */
+.book-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px 0;background:#fff;border-bottom:1px solid var(--line);margin:0 0 12px}
+.book-tabs button{padding:9px 7px;line-height:1.4;min-width:0}
+.book-tabs button.active{box-shadow:inset 0 -3px 0 var(--green)}
+.book-tabs small{display:block;font-size:11px}
+.book-tabs button.active small{color:var(--green)}
+.book-tab-content>.panel{box-shadow:none;margin:0;border:0;padding:0}
+#reference{overflow:hidden;max-height:88vh}
+#reference[open]{display:flex;flex-direction:column}
+#referenceContent,#bookPageContent{min-height:0;display:flex;flex-direction:column}
+#referenceContent .book-tab-content{overflow:auto;min-height:0;overscroll-behavior:contain;padding-right:4px}
+#bookPageContent .book-tab-content{min-width:0}
+#bookPageContent .book-tabs{position:sticky;top:0;z-index:2}
+.operation-dock[hidden]{display:none!important}
+.operation-dock{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#f8fbf9;border-top:1px solid #b9d0c6;box-shadow:0 -4px 18px #19392a15;padding:7px 20px 10px}
+.dock-inner{max-width:1612px;margin:auto}
+.dock-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 6px}
+.dock-head h3{font-size:14px;margin:0}
+.dock-target{color:var(--green);font-size:13px;font-weight:bold;margin-left:8px}
+.dock-head small{font-size:12px}
+.dock-groups{display:flex;align-items:stretch;gap:8px}
+.dock-group{flex:var(--weight,1);min-width:0;padding:5px 6px 6px;border-radius:8px;background:var(--category-bg);border:1px solid var(--category-line)}
+.dock-group h4{font-size:12px;color:var(--category-ink);margin:0 0 4px}
+.dock-buttons{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:4px}
+.dock-buttons button{font-size:clamp(11px,1.0vw,14px);font-weight:700;line-height:1.2;min-height:32px;padding:6px 3px;border-color:var(--category-line);white-space:normal;overflow-wrap:anywhere}
+.dock-buttons button:hover:not(:disabled){background:var(--category-hover);border-color:var(--category-ink)}
+.dock-group.chemical{--category-bg:#eaf4fb;--category-line:#b7cfe3;--category-ink:#285d7d;--category-hover:#cfe8fa}
+.dock-group.advanced{--category-bg:#f3edf9;--category-line:#cebee1;--category-ink:#665183;--category-hover:#e5d8f6}
+.dock-group.redox{--category-bg:#fff0e5;--category-line:#ebc9aa;--category-ink:#956024;--category-hover:#ffe1c6}
+.dock-group.physical{--category-bg:#edf5e8;--category-line:#c5d7b9;--category-ink:#4b713a;--category-hover:#dcecd2}
+.dock-group.flame{--category-bg:#fcebec;--category-line:#e3bcc0;--category-ink:#9c4e55;--category-hover:#f9d4d8}
+body.has-dock{padding-bottom:calc(var(--dock-height,150px) + 6px)}
+body.has-dock .steps{max-height:240px;overflow:auto;overscroll-behavior:contain;padding-right:3px}
+@media(min-width:1161px){
+ body.has-dock header{padding-top:10px}
+ body.has-dock header .symbol{width:40px;height:40px}
+ body.has-dock nav{margin-top:9px}
+ body.has-dock nav button{padding-block:8px}
+ body.has-dock main{padding-top:12px}
+ body.has-dock .chapterbar{margin-bottom:10px}
+ body.has-dock .chapterbar button{padding-block:7px}
+ body.has-dock .topline{margin-bottom:9px}
+ body.has-dock .layout>aside:first-child{position:sticky;top:8px;max-height:calc(100vh - var(--dock-height,150px) - 16px);overflow:auto}
+ body.has-dock .layout>.right{position:sticky;top:8px;max-height:calc(100vh - var(--dock-height,150px) - 16px);overflow:auto}
+ body.has-dock .bench{min-height:0}
+}
+@media(max-width:1000px){
+ .operation-dock{padding:6px 10px}
+ .dock-groups{flex-wrap:wrap}
+ .dock-group{flex:var(--weight,1) 1 120px}
+ .dock-buttons button{font-size:12px}
+}
+@media(max-width:740px){
+ .book-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .operation-dock{max-height:35vh;overflow:auto}
+ .dock-head{flex-wrap:wrap;gap:2px}
+ .dock-head small{font-size:11px}
+ .dock-group{flex-basis:135px}
+}
+</style></head><body>
+<header><div class="head"><div class="symbol" aria-hidden="true">⚗</div><div><h1>化学実験設計室</h1><p>反応を調べ、操作を組み立て、物質を分ける。</p></div></div><nav id="nav"></nav></header>
+<main id="app"></main><section class="operation-dock" id="operationDock" aria-label="操作カード" hidden></section><dialog id="reference"><div class="dialoghead"><h2>反応図鑑</h2><button onclick="document.getElementById('reference').close()">閉じる ✕</button></div><div id="referenceContent"></div></dialog>
+<footer class="foot">高校化学の定性的モデル・試作版｜実際の実験手順や薬品量を指示するものではありません。</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const clone=x=>JSON.parse(JSON.stringify(x));
+const IONS={Ag:{name:"銀",ion:"Ag⁺",hyd:"Ag₂O",hc:"#73503c",hcolor:"褐色",amm:"[Ag(NH₃)₂]⁺"},Cu:{name:"銅",ion:"Cu²⁺",hyd:"Cu(OH)₂",hc:"#89c6e8",hcolor:"青白色",amm:"[Cu(NH₃)₄]²⁺"},Fe:{name:"鉄(III)",ion:"Fe³⁺",hyd:"Fe(OH)₃",hc:"#a44e31",hcolor:"赤褐色"},Al:{name:"アルミニウム",ion:"Al³⁺",hyd:"Al(OH)₃",hc:"#f6f6f0",hcolor:"白色",alk:"[Al(OH)₄]⁻"},Zn:{name:"亜鉛",ion:"Zn²⁺",hyd:"Zn(OH)₂",hc:"#f6f6f0",hcolor:"白色",alk:"[Zn(OH)₄]²⁻",amm:"[Zn(NH₃)₄]²⁺"}};
+const ORDER=Object.keys(IONS);
+const OPS=[
+{id:"hcl",title:"希塩酸",desc:"酸性化・Cl⁻の供給",type:"chemical"},
+{id:"acid",title:"希硝酸",desc:"酸性化・NO₃⁻の供給",type:"chemical"},
+{id:"na",title:"NaOH 適量",desc:"沈殿を生成",type:"chemical"},
+{id:"nax",title:"NaOH 過剰",desc:"両性水酸化物を溶解",type:"chemical"},
+{id:"nh",title:"NH₃水 適量",desc:"沈殿を生成",type:"chemical"},
+{id:"nhx",title:"NH₃水 過剰",desc:"アンミン錯イオンを形成",type:"chemical"},
+{id:"weak",title:"弱塩基性化",desc:"NH₃/NH₄⁺系で液性を調整",type:"advanced",chapter:2},
+{id:"h2s",title:"硫化水素",desc:"液性に応じた硫化物沈殿",type:"advanced",chapter:2},
+{id:"clearS",title:"残留硫化水素を除く",desc:"酸性ろ液中の残留分を除く（仮想）",type:"advanced",chapter:2},
+{id:"oxid",title:"過酸化水素",desc:"酸性水溶液での酸化処理（仮想）",type:"redox",chapter:3},
+{id:"air",title:"空気酸化",desc:"空気中の酸素による酸化",type:"redox",chapter:3},
+{id:"filter",title:"ろ過",desc:"沈殿とろ液を分離",type:"physical"},
+{id:"split",title:"小分け",desc:"独立した試料2本を作る",type:"physical"},
+{id:"observe",title:"観察・記録",desc:"状態を記録（消費なし）",type:"physical"},
+{id:"discard",title:"廃棄",desc:"選択試料を失う",type:"physical"}
+];
+const MISSIONS=[
+{title:"銀を固体として取り出す",ions:["Ag","Cu"],goal:"Ag",task:"混合試料から銀だけを固体として分離し、銅も失わずに残そう。",hint:"塩化物の溶解性を比較する。沈殿を生成しただけではまだ分離していない。",route:"A：希塩酸 → ろ過。沈殿 AgCl とろ液 Cu²⁺ を保存。"},
+{title:"白色沈殿の違いを利用する",ions:["Al","Zn"],task:"アルミニウムと亜鉛を別々の容器に分けよう。",hint:"NaOH 過剰では両方が溶ける。アンモニア水ではどうだろう？",route:"A：NH₃水 過剰 → ろ過。Al(OH)₃ と [Zn(NH₃)₄]²⁺。"},
+{title:"混合沈殿から一方を溶かす",ions:["Cu","Fe"],initial:"solid",task:"青白色と赤褐色の混合沈殿を分離しよう。",hint:"過剰のアンモニア水に溶けるかを比較する。",route:"A：NH₃水 過剰 → ろ過。Fe(OH)₃ と [Cu(NH₃)₄]²⁺。"},
+{title:"両性水酸化物を使う",ions:["Fe","Al"],task:"鉄とアルミニウムを分離しよう。",hint:"過剰NaOHに対する2種類の水酸化物の溶解性に注目。",route:"A：NaOH 過剰 → ろ過。Fe(OH)₃ と [Al(OH)₄]⁻。"},
+{title:"3種類を個別に分離する",ions:["Ag","Cu","Al"],task:"3種類の金属を個別の容器に回収しよう。固体でも溶液でもよい。",hint:"最初は1種類だけを沈殿させられる試薬を選ぶ。ほかの方法もある。",route:"A：希塩酸 → ろ過。ろ液：NH₃水 過剰 → ろ過。別解は初めに過剰NH₃水でAlを分け、ろ液を希塩酸で酸性にしてAgを分ける。"},
+{title:"5種類の系統分離",ions:ORDER,task:"銀・銅・鉄・アルミニウム・亜鉛を、すべて別々の容器に回収しよう。",hint:"過剰NH₃水でFe・AlとAg・Cu・Znに分けられる。その後、各枝を別々に処理する。",route:"A：NH₃水 過剰 → ろ過。沈殿：NaOH 過剰 → ろ過（Fe／Al）。ろ液：希塩酸 → ろ過（Ag／Cu・Zn）。そのろ液：NaOH 過剰 → ろ過（Cu／Zn）。別解：まずAgClを分け、残りをNH₃水 過剰で分岐させる。"}
+];
+MISSIONS.push(
+{title:"銅だけを硫化物として回収",chapter:2,ions:["Cu","Zn"],forms:{Cu:"sulf",Zn:"ion"},task:"CuSだけを固体として分離し、亜鉛をZn²⁺水溶液に残そう。",hint:"酸性と弱塩基性では硫化物イオン濃度が違う。酸性を先に利用しよう。",route:"A：希塩酸 → 硫化水素 → ろ過。沈殿CuS、ろ液Zn²⁺。"},
+{title:"2種類の硫化物を個別に回収",chapter:2,ions:["Cu","Zn"],forms:{Cu:"sulf",Zn:"sulf"},task:"CuSとZnSを別々の容器に回収しよう。",hint:"最初から弱塩基性だと、両方が沈殿する。酸性で銅を分離した後、ろ液の液性を変える。",route:"A：希塩酸 → 硫化水素 → ろ過。ろ液を弱塩基性化。残留硫化水素が十分ならZnSが生成する（なければ硫化水素カードを追加）。さらにろ過して回収。"},
+{title:"混合硫化物を分け直そう",chapter:2,ions:["Cu","Zn"],initial:"sulf",forms:{Cu:"sulf",Zn:"sulf"},task:"CuSとZnSが混ざった固体から、両方を別々の硫化物として回収しよう。",hint:"ZnSは希塩酸で溶けるが、CuSは通常の希塩酸では溶けにくい。失敗した混合沈殿にも回復方法がある。",route:"A：希塩酸 → ろ過。ろ液を弱塩基性化 → 必要なら硫化水素 → ろ過。CuSとZnSを保存。"},
+{title:"5種類の系統分離・硫化物編",chapter:2,ions:ORDER,forms:{Ag:"cl",Cu:"sulf",Zn:"sulf"},task:"銀はAgCl、銅はCuS、亜鉛はZnSとして回収し、鉄とアルミニウムも別容器に分けよう。",hint:"過剰NH₃でFe・Alを先に取り除き、酸性化とろ過でAgも分ける。Cu・Znだけのろ液なら硫化物を利用できる。",route:"A：過剰NH₃ → ろ過。沈殿に過剰NaOH → ろ過（Fe/Al）。ろ液には希塩酸 → ろ過（AgCl）。残った酸性ろ液に硫化水素 → ろ過（CuS）。ろ液を弱塩基性化 → 必要なら硫化水素 → ろ過（ZnS）。"}
+);
+MISSIONS.push(
+{title:"鉄(III)を鉄(II)へ変える",chapter:3,ions:["Fe"],forms:{Fe:"ion"},feGoal:2,cleanFe:true,task:"Fe³⁺をFe²⁺水溶液に変え、生成した単体硫黄と残留硫化水素を取り除こう。",hint:"硫化水素は沈殿剤であるだけでなく還元剤でもある。酸性条件での鉄の変化を観察しよう。",route:"A：希塩酸 → 硫化水素 → ろ過（Sを分離）。ろ液の残留硫化水素を除く。"},
+{title:"緑白色から赤褐色へ",chapter:3,ions:["Fe"],feOx:2,initial:"solid",forms:{Fe:"hyd"},feGoal:3,task:"Fe(OH)₂の沈殿をFe(OH)₃に変えよう。",hint:"酸化とは酸化数が増えること。水酸化鉄(II)は空気中の酸素で変化する。",route:"A：空気酸化。別解：希塩酸で溶解 → 酸性溶液を過酸化水素で酸化 → 塩基を加え沈殿を作る。"},
+{title:"硫化水素の影響を取り除く",chapter:3,ions:["Fe","Zn"],feOx:2,initialRS:true,forms:{Fe:"hyd",Zn:"sulf"},feGoal:3,task:"酸性ろ液に残ったFe²⁺・Zn²⁺を、Fe(OH)₃とZnSとして別々に回収しよう。残留硫化水素にも注意する。",hint:"酸化剤の前に残留硫化水素を取り除き、鉄の酸化数を戻す。亜鉛は過剰NH₃で溶液に残る。",route:"A：残留硫化水素を除く → 希硝酸または過酸化水素で酸化 → 過剰NH₃ → ろ過。ろ液に硫化水素を加えてZnSを生成、ろ過。"},
+{title:"5種類の系統分離・酸化還元編",chapter:3,ions:ORDER,forms:{Ag:"cl",Cu:"sulf",Fe:"hyd",Zn:"sulf"},feGoal:3,goalReduced:true,task:"5種類を分離し、AgCl・CuS・Fe(OH)₃・ZnSを回収する。途中でFe³⁺を一度Fe²⁺に変化させてから戻そう。Alは別容器に保存。",hint:"Agを分離した酸性ろ液に硫化水素を加えると、CuSの生成と同時にFe³⁺の還元が起きる。次に残留試薬の除去・酸化を考える。",route:"A：希塩酸 → ろ過。ろ液に硫化水素 → ろ過（CuS・S）。そのろ液から残留硫化水素を除く → 酸化 → 過剰NH₃ → ろ過。沈殿側は過剰NaOH → ろ過（Fe/Al）。ろ液側は硫化水素 → ろ過（ZnS）。単体硫黄の混在は図に表示し、判定は金属成分の分離を対象にする。"}
+);
+const CHAPTERS={1:{name:"溶解性の違い",desc:"沈殿・ろ過・錯イオン"},2:{name:"液性と化学平衡",desc:"硫化物・pH・溶解平衡"},3:{name:"酸化還元",desc:"鉄の酸化数・残留試薬"},4:{name:"未知試料鑑定",desc:"観察・推理・炎色反応"}};
+const chapterOf=m=>m.chapter||1;
+const SULF={Cu:{f:"CuS",c:"#282b2d",color:"黒色"},Zn:{f:"ZnS",c:"#fafaf4",color:"白色"},Fe:{f:"FeS",c:"#2a3030",color:"黒色"}};
+const species=(m,form,n=1,ox=3)=>({m,form,n,...(m==="Fe"?{ox}: {})});
+const vessel=(id,items,medium="原試料",cl=false,wet=true,rs=false,acidKind="",sulfur=0)=>({id,items,medium,cl,wet,rs,acidKind,sulfur});
+const isSolid=x=>x.form==="hyd"||x.form==="cl"||x.form==="sulf";
+const formula=x=>x.m==="S"?"S":x.m==="Fe"&&x.ox===2&&x.form!=="sulf"?(x.form==="hyd"?"Fe(OH)₂":"Fe²⁺"):x.form==="sulf"?SULF[x.m].f:x.form==="cl"?"AgCl":x.form==="hyd"?IONS[x.m].hyd:x.form==="amm"?IONS[x.m].amm:x.form==="alk"?IONS[x.m].alk:IONS[x.m].ion;
+const solidColor=x=>x.m==="S"?"#e7d85d":x.m==="Fe"&&x.ox===2&&x.form==="hyd"?"#b8c9ac":x.form==="sulf"?SULF[x.m].c:x.form==="cl"?"#f7f7ef":IONS[x.m].hc;
+const speciesColor=x=>x.m==="S"?"黄色":x.m==="Fe"&&x.ox===2&&x.form==="hyd"?"緑白色":x.form==="sulf"?SULF[x.m].color:x.form==="cl"?"白色":IONS[x.m].hcolor;
+const opName=id=>OPS.find(x=>x.id===id)?.title||id;
+function start(m){const dry=["solid","sulf"].includes(m.initial);return {chapter:chapterOf(m),reduced:false,v:[vessel("A",m.ions.map(k=>species(k,m.initial==="sulf"?"sulf":m.initial==="solid"?"hyd":"ion",1,m.feOx||3)),dry?"洗浄済み沈殿":m.initialRS?"酸性":"原試料",!!m.initialRS,!dry,!!m.initialRS,m.initialRS?"hcl":"")],next:1,lost:[],history:[]}}
+function idFor(i){return i<26?String.fromCharCode(65+i):"A"+(i+1)}
+function obs(v){const s=v.items.filter(isSolid).concat(v.sulfur>0?[{m:"S",form:"element"}]:[]),d=v.items.filter(x=>!isSolid(x));let liquid=!v.wet?"":d.some(x=>x.m==="Cu"&&x.form==="amm")?"深青色":d.some(x=>x.m==="Cu")&&d.some(x=>x.m==="Fe")?"青緑〜黄褐色":d.some(x=>x.m==="Cu")?"青色":d.some(x=>x.m==="Fe"&&x.ox===2)?"淡緑色":d.some(x=>x.m==="Fe")?"黄褐色":"無色";return {liquid,solid:[...new Set(s.map(speciesColor))].join("・"),s,d}}
+function summarize(v,detail=true){let o=obs(v);return (o.liquid?o.liquid+"溶液":"")+(o.solid?(o.liquid?"／":"")+o.solid+"沈殿":"")+(detail?"（"+(v.items.map(formula).concat(v.sulfur>0?["S（副生成物）"]:[]).join("、")||"対象金属なし")+"）":"")||"空"}
+function apply(state,target,op){
+ const s=clone(state),v=s.v.find(x=>x.id===target);let note="",kind="ok",out=[],equations=[];
+ const done=()=>{s.history.push({target,op,note,kind,out,equations});return s};
+ const invalid=t=>{kind="blocked";note=t;return done()};
+ if(!v)return invalid("指定した試料は存在しません。分岐の順番を見直してください。");
+ if(op==="observe"){note=summarize(v,false)+"。観察を記録しました。";return done()}
+ if(op==="discard"){s.lost.push(...v.items);s.v=s.v.filter(x=>x!==v);kind="warn";note="試料を廃棄しました。含まれていた金属は回収できません。";return done()}
+ if(op==="split"||op==="filter"){
+  if(op==="filter"&&((!v.items.some(isSolid)&&!v.sulfur)||!v.wet))return invalid("ろ過は液体中に固体があるときに意味があります。分離できる沈殿を先に作りましょう。");
+  if(op==="split"&&(!v.wet||v.items.some(isSolid)||v.sulfur))return invalid("小分けは均一な水溶液に対して行います。混合沈殿は先にろ過してください。");
+  let a=idFor(s.next++),b=idFor(s.next++);
+  if(op==="filter"){let sol=v.items.filter(isSolid),liq=v.items.filter(x=>!isSolid(x));s.v.splice(s.v.indexOf(v),1,vessel(a,sol,"洗浄済み沈殿",sol.some(x=>x.form==="cl"),false,false,"",v.sulfur),vessel(b,liq,v.medium,v.cl,true,v.rs,v.acidKind));note="ろ過で固体と液体を別の容器に移しました。沈殿は洗浄済みとして扱います。";out=[a,b]}
+  else{let half=v.items.map(x=>({...x,n:x.n/2}));s.v.splice(s.v.indexOf(v),1,vessel(a,clone(half),v.medium,v.cl,v.wet,v.rs,v.acidKind),vessel(b,clone(half),v.medium,v.cl,v.wet,v.rs,v.acidKind));note="均一な試料を等分しました。両方に同じ成分が半分ずつ入ります。";out=[a,b]}
+  return done()
+ }
+ // Chapter 2: simplified sulfide equilibria. Only Cu/Zn are simulated here; Fe redox is deferred.
+ const sulfides=v.items.some(x=>x.form==="sulf"), onlyCuZn=v.items.every(x=>x.m==="Cu"||x.m==="Zn"), ch3=s.chapter>=3;
+ const sulfAllowed=onlyCuZn||(ch3&&v.items.every(x=>x.m!=="Ag"));
+ function reduceFe(x){if(x.m==="Fe"&&x.ox!==2){x.ox=2;v.sulfur+=x.n/2;s.reduced=true;return true}return false}
+ if(op==="oxid"||op==="air"){
+  if(!ch3)return invalid("酸化還元は第3章で扱います。");
+  if(v.rs||sulfides||v.sulfur)return invalid("硫化水素や硫化物・単体硫黄が残る条件での酸化はこのモデルでは扱いません。ろ過と残留分除去を先に検討しましょう。");
+  if(op==="oxid"&&(!v.wet||v.medium!=="酸性"||v.items.some(isSolid)))return invalid("過酸化水素による酸化カードは酸性水溶液が対象です。");
+  if(op==="air"&&!v.items.some(x=>x.m==="Fe"&&x.form==="hyd"&&x.ox===2))return invalid("空気酸化カードは湿ったFe(OH)₂の沈殿が対象です。");
+  for(const x of v.items){if(x.m==="Fe"&&x.ox===2&&(op==="oxid"&&x.form==="ion"||op==="air"&&x.form==="hyd")){const before=formula(x);x.ox=3;equations.push(before+" → "+formula(x))}}
+  note=equations.length?(op==="air"?"酸素によりFe(OH)₂が酸化され、赤褐色のFe(OH)₃へ変化しました。":"Fe²⁺が電子を失いFe³⁺に変化しました。"):"鉄(II)の対象成分がなく、変化はありません。";
+  if(!equations.length)kind="warn";return done();
+ }
+ const weak=v.medium==="弱塩基性"||v.medium==="NH₃過剰";
+ if(op==="clearS"){
+  if(!v.wet||v.medium!=="酸性"||v.items.some(isSolid)||v.sulfur)return invalid("残留硫化水素の除去は酸性ろ液が対象です。沈殿は先にろ過してください。");
+  if(!v.rs){kind="warn";note="除去する残留硫化水素はありません。";return done()}
+  v.rs=false;note="残留硫化水素を除去しました（仮想操作）。金属の状態は変わりません。";return done()
+ }
+ if(op==="weak"||op==="h2s"){
+  if(!v.wet)return invalid("液性を利用するには水溶液が必要です。まず適切な試薬処理を行ってください。");
+  if(!sulfAllowed)return invalid(ch3?"銀を先に分離してください。銀との硫化物混合反応はこのモデル外です。":"第2章の硫化物モデルはCu・Znに限定しています。Ag・Fe・Alは先に分離してください。Fe³⁺の還元は第3章で扱います。");
+  if(v.medium==="NaOH過剰"||v.medium==="NaOH適量"||v.medium==="NH₃適量")return invalid("この液性での硫化物・水酸化物の混合平衡は扱いません。希塩酸で酸性に戻してから条件を選んでください。");
+  if(op==="h2s"&&(!(v.medium==="酸性"&&v.acidKind==="hcl")&&!weak))return invalid("希塩酸で酸性化するか、弱塩基性化してから硫化水素を加えてください。硝酸との反応は扱いません。");
+  if(op==="weak"&&v.acidKind==="acid"&&!ch3)return invalid("硝酸酸性からの硫化物操作はこのモデルの範囲外です。試料を取り直してください。");
+  if(op==="h2s"&&v.items.some(x=>x.form==="hyd"||x.form==="alk"||x.form==="cl"))return invalid("別の種類の沈殿・錯イオンが残っています。いったん希塩酸で酸性化してください。");
+  if(op==="weak"&&v.items.some(x=>isSolid(x)&&x.form!=="sulf"))return invalid("水酸化物の混在する弱塩基性化はこのカードでは扱いません。第1章の操作で処理してください。");
+  if(op==="weak"){v.medium="弱塩基性";v.acidKind="";}else v.rs=true;
+  const base=v.medium!=="酸性";
+  for(const x of v.items){
+   let before=formula(x);
+   if(ch3&&v.rs)reduceFe(x);
+   if(v.rs&&(x.m==="Cu"||base&&(x.m==="Zn"||x.m==="Fe")))x.form="sulf";
+   else if(base&&(x.m==="Fe"||x.m==="Al")&&!isSolid(x))x.form="hyd";
+   else if(op==="weak"&&!isSolid(x))x.form="amm";
+   if(before!==formula(x))equations.push(before+" → "+formula(x));
+  }
+  if(op==="weak"){
+   note="アンモニア性の弱塩基性条件に調整しました。S²⁻濃度が増えます。"+(v.rs?" 残留硫化水素が十分存在するため、溶存金属の硫化物も沈殿できます。":" 硫化水素が残っていないため、硫化物沈殿を作るには追加が必要です。");
+  }else note=base?"弱塩基性ではS²⁻が比較的多く、CuSとZnSが沈殿できます。":"酸性ではS²⁻が少なく、CuSは沈殿しますがZn²⁺は溶液に残ります。";
+  if(ch3&&v.sulfur>0)note+=" Fe³⁺の還元によりFe²⁺と単体硫黄Sが生じる場合があります。黄色のSも固体として表示しています。";if(!equations.length){kind="warn";note+=" 対象金属の形態に変化はありません。";}
+  if(v.items.length>1&&v.items.every(isSolid)){kind="warn";note+=" 両方が固体のままなので、このままろ過しても分離できません。";}
+  return done()
+ }
+ if((sulfides||v.rs||v.sulfur)&&op!=="hcl")return invalid("硫化物・残留硫化水素・単体硫黄がある試料へのこの操作はモデル外です。ろ過と残留分除去、または希塩酸による処理を検討してください。");
+ if(op==="hcl"&&(sulfides||v.rs||v.sulfur)){
+  if(!sulfAllowed)return invalid("混合金属の硫化物反応はこの章のモデル外です。");
+  v.wet=true;v.cl=true;v.medium="酸性";v.acidKind="hcl";
+  let dissolved=false;
+  for(const x of v.items){let old=x.form,before=formula(x);
+   if(old==="sulf"&&(x.m==="Zn"||x.m==="Fe")){x.form="ion";v.rs=true;dissolved=true}
+   else if(old!=="sulf")x.form=(x.m==="Cu"&&v.rs)?"sulf":"ion";
+   if(before!==formula(x))equations.push(before+" → "+formula(x));
+  }
+  if(v.rs)for(const x of v.items){if(ch3&&x.m==="Fe"){let before=formula(x);if(reduceFe(x))equations.push(before+" → "+formula(x))}if(x.m==="Cu"&&x.form!=="sulf"){equations.push(formula(x)+" → CuS");x.form="sulf"}}
+  note=(dissolved?"ZnS・FeS（存在する場合）は酸性化で溶解し、CuSは沈殿として残ります。":"酸性化しました。CuSは通常の希塩酸では溶けにくい沈殿です。")+(v.rs?" 液には残留硫化水素があります。":"");
+  if(!equations.length)kind="warn";return done()
+ }
+ const acid=op==="hcl"||op==="acid",na=op==="na"||op==="nax",nh=op==="nh"||op==="nhx",ex=op==="nax"||op==="nhx";
+ if(!acid&&v.wet&&((na&&v.medium==="NH₃過剰")||(nh&&v.medium==="NaOH過剰")))return invalid("過剰の異なる塩基が混在する条件は試作の範囲外です。希硝酸で酸性に戻すか、沈殿をろ過・洗浄してから操作してください。");
+ if(!acid&&!ex&&v.wet&&(/過剰/.test(v.medium)))return invalid("すでに過剰の試薬が存在します。適量添加の状態に戻すには酸性化してからやり直してください。");
+ const before=v.items.map(x=>({...x}));if(op==="hcl")v.cl=true;
+ for(const x of v.items){
+  let old=x.form, next=old, oldFormula=formula(x);
+  if(ch3&&op==="acid"&&x.m==="Fe"&&x.ox===2)x.ox=3;
+  if(acid){next=x.m==="Ag"&&(v.cl||old==="cl")?"cl":"ion"}
+  else if(x.m==="Ag"&&(old==="cl"||v.cl)){
+   next=nh&&ex?"amm":"cl";
+  }else if(na){next=ex&&IONS[x.m].alk?"alk":"hyd"}
+  else if(nh){next=ex&&IONS[x.m].amm?"amm":"hyd"}
+  x.form=next;
+  if(oldFormula!==formula(x))equations.push(oldFormula+" → "+formula(x));
+ }
+ v.wet=true;v.acidKind=acid?op:"";v.medium=acid?"酸性":na?(ex?"NaOH過剰":"NaOH適量"):(ex?"NH₃過剰":"NH₃適量");
+ const newS=v.items.filter(isSolid);const oldS=before.filter(isSolid);
+ if(!equations.length){kind="warn";note="対象金属の形態に変化はありません。液性や余剰試薬は変化し得ます。"}
+ else {note=(acid?"酸性化しました。":ex?"過剰の試薬による溶解性の違いを利用しました。":"沈殿生成を利用しました。")+" "+(newS.length?speciesColor(newS[0])+(newS.length>1?"などの":"の")+"沈殿あり。":"対象金属の沈殿なし。");if(newS.length>1&&newS.length===v.items.length){kind="warn";note+=" 全成分が固体になり、このままろ過しても金属同士は分かれません。"}if(oldS.length&&!newS.length)note+=" 沈殿は溶解しました。"}
+ if(ch3&&op==="acid"&&before.some(x=>x.m==="Fe"&&x.ox===2))note+=" 硝酸の酸化作用でFe²⁺をFe³⁺に戻しました。";
+ if(ex&&before.some(x=>x.form==="ion"&&IONS[x.m][na?"alk":"amm"]))note+=" 一時的に沈殿が生じ、追加の試薬で再溶解する場合があります。";
+ return done()
+}
+function assess(state,m){
+ let rows=m.ions.map(k=>{let vs=state.v.filter(v=>v.items.some(x=>x.m===k));let n=vs.reduce((a,v)=>a+v.items.filter(x=>x.m===k).reduce((b,x)=>b+x.n,0),0);let separated=vs.length>0&&vs.every(v=>v.items.every(x=>x.m===k));let solid=m.goal===k?vs.every(v=>v.items.every(isSolid)):true;let formOK=!m.forms?.[k]||vs.every(v=>v.items.filter(x=>x.m===k).every(x=>x.form===m.forms[k]));let oxOK=k!=="Fe"||!m.feGoal||vs.every(v=>v.items.filter(x=>x.m===k).every(x=>x.ox===m.feGoal));let cleanOK=k!=="Fe"||!m.cleanFe||vs.every(v=>!v.rs&&!v.sulfur);let historyOK=k!=="Fe"||!m.goalReduced||state.reduced;solid=solid&&formOK&&oxOK&&cleanOK&&historyOK;return {k,n,ok:Math.abs(n-1)<1e-8&&separated&&solid,label:n<.999999?"一部／全部を喪失":!separated?"未分離":!historyOK?"還元過程が必要":!cleanOK?"残留試薬・硫黄を除去":!oxOK?"酸化数を調整":!solid?"指定の形態にする":"達成"}});
+ return {rows,ok:rows.every(x=>x.ok)}
+}
+const modes=[["observe","性質観察室"],["design","実験設計室"],["lab","仮想実験室"],["read","実験読解室"],["repair","実験修理室"],["book","反応図鑑"]];
+let chapter=1,obPh="acid",obAdded=true,obOx=3,obForm="ion",freeFeOx=3,mode="observe",lastExperimentRoom="design",missionIndex=0,plans=[],live=start(MISSIONS[0]),runCount=0,runState=null,selected="A",micro=true,preview=true,showHint=false,quizIndex=0,quizAnswer=-1,quizScore=0,quizDone=false,freeIons=[...ORDER],freeInitial="ion",lastMsg="",sessionDone={};
+function esc(t){return String(t).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;")}
+function mission(){return MISSIONS[missionIndex]}
+function planState(n=plans.length){return plans.slice(0,n).reduce((s,p)=>apply(s,p.target,p.op),start(mission()))}
+function current(){return mode==="design"?(runState&& !preview?runState:planState()):live}
+function freeMission(){return {chapter,ions:freeIons,feOx:chapter===3?freeFeOx:3,initial:freeInitial==="solid"?"solid":undefined}}
+function reset(){plans=[];runState=null;runCount=0;selected="A";preview=true;showHint=false;lastMsg="";live=start(freeMission());render()}
+function chooseMission(i){missionIndex=Number(i);chapter=chapterOf(MISSIONS[missionIndex]);reset()}
+// Chapter navigation retains the current room. Chapter 4 combines the
+// two experiment-room types into the mystery investigation.
+function chooseChapter(n,destination=mode){
+ if(!CHAPTERS[n])return;
+ if(mode==="design"||mode==="lab")lastExperimentRoom=mode;
+ let next=destination;
+ if(n===4&&(next==="design"||next==="lab"))next="mystery";
+ if(n!==4&&next==="mystery")next=lastExperimentRoom;
+ if(chapter===n){if(next==="book"&&mode==="book"&&bookPageTab!==n){bookPageTab=n;render()}else setMode(next);return}
+ chapter=n;mode=next;
+ if(mode==="book")bookPageTab=n;
+ quizIndex=0;quizAnswer=-1;quizScore=0;quizDone=false;lastMsg="";
+ if(n===4){
+  if(!m4)init4();
+  selected=m4.v[0]?.id||"";
+  render();return;
+ }
+ missionIndex=MISSIONS.findIndex(x=>chapterOf(x)===n);
+ freeIons=n===2?["Cu","Zn"]:n===3?["Fe","Cu","Zn"]:[...ORDER];
+ freeFeOx=3;freeInitial="ion";reset();
+}
+function nextChapterObservation(){chooseChapter(chapter+1,"observe")}
+function nextChapterMystery(){chooseChapter(4,"mystery")}
+function chapterBar(){return '<div class="chapterbar">'+[1,2,3,4].map(n=>{let all=MISSIONS.map((m,i)=>({m,i})).filter(x=>chapterOf(x.m)===n);let done=all.filter(x=>sessionDone[x.i]).length;return '<button class="'+(chapter===n?'active':'')+'" onclick="chooseChapter('+n+')"><div><small>第'+n+'章</small><b>'+CHAPTERS[n].name+'</b><small>'+CHAPTERS[n].desc+'</small></div><span class="tag">'+(n===4?'自由鑑定':done+'/'+all.length)+'</span></button>'}).join("")+'</div>'}
+
+function setMode(m){if(mode===m)return;if(m==="design"||m==="lab")lastExperimentRoom=m;mode=m;if(m==="book")bookPageTab=chapter;if(m==="mystery"&&!m4)init4();quizIndex=0;quizAnswer=-1;quizScore=0;quizDone=false;selected=m==="mystery"?(m4.v[0]?.id||""):"A";lastMsg="";render()}
+function act(op){
+ const st=current();if(!st.v.some(v=>v.id===selected))return;
+ if(op==="discard"&&!confirm("試料 "+selected+" を廃棄しますか？ 実行後は回収できません（計画の取り消しは可能）。"))return;
+ if(mode==="design"){if(!preview){lastMsg="実行結果を確認中です。計画編集へ戻ってからカードを追加してください。";render();return}plans.push({target:selected,op});runState=null;runCount=0;const p=planState(),last=p.history.at(-1);if(last.out.length)selected=last.out[0];else if(!p.v.some(v=>v.id===selected))selected=p.v[0]?.id||"";}
+ else{live=apply(live,selected,op);const last=live.history.at(-1);if(last.out.length)selected=last.out[0];else if(!live.v.some(v=>v.id===selected))selected=live.v[0]?.id||""}
+ lastMsg="";render()
+}
+function goRun(all){if(!plans.length)return;preview=false;if(!runState){runState=start(mission());runCount=0}do{if(runCount<plans.length){let p=plans[runCount++];runState=apply(runState,p.target,p.op);selected=runState.history.at(-1).out[0]||p.target}}while(all&&runCount<plans.length);if(!runState.v.some(v=>v.id===selected))selected=runState.v[0]?.id||"";if(runCount===plans.length&&assess(runState,mission()).ok){sessionDone[missionIndex]=true;try{localStorage.setItem("chem-lab-completed",JSON.stringify(sessionDone))}catch{}}lastMsg="";render()}
+function editPlan(){preview=true;runState=null;runCount=0;selected=planState().v[0]?.id||"";render()}
+function trimPlan(i){plans=plans.slice(0,i);runState=null;runCount=0;preview=true;selected=planState().v[0]?.id||"";render()}
+function undoLive(){const old=live.history.slice(0,-1);live=old.reduce((s,p)=>apply(s,p.target,p.op),start(freeMission()));selected=live.v[0]?.id||"";render()}
+function toggleFree(k){if(freeIons.includes(k)){if(freeIons.length>1)freeIons=freeIons.filter(x=>x!==k)}else freeIons=ORDER.filter(x=>x===k||freeIons.includes(x));live=start(freeMission());selected="A";render()}
+function selectV(id){selected=id;render()}
+function colorLiquid(o){return o.liquid==="深青色"?"#2144ca":o.liquid==="青色"?"#79bade":o.liquid==="淡緑色"?"#a6caa8":o.liquid==="黄褐色"?"#d5b56f":o.liquid==="青緑〜黄褐色"?"#9fb895":"#bcd9dc70"}
+function vesselHTML(v){let o=obs(v);return `<button class="vessel ${v.id===selected?"selected":""}" onclick="selectV('${v.id}')" aria-pressed="${v.id===selected}"><strong>試料 ${v.id}</strong><div class="tube"><div class="inside">${v.wet?'<div class="liquid" style="background:'+colorLiquid(o)+'"></div>':""}${o.s.length?'<div class="solid">'+o.s.map(x=>'<span style="background-color:'+solidColor(x)+'"></span>').join("")+'</div>':""}<div class="shine"></div></div></div><span class="obs">${esc(summarize(v,false))}</span><span class="state">${esc(v.medium)}</span>${v.rs?'<span class="sulf-tag">残留硫化水素あり</span>':""}${micro?o.d.map(x=>'<span class="ion">液：'+formula(x)+'</span>').join("")+o.s.map(x=>'<span class="ion s">固：'+formula(x)+'</span>').join(""):""}</button>`}
+function stepHTML(p,i,executed,editable,microFlag=true){let out=p.out?.length?'<div class="branch">'+(p.op==="filter"?"沈殿 → "+p.out[0]+"　／　ろ液 → "+p.out[1]:"小分け → "+p.out.join("・"))+'</div>':"";return `<div class="step ${executed?"executed":""} ${p.kind==="blocked"?"failed":""}"><div class="num">${i+1}</div><div class="content"><b>${esc(p.target)} · ${esc(opName(p.op))}</b>${out}<small>${esc(p.note||"")}</small>${microFlag&&p.equations?.length?'<small>'+p.equations.map(esc).join(" ／ ")+'</small>':""}</div>${editable?'<button onclick="trimPlan('+i+')" title="この操作以降を削除">削除</button>':""}</div>`}
+function renderExperiment(){
+ let st=current(),m=mission(),design=mode==="design",forecast=design&&preview,checked=design&&runState&&runCount===plans.length&&!preview,report=assess(st,design?m:freeMission()),last=st.history.at(-1);
+ if(!st.v.some(v=>v.id===selected))selected=st.v[0]?.id||"";
+ const taskPanel=design?`<section class="panel mission"><h3>課題を選ぶ</h3><select onchange="chooseMission(this.value)">${MISSIONS.map((x,i)=>chapterOf(x)===chapter?'<option value="'+i+'" '+(i===missionIndex?'selected':'')+'>'+ (sessionDone[i]?'✓ ':'')+(i+1)+'. '+x.title+'</option>':"").join("")}</select><p><b>${m.task}</b></p><small>出発試料：${m.ions.map(k=>formula(species(k,"ion",1,m.feOx||3))).join("、")}${m.initial==="solid"?" の混合水酸化物":m.initial==="sulf"?" の混合硫化物":""}${m.initialRS?"（酸性・残留硫化水素あり）":""}</small>${m.forms?'<p class="help">回収形態：'+Object.entries(m.forms).map(([k,f])=>formula(species(k,f,1,m.feGoal||3))).join("、")+'</p>':""}<details ${showHint?"open":""} ontoggle="showHint=this.open"><summary>ヒント</summary><p>${m.hint}</p></details></section>`:`<section class="panel mission"><h3>出発試料</h3><p class="help">成分を選択すると実験台を初期化します。</p><div class="toolbar">${ORDER.map(k=>'<button class="'+(freeIons.includes(k)?"active":"")+'" onclick="toggleFree(\''+k+'\')">'+IONS[k].ion+'</button>').join("")}</div><div class="toolbar"><button class="${freeInitial==="ion"?"active":""}" onclick="freeInitial='ion';reset()">水溶液</button><button class="${freeInitial==="solid"?"active":""}" onclick="freeInitial='solid';reset()">混合沈殿</button></div>${chapter===3&&freeIons.includes("Fe")?'<div class="toolbar"><button onclick="freeFeOx=2;reset()" class="'+(freeFeOx===2?"active":"")+'">Fe²⁺から開始</button><button onclick="freeFeOx=3;reset()" class="'+(freeFeOx===3?"active":"")+'">Fe³⁺から開始</button></div>':""}</section>`;
+ const top=`<div class="topline"><div><h2>${design?"実験設計室":"仮想実験室"}</h2><small>${design?"課題から逆算して操作カードを並べ、最後に計画を実行する。":"試薬や操作を自由に試し、結果とイオンの移動を観察する。"}</small></div><div class="toolbar"><button onclick="openBook()">反応図鑑を開く ↗</button><button onclick="reset()">最初から</button></div></div>`;
+ const test=`<section class="panel"><div class="titlebar"><h3>実験台</h3><span class="tag">${forecast?"計画の予測":design?"実行結果":"自由実験"}</span></div><div class="bench"><div class="benchhead"><span>試料をクリックして選択</span><div><button class="${micro?"":"active"}" onclick="micro=false;render()">外観</button> <button class="${micro?"active":""}" onclick="micro=true;render()">イオン観察</button></div></div><div class="rack">${st.v.length?st.v.map(vesselHTML).join(""):'<div class="placeholder">試料がありません。最初からやり直してください。</div>'}</div></div><div class="feedback ${last?.kind==="blocked"?"bad":last?.kind==="warn"?"warn":checked&&report.ok?"good":""}" aria-live="polite">${lastMsg?esc(lastMsg):last?'<b>'+esc(last.target)+'：'+esc(opName(last.op))+'</b>　'+esc(last.note):"まず試料Aを選び、操作カードを1枚選んでください。"}${micro&&last?.equations?.length?'<div class="help">形態の変化（反応式ではなく模式表示）：'+last.equations.map(esc).join(" ／ ")+'</div>':""}</div>${design?`<div class="toolbar"><button class="primary" onclick="goRun(false)" ${plans.length&&(!runState||runCount<plans.length)?"":"disabled"}>${runState?"次の操作を実行":"1手ずつ実行"}</button><button onclick="goRun(true)" ${plans.length&&(!runState||runCount<plans.length)?"":"disabled"}>全手順を実行</button><button onclick="editPlan()" ${preview?"disabled":""}>計画編集へ</button><button onclick="trimPlan(plans.length-1)" ${plans.length&&preview?"":"disabled"}>最後のカードを戻す</button></div>`:`<button onclick="undoLive()" ${st.history.length?"":"disabled"}>直前の操作を取り消す</button>`}</section>`;
+ let steps=design?planState().history:st.history;
+ let rows=report.rows.map(r=>`<li><span>${r.k==="Fe"&&chapter===3?"鉄":IONS[r.k].name} <small>${r.k==="Fe"&&chapter===3?"Fe":IONS[r.k].ion}</small></span><b class="${r.ok?"":"bad"}">${r.label}</b></li>`).join("");
+ const judge=design?`<section class="panel"><h3>${checked?"実行結果の判定":"分離状況（予測または実行）"}</h3><ul class="statuslist">${rows}</ul>${checked?`<div class="feedback ${report.ok?"good":"warn"}"><b>${report.ok?"課題達成！":"まだ課題を達成していません"}</b><div>${report.ok?"指定された金属成分の回収形態・分離条件を達成できました。":"未分離・回収不足・指定された回収形態を確認し、計画を修正しましょう。"}</div><small>操作回数：${runCount}　${runState.history.filter(p=>p.kind==="blocked").length}件の実行不可操作</small></div>${report.ok&&missionIndex<MISSIONS.length-1?(chapterOf(MISSIONS[missionIndex+1])===chapter?'<button class="primary" onclick="chooseMission(missionIndex+1)">次の課題へ</button>':'<button class="primary" onclick="nextChapterObservation()">次の章の観察へ</button>'):(report.ok&&chapter===3?'<button class="primary" onclick="nextChapterMystery()">第4章の鑑定へ</button>':"")}`:""}<details><summary>分離手順の例</summary><p>${m.route}</p><small>結果で判定するため、別の手順でも成功できます。</small></details></section>`:`<section class="panel"><h3>試料の保存状況</h3><ul class="statuslist">${freeIons.map(k=>{let n=st.v.flatMap(v=>v.items).filter(x=>x.m===k).reduce((a,b)=>a+b.n,0);return '<li>'+IONS[k].ion+'<b class="'+(n<.9999?"bad":"")+'">'+Math.round(n*100)+'% 残存</b></li>'}).join("")}</ul><p class="help">割合は出発時の各金属を100%とした模式的な回収率です。</p></section>`;
+ return top+`<div class="layout"><aside>${taskPanel}</aside><div>${test}<section class="panel"><h3>${design?"操作計画と分岐":"実験履歴"} <span class="count">${steps.length}手</span></h3><div class="steps">${steps.length?steps.map((p,i)=>stepHTML(p,i,!design||i<runCount,design&&preview,micro)).join(""):'<div class="help">操作カードを選ぶと、ここに操作と分岐が記録されます。</div>'}</div></section></div><aside class="right">${judge}<section class="panel"><h3>実験の考え方</h3><p class="help">化学的操作で溶解性に差を作り、物理的操作で分ける。</p><ul class="help"><li>沈殿とろ液の両方を保存する。</li><li>必要なら試料を小分けする。</li><li>試薬の過剰添加は沈殿の再溶解にも使える。</li></ul><details><summary>試作モデルの条件</summary><p class="help">硝酸塩を出発試料とし、適量とは十分な沈殿ができる量、過剰とは平衡が進む十分な量とする。酸添加は十分な酸性化。ろ過後の固体は洗浄済みとする。濃度・pHの数値や共沈、混合錯体、微量の溶解、酸化還元は省略。対イオンおよび試薬由来成分の詳細は表示しない。</p></details><button onclick="openBook()">反応図鑑を開く</button></section></aside></div>`
+}
+const READ=[
+{title:"選択性の高い試薬",sample:"Ag⁺・Cu²⁺ 混合水溶液",flow:["希塩酸を加える","ろ過"],q:"希塩酸を先に加えた目的は何か。",o:["銅イオンだけを沈殿させる","銀だけをAgClとして沈殿させる","両方を酸化する","全イオンを固体化する"],a:1,e:"AgClは難溶性で、銅はこの条件で溶液中に残る。溶解性の差を作ってからろ過する目的。"},
+{title:"沈殿と分離",sample:"AgClの沈殿とCu²⁺を含む溶液",flow:["ろ過","沈殿とろ液を保存"],q:"ろ過の役割は何か。",o:["化学反応で銀を還元する","銅を沈殿させる","固体と液体を物理的に分ける","イオンの酸化数を変える"],a:2,e:"沈殿させても同じ容器にある。ろ過で銀の固体と銅の水溶液が別の容器へ移る。"},
+{title:"過剰量の意味",sample:"Al³⁺・Fe³⁺ 混合水溶液",flow:["NaOH水溶液を過剰に加える","ろ過"],q:"適量ではなく過剰にした理由は？",o:["Al成分を錯イオンとして溶液に残す","Feだけを溶液に残す","両方を水酸化物として回収する","水を分解する"],a:0,e:"Al(OH)₃は過剰のOH⁻で[Al(OH)₄]⁻となる。Fe(OH)₃は通常の条件で不溶。"},
+{title:"同じ白色でも",sample:"Al³⁺・Zn²⁺ 混合水溶液",flow:["アンモニア水を過剰に加える","ろ過"],q:"ろ液に含まれる対象金属は？",o:["Alのみ","AlとZn","どちらも含まれない","Znのみ"],a:3,e:"Zn(OH)₂はアンモニアとアンミン錯イオンを形成して溶解するが、Al(OH)₃は溶けない。"},
+{title:"酸性化の意図",sample:"[Ag(NH₃)₂]⁺・[Cu(NH₃)₄]²⁺ を含む溶液",flow:["希塩酸を加え酸性にする","ろ過"],q:"酸性化とCl⁻の添加を同時に行う目的は？",o:["銅を金属に戻す","アンミン錯イオンを分解し銀をAgClにする","Cl⁻を取り除く","全成分を錯イオンにする"],a:1,e:"NH₃がH⁺と反応してNH₄⁺となり錯イオンが解離する。Ag⁺はCl⁻と難溶性のAgClを生じ、Cu²⁺は溶液に残る。"},
+{title:"独立した試料",sample:"未知の均一水溶液",flow:["小分け","各試料で異なる試薬を試す"],q:"なぜ最初に小分けしたのか？",o:["元の濃度を下げる","原試料の性質を変える","異なる試薬の影響が互いに及ばないようにする","沈殿を溶解させる"],a:2,e:"小分けは濃度を変えず、独立した試料を作る。別々の反応を比較でき、不要な試薬の混入も防げる。"},
+{title:"沈殿しないという結果",sample:"Ag⁺・Cu²⁺・Al³⁺ のうち2種類を含む試料",flow:["希塩酸を加える","沈殿なし"],q:"この結果から何が推論できるか（検出できる十分な濃度とする）？",o:["Ag⁺を含まない","Cu²⁺を含まない","Al³⁺を含まない","全種類を含む"],a:0,e:"候補の中でCl⁻との白色沈殿を作るのはAg⁺。十分な量を加えて沈殿しないという結果も、候補を減らす証拠になる。"},
+{title:"枝ごとの実験",sample:"Fe(OH)₃・Al(OH)₃ 混合沈殿",flow:["過剰NaOH","ろ過"],q:"ろ過後の沈殿とろ液の組み合わせは？",o:["沈殿Al／ろ液Fe","両方が沈殿","沈殿Fe／ろ液Al","両方がろ液"],a:2,e:"Alはアルミン酸イオンとして液相に移る。Fe(OH)₃は固相に残り、ろ過で分離できる。"}
+];
+const REPAIR=[
+{title:"最初の試薬を修理",sample:"Ag⁺・Cu²⁺の分離",flow:["NaOH 適量","ろ過"],q:"両方とも沈殿してしまった。最初の操作をどう変える？",o:["NaOHをさらに過剰にする","最初から希塩酸を加える","ろ過を先にする","水溶液を廃棄する"],a:1,e:"希塩酸ならAgClだけを沈殿させられる。NaOH適量ではAg₂OとCu(OH)₂がともに沈殿する。試薬の選択性を考える。"},
+{title:"抜けている操作",sample:"Ag⁺・Cu²⁺の分離",flow:["希塩酸","沈殿を確認","NaOH 適量"],q:"銀と銅を別容器に回収するため、どこを修正する？",o:["希塩酸の前にろ過","NaOHを希硝酸に変える","沈殿を確認した後にろ過し、ろ液だけにNaOH","試料全部を捨てる"],a:2,e:"AgClを生成しても、それだけでは分離できない。NaOHの前にろ過することで、銀の固体と銅の溶液を分ける。"},
+{title:"過剰の試薬を選び直す",sample:"Al³⁺・Zn²⁺の分離",flow:["NaOH 過剰","ろ過（沈殿なし）"],q:"新しい試料からやり直すとき、どの操作に変える？",o:["NH₃水 過剰 → ろ過","NaOH 過剰をもう一度","希硝酸 → ろ過","ろ過だけ"],a:0,e:"Al、Znの水酸化物はどちらも過剰NaOHに溶ける。アンモニア水過剰ならZnだけが錯イオンとして溶解する。"},
+{title:"捨ててはいけないろ液",sample:"Ag⁺・Cu²⁺の回収",flow:["希塩酸","ろ過","ろ液を廃棄"],q:"計画の問題点は？",o:["AgClができない","ろ液にAgClが固体で全部残る","ろ過は化学反応である","Cu²⁺を含むろ液を失う"],a:3,e:"固体だけでなくろ液にも目的物が存在する。ろ液を保存すれば銅を回収できる。廃棄後は元の試料から取り戻せない。"},
+{title:"アンミン錯イオンを壊す",sample:"AgとCuのアンミン錯イオン溶液",flow:["希硝酸を加えて酸性化","ろ過"],q:"銀を難溶性の塩として取り出すには？",o:["酸性化した後にもう一度ろ過","希塩酸で酸性にしてろ過","アンモニア水を過剰に加える","水で薄めた後にろ過"],a:1,e:"希硝酸は錯イオンの分解には使えるがCl⁻を供給しない。希塩酸なら錯イオンを分解しAgClを作れる。"},
+{title:"試薬による情報の汚染",sample:"未知試料のNaの有無を炎色で調べる（発展）",flow:["NaOH水溶液を加える","炎色反応を観察"],q:"どう計画を修正する？",o:["NaOHをさらに加える","黄色を見れば元のNaを確定できる","試料を小分けし、未処理の一方で炎色反応","加熱してから同じ試料を調べる"],a:2,e:"試薬のNa⁺が混入しているため、元の試料にNaがあったか判定できない。未処理試料を別に確保しておく。これは情報の不可逆な損失の例。"}
+];
+const READ2=[
+{title:"液性を調節する理由",sample:"Cu²⁺・Zn²⁺水溶液",flow:["希塩酸で酸性化","硫化水素","ろ過"],q:"最初に酸性にする主な目的は？",o:["ZnSだけを生成する","S²⁻濃度を低くしてCuSだけを沈殿させる","Cu²⁺を還元する","全金属を沈殿させる"],a:1,e:"酸性ではH₂Sの電離が抑えられ、S²⁻濃度が低い。より難溶なCuSを選択的に沈殿させる。"},
+{title:"電離平衡",sample:"H₂S ⇌ H⁺ + HS⁻ ⇌ 2H⁺ + S²⁻",flow:["液性を弱塩基性へ変更"],q:"S²⁻濃度はどのように変化する？",o:["低下する","変わらない","増加する","必ずゼロになる"],a:2,e:"H⁺が減ると電離平衡が右へ移る方向に進み、S²⁻濃度が増える。pHの違いが沈殿条件に影響する。"},
+{title:"ろ液の利用",sample:"酸性でCuSを沈殿させたCu・Zn混合液",flow:["ろ過","ろ液を弱塩基性化","硫化水素が十分な条件"],q:"次に出現する沈殿は？",o:["ZnS","CuS","AgCl","Fe(OH)₃"],a:0,e:"CuSはすでに除去した。ろ液にはZn成分が残っており、S²⁻濃度が増せば白色のZnSが析出する。"},
+{title:"酸による選択的再溶解",sample:"CuSとZnSの混合沈殿",flow:["希塩酸","ろ過"],q:"どのような結果になるか。",o:["両方とも溶液に移る","CuSが溶けZnSが残る","両方が沈殿のまま残る","CuSが残りZn成分が溶液に移る"],a:3,e:"ZnSは酸性化で溶けやすいが、CuSは通常の希塩酸に難溶。沈殿を作るだけでなく選択的に溶かすことも分離に利用できる。"},
+{title:"溶解度積の比較",sample:"同濃度のM²⁺とN²⁺（仮想の金属）",flow:["Ksp(MS)=1×10⁻²⁴","Ksp(NS)=1×10⁻¹⁶"],q:"S²⁻濃度を低い状態から上げたとき、どちらが先に沈殿しやすい？",o:["NS","MS","常に同時","濃度が同じなので沈殿しない"],a:1,e:"イオン積Q=[M²⁺][S²⁻]がKspを超えると沈殿しやすい。同濃度ならKspが小さい方が低いS²⁻濃度で閾値に達する。数値は学習用の仮想値。"},
+{title:"残留試薬の意図",sample:"CuSをろ過した酸性ろ液",flow:["残留硫化水素を除去（仮想）","弱塩基性化"],q:"残留硫化水素をあらかじめ除く目的は？",o:["Znの酸化数を変える","銅を戻す","液性を変えたときの意図しない硫化物沈殿を防ぐ","ろ液中の金属をすべて除去する"],a:2,e:"液性を変えるだけでも残留硫化水素からS²⁻が増え、ZnSができることがある。別の操作を計画する場合は残留試薬の影響を考える。"}
+];
+const REPAIR2=[
+{title:"液性の順序",sample:"CuS・ZnSを別容器に回収したい",flow:["弱塩基性化","硫化水素","ろ過"],q:"最初からやり直すなら、どう修正する？",o:["硫化水素をさらに加える","酸性にしてCuSをろ過し、ろ液を弱塩基性化する","ろ過を2回続ける","両方の沈殿を捨てる"],a:1,e:"最初から弱塩基性にするとCuSとZnSが共に沈殿する。酸性で銅を先に除くことが重要。"},
+{title:"途中のろ過を忘れた",sample:"Cu²⁺・Zn²⁺水溶液",flow:["希塩酸","硫化水素","弱塩基性化"],q:"どの操作を追加すべき？",o:["希塩酸より前にろ過","弱塩基性化の後に酸性化だけ行う","弱塩基性化の前にCuSをろ過","試料を捨てる"],a:2,e:"酸性でCuSを作った段階でろ過する必要がある。CuSを含んだまま弱塩基性にするとZnSも沈殿する。"},
+{title:"混合沈殿からの回復",sample:"誤ってCuSとZnSの混合沈殿を作った",flow:["ろ過","混合沈殿を回収"],q:"全量を廃棄せずに分離する方法は？",o:["希塩酸でZnSを溶かし、CuSをろ過する","水で洗うだけ","同じ条件で再び硫化水素を加える","アンモニアを加えるだけで必ず両方分離する"],a:0,e:"希塩酸による選択的再溶解が利用できる。処理後のろ液も亜鉛回収に利用する。"},
+{title:"酸化還元を見落とす",sample:"Fe³⁺・Cu²⁺・Zn²⁺混合水溶液",flow:["硫化水素を加える計画"],q:"この章のモデルで扱うために適切な修正は？",o:["Fe³⁺を常に変化しないと仮定する","FeSを酸性で必ず沈殿させる","液性を記録しない","Feの成分を先に分けてからCu・Znの硫化物を扱う"],a:3,e:"Fe³⁺は硫化水素で還元され得るため、無視できない。第2章ではFeを先に分離し、酸化還元を含む操作は第3章で扱う。"},
+{title:"残留分を忘れた計画",sample:"酸性CuSろ液（Zn²⁺・残留硫化水素）",flow:["弱塩基性化","Zn²⁺を溶液のまま残すつもり"],q:"どの点を修正するとよい？",o:["残留硫化水素を酸性ろ液の段階で除去する","S²⁻濃度をさらに高くする","CuSを戻す","ろ液を廃棄する"],a:0,e:"残留硫化水素があれば弱塩基性化だけでZnSが生じ得る。目的が溶存Znなら残留分を先に除く。"}
+];
+const READ3=[
+{title:"硫化水素のもう一つの働き",sample:"酸性のFe³⁺を含む溶液",flow:["硫化水素","黄色の単体硫黄が生成"],q:"同時に鉄に起こる変化は？",o:["Fe³⁺がFe²⁺になり還元される","Fe³⁺がFe²⁺になり酸化される","Fe³⁺が必ず金属鉄になる","鉄の酸化数は変化しない"],a:0,e:"Fe³⁺ + e⁻ → Fe²⁺。H₂Sの硫黄は−2から0に酸化され、鉄は電子を受け取って還元される。"},
+{title:"酸化数を戻す理由",sample:"CuSをろ過した後のFe²⁺を含む酸性ろ液",flow:["残留硫化水素除去","酸化処理"],q:"鉄の酸化数を戻す目的は？",o:["Zn²⁺を金属にする","鉄を気体として除去する","後段でFe(OH)₃を沈殿させるためFe³⁺に戻す","硫化物イオンを増やす"],a:2,e:"標準的な分離ではFe³⁺に戻して難溶性の赤褐色Fe(OH)₃を沈殿させる。Fe²⁺とFe³⁺では生成する水酸化物が異なる。"},
+{title:"残留還元剤の干渉",sample:"Fe²⁺と残留硫化水素がある酸性ろ液",flow:["残留硫化水素を除く","希硝酸で酸化"],q:"先に残留硫化水素を除く理由は？",o:["溶液を必ず塩基性にするため","酸化剤の消費やFe³⁺の再還元を防ぐため","Fe²⁺をすべて沈殿にするため","鉄の量を減らすため"],a:1,e:"残留H₂Sは還元剤として酸化剤と反応し得る。酸化・還元の競合を避け、後の反応条件を確実にする。"},
+{title:"空気酸化",sample:"緑白色のFe(OH)₂沈殿",flow:["空気中の酸素と接触","赤褐色に変化"],q:"この変化の説明は？",o:["Fe(OH)₂が溶けただけ","鉄の酸化数が下がった","硫化鉄が生成した","Fe(II)がFe(III)へ酸化された"],a:3,e:"4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃ と模式化できる。緑白色から赤褐色の変化は酸化数変化の手がかり。"},
+{title:"弱塩基性化の副作用",sample:"Fe²⁺・Zn²⁺・残留硫化水素の酸性ろ液",flow:["残留分を除かず弱塩基性化"],q:"起こり得る問題は？",o:["FeSとZnSが共に沈殿する","鉄が必ず金属になる","硫化水素の電離がすべて止まる","Fe²⁺だけが気体になる"],a:0,e:"弱塩基性にするとS²⁻濃度が増え、FeSやZnSが沈殿し得る。Fe³⁺水酸化物を回収したい場合は残留分の処理と酸化が重要。"},
+{title:"電子の授受",sample:"2Fe³⁺ + H₂S → 2Fe²⁺ + S + 2H⁺",flow:["Feの酸化数：+3 → +2","Sの酸化数：−2 → 0"],q:"H₂S 1分子がこの反応で放出する電子数は？",o:["1","3","2","4"],a:2,e:"Sは酸化数が−2から0へ2増加する。電子を2個放出し、2個のFe³⁺が1個ずつ受け取る。"}
+];
+const REPAIR3=[
+{title:"酸化剤を加える前に",sample:"Fe²⁺と残留硫化水素を含む酸性ろ液",flow:["希硝酸で酸化","アンモニア水"],q:"何を追加すべき？",o:["酸化後にろ液を廃棄","酸化前に残留硫化水素を除去","最初に弱塩基性化して硫化水素を追加","鉄を捨てる"],a:1,e:"硫化水素が還元剤として残ると、酸化剤を消費し鉄の酸化を妨げる。先に残留分を除去する。"},
+{title:"黄色沈殿を見落とした",sample:"Fe³⁺酸性溶液を硫化水素で処理",flow:["Fe²⁺水溶液を回収したつもり","黄色の粒子が残る"],q:"何を修正する？",o:["粒子をすべて亜鉛と判断する","もう一度酸化だけ行う","出発試料全体を捨てる","ろ過で単体硫黄を分け、残留硫化水素も除く"],a:3,e:"H₂SはFe³⁺を還元すると自身は単体硫黄に酸化される。固体のSと溶存するH₂Sは別々に処理する。"},
+{title:"水酸化物を取り違えた",sample:"Fe²⁺を含む溶液",flow:["NaOH添加","緑白色沈殿"],q:"Fe(OH)₃を目標とした場合の修正は？",o:["湿ったFe(OH)₂の空気酸化を利用する","沈殿はすでにFe(OH)₃なので変更不要","塩酸だけでFe(III)になる","試薬を加えても酸化数は変わらない"],a:0,e:"緑白色の沈殿はFe(OH)₂。空気中の酸素で酸化でき、赤褐色のFe(OH)₃へ変化する。"},
+{title:"酸性にするだけでは不足",sample:"Fe²⁺の酸性水溶液",flow:["希塩酸","過剰NH₃"],q:"Fe(OH)₃の生成を目的とするなら何が足りない？",o:["ろ液の水量を増やすだけ","NaClの添加","Fe²⁺をFe³⁺へ酸化する操作","還元剤の追加"],a:2,e:"希塩酸は酸性化に使えるがFe²⁺の酸化を目的にした試薬ではない。酸性条件での酸化処理が必要。"},
+{title:"順序を見直す",sample:"Fe²⁺・Zn²⁺・残留硫化水素を含むろ液",flow:["弱塩基性化","混合硫化物が沈殿"],q:"最初から計画し直す場合、Fe(OH)₃とZnSを分ける手順は？",o:["先に残留分除去・酸化・過剰NH₃でFeをろ過し、ろ液でZnSを生成する","弱塩基性化を繰り返す","混合沈殿をそのまま保存して達成とする","最初にすべて廃棄する"],a:0,e:"残留試薬を除去し、FeをFe³⁺に戻すことでFe(OH)₃と溶存Zn成分を分けられる。その後ZnSを生成する。"}
+];
+function quizQuestions(){return chapter===4?(mode==="read"?READ4:REPAIR4):chapter===3?(mode==="read"?READ3:REPAIR3):chapter===2?(mode==="read"?READ2:REPAIR2):(mode==="read"?READ:REPAIR)}
+function quizRender(){
+ const arr=quizQuestions(),q=arr[quizIndex];
+ const progress=quizDone?arr.length:quizIndex+(quizAnswer>=0?1:0);
+ if(quizDone)return `<div class="quizlayout"><section class="panel"><h2>すべての問題を終了</h2><p>正解数：<b>${quizScore} / ${arr.length}</b></p><div class="progress"><i style="width:${quizScore/arr.length*100}%"></i></div><button class="primary" onclick="quizIndex=0;quizScore=0;quizAnswer=-1;quizDone=false;render()">もう一度挑戦</button></section></div>`;
+ return `<div class="topline"><div><h2>${mode==="read"?"実験読解室":"実験修理室"}</h2><small>${mode==="read"?"操作の結果だけではなく、操作を行う意図を読み取る。":"不適切な手順を見つけ、目的を達成できる計画に修正する。"}</small></div><button onclick="openBook()">反応図鑑を開く ↗</button></div><div class="quizlayout"><section class="panel"><div class="titlebar"><span class="tag">問 ${quizIndex+1} / ${arr.length}</span><span class="count">正解 ${quizScore}</span></div><div class="progress"><i style="width:${progress/arr.length*100}%"></i></div><h3>${q.title}</h3><div class="flow"><div><b>${q.sample}</b></div>${q.flow.map(s=>'<span class="arrow">→</span><div>'+s+'</div>').join("")}</div><h3>${q.q}</h3>${q.o.map((o,i)=>'<button class="choice '+(quizAnswer>=0&&i===q.a?"correct":quizAnswer===i?"wrong":"")+'" '+(quizAnswer>=0?"disabled":"")+' onclick="answerQuiz('+i+')">'+String.fromCharCode(65+i)+'. '+o+'</button>').join("")}${quizAnswer>=0?'<div class="feedback '+(quizAnswer===q.a?"good":"bad")+'"><b>'+(quizAnswer===q.a?"正解！":"不正解")+'</b><div>'+q.e+'</div></div><button class="primary" onclick="nextQuiz()">次の問題へ</button>':""}</section><aside><section class="panel"><h3>読み解くポイント</h3><ul class="help"><li>何を分離・検出しようとしている？</li><li>化学的操作と物理的操作を区別する。</li><li>各操作後、金属はどこに存在する？</li><li>他の操作では目的を達成できない？</li></ul><button onclick="openBook()">反応図鑑を開く</button></section></aside></div>`
+}
+function answerQuiz(i){if(quizAnswer>=0)return;quizAnswer=i;let q=quizQuestions()[quizIndex];if(i===q.a)quizScore++;render()}
+function nextQuiz(){let arr=quizQuestions();if(quizIndex===arr.length-1)quizDone=true;else{quizIndex++;quizAnswer=-1}render()}
+const dot=(c,t)=>'<span class="dot" style="background:'+c+'"></span>'+t;
+function bookHTML(){return `<p>試薬の反応性を調べてから実験計画を作ろう。各列は原則として別々の新しい水溶液に添加した結果。</p><div class="refwrap"><table class="ref"><thead><tr><th>金属イオン</th><th>希塩酸</th><th>NaOH 適量</th><th>NaOH 過剰</th><th>NH₃水 適量</th><th>NH₃水 過剰</th></tr></thead><tbody>${ORDER.map(k=>{let x=IONS[k];let h=dot(x.hc,x.hyd+"<br>"+x.hcolor);return '<tr><th>'+x.ion+'<br><small>'+x.name+'</small></th><td>'+(k==="Ag"?dot("#fff","AgCl 白色"):"沈殿なし")+'</td><td>'+h+'</td><td>'+(x.alk?x.alk+'<br>溶解':h)+'</td><td>'+h+'</td><td>'+(x.amm?x.amm+'<br>'+(k==="Cu"?dot("#2144ca","深青色溶液"):"無色溶液"):h)+'</td></tr>'}).join("")}</tbody></table></div>
+ <p class="help">Ag⁺への塩基適量添加はAg₂O（褐色）を主な沈殿とする。過剰NH₃水ではAgClも錯イオンを生じ溶解。希硝酸は水酸化物・Ag₂O・アンミン錯イオンを酸性化するがAgClは通常溶けない。Cu²⁺の水溶液は青色、Fe³⁺は黄〜黄褐色を目安とする。色は模式的。</p>
+ <h3>代表的なイオン反応式</h3><div class="refwrap"><table class="ref"><tbody>
+ <tr><th>選択的沈殿</th><td>Ag⁺ + Cl⁻ → AgCl↓</td></tr><tr><th>銀の酸化物</th><td>2Ag⁺ + 2OH⁻ → Ag₂O↓ + H₂O</td></tr><tr><th>水酸化物</th><td>Cu²⁺ + 2OH⁻ → Cu(OH)₂↓<br>Fe³⁺ + 3OH⁻ → Fe(OH)₃↓<br>Al³⁺ + 3OH⁻ → Al(OH)₃↓<br>Zn²⁺ + 2OH⁻ → Zn(OH)₂↓</td></tr>
+ <tr><th>両性水酸化物</th><td>Al(OH)₃ + OH⁻ ⇌ [Al(OH)₄]⁻<br>Zn(OH)₂ + 2OH⁻ ⇌ [Zn(OH)₄]²⁻</td></tr>
+ <tr><th>アンミン錯イオン</th><td>AgCl + 2NH₃ ⇌ [Ag(NH₃)₂]⁺ + Cl⁻<br>Cu(OH)₂ + 4NH₃ ⇌ [Cu(NH₃)₄]²⁺ + 2OH⁻<br>Zn(OH)₂ + 4NH₃ ⇌ [Zn(NH₃)₄]²⁺ + 2OH⁻</td></tr>
+ <tr><th>酸性化</th><td>NH₃ + H⁺ → NH₄⁺<br>Cu(OH)₂ + 2H⁺ → Cu²⁺ + 2H₂O<br>[Al(OH)₄]⁻ + 4H⁺ → Al³⁺ + 4H₂O</td></tr></tbody></table></div>
+ <h3 style="margin-top:18px">操作の目的</h3><table class="ref"><tbody><tr><th>試薬添加</th><td>反応により性質の差を作る。適量は十分な沈殿生成、過剰はさらに追加して錯イオン等の生成を促す。</td></tr><tr><th>ろ過</th><td>物質は変化させず、固体と液体を分ける。</td></tr><tr><th>小分け</th><td>独立した試料を作り、他の試験の影響を防ぐ。</td></tr><tr><th>酸性化</th><td>水酸化物を溶かし、OH⁻やNH₃の働きを弱める。塩酸ならCl⁻も加わる。</td></tr><tr><th>廃棄</th><td>対象物質が失われる。固体とろ液の両方の内容を確認する。</td></tr></tbody></table>
+ <details><summary>参考：炎色反応と試料の汚染</summary><p>炎色は元素によって異なる。Li：赤、Na：黄、K：赤紫、Ca：橙赤、Sr：紅、Ba：黄緑、Cu：青緑。試薬由来のNaが混入すると元のNaの有無を判定しにくい。この試作の仮想実験台では5種類の金属イオンの分離に範囲を限定し、炎色反応は実行操作として未実装。</p></details>
+ <details><summary>モデルの限界・参考資料</summary><p>定性的な高校化学向けの簡略モデル。実際は濃度、pH、錯形成の平衡、共沈、反応速度などで結果が変化する。第2章は銅・亜鉛の硫化物の定性的な反応までを扱う。第3章ではFeの酸化還元を扱う。定量計算や詳細な共沈・酸化還元平衡はモデル外。酸性の試料への塩基添加は中和され目標の液性に達する十分量を想定し、過剰塩基どうしの混合など不確実な条件は操作不可とする。ろ過時の沈殿洗浄は自動。</p><ul><li><a href="https://webc.gifu-net.ed.jp/rika/wp-content/uploads/sites/16/2024/02/10%E3%80%80%E8%B3%87%E6%96%99.pdf" target="_blank" rel="noopener">岐阜県教育委員会 理科資料：金属イオンの系統分離 実験レポート</a></li><li><a href="https://edu.chemistry.or.jp/chemedu/colorimage/64/64_k40.pdf" target="_blank" rel="noopener">日本化学会「化学と教育」64巻11号 2016年：金属イオンの系統分離</a></li></ul></details>`}
+let demo3=null;
+function demo3Reset(){demo3=start({chapter:3,ions:["Fe"]});demo3=apply(demo3,"A","hcl");render()}
+function demo3Act(op){if(!demo3)demo3=apply(start({chapter:3,ions:["Fe"]}),"A","hcl");let target=demo3.v.filter(v=>v.wet).at(-1)?.id;if(target){demo3=apply(demo3,target,op);render()}}
+function redoxObserve(){
+ if(!demo3)demo3=apply(start({chapter:3,ions:["Fe"]}),"A","hcl");
+ const samples=[2,3].map(ox=>vessel("Fe"+ox,[species("Fe",obForm,1,ox)],"",false,true));
+ const tubes=samples.map(v=>{const o=obs(v);return '<div class="vessel"><strong>'+formula(species("Fe","ion",1,v.items[0].ox))+'</strong><div class="tube"><div class="inside"><div class="liquid" style="background:'+colorLiquid(o)+'"></div>'+(o.s.length?'<div class="solid"><span style="height:30px;background-color:'+solidColor(o.s[0])+'"></span></div>':"")+'<div class="shine"></div></div></div><span class="obs">'+summarize(v,false)+'</span><span class="ion">'+formula(v.items[0])+'</span></div>'}).join("");
+ const last=demo3.history.at(-1);
+ const demoTubes=demo3.v.map(v=>vesselHTML(v).replace(/<button[^>]*>/,'<div class="vessel">').replace("</button>","</div>")).join("");
+ return '<div class="topline"><div><h2>性質観察室：鉄の酸化還元</h2><small>同じ元素でも酸化数によって外観・沈殿の化学式が変わる。</small></div><button class="primary" onclick="setMode(\'design\')">分離課題へ進む</button></div><div class="observegrid"><section class="panel"><h3>Fe²⁺とFe³⁺を比較</h3><div class="toolbar"><button class="'+(obForm==="ion"?"active":"")+'" onclick="obForm=\'ion\';render()">水溶液</button><button class="'+(obForm==="hyd"?"active":"")+'" onclick="obForm=\'hyd\';render()">塩基添加後</button></div><div class="line"></div><div class="bench"><div class="compare-tubes">'+tubes+'</div></div><div class="feedback">'+(obForm==="ion"?"Fe²⁺は淡緑色、Fe³⁺は黄〜黄褐色の水溶液を目安にする。":"Fe(OH)₂は緑白色、Fe(OH)₃は赤褐色。湿ったFe(OH)₂は空気酸化でFe(III)へ変化し得る。")+'</div><div class="formulaBox">Fe³⁺ + e⁻ → Fe²⁺：還元<br>Fe²⁺ → Fe³⁺ + e⁻：酸化</div></section><section class="panel"><h3>酸化数の変化を試してみる</h3><p class="help">酸性Fe³⁺試料から開始。カードを自由に選び、残留試薬や単体硫黄の影響を観察する。</p><div class="bench"><div class="rack">'+demoTubes+'</div></div><div class="toolbar"><button onclick="demo3Act(\'h2s\')">硫化水素</button><button onclick="demo3Act(\'filter\')">ろ過</button><button onclick="demo3Act(\'clearS\')">残留分除去</button><button onclick="demo3Act(\'oxid\')">過酸化水素</button><button onclick="demo3Reset()">初期化</button></div><div class="feedback '+(last.kind==="blocked"?"warn":"")+'">'+esc(last.note)+'<div class="help">'+last.equations.map(esc).join(" ／ ")+'</div></div><div class="formulaBox">2Fe³⁺ + H₂S → 2Fe²⁺ + S + 2H⁺<br>2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O</div><small>操作は模擬的であり、実験手順を示すものではありません。分離後はろ液側に操作が適用されます。</small></section></div>';
+}
+function observeRender(){
+ if(chapter===4)return flameObservation4();
+ if(chapter===3)return redoxObserve();
+ if(chapter===1)return '<div class="topline"><div><h2>性質観察室</h2><small>第1章：反応図鑑を見ながら自由実験で性質を比べよう。</small></div><button class="primary" onclick="setMode(\'lab\')">仮想実験室へ</button></div><section class="panel">'+bookHTML()+'</section>';
+ const base=obPh==="base",v=["Cu","Zn"].map(k=>vessel(k,[species(k,obAdded&&(k==="Cu"||base)?"sulf":base?"amm":"ion")],base?"弱塩基性":"酸性",false,true,obAdded));
+ const tubes=v.map(x=>{let o=obs(x);return '<div class="vessel"><strong>'+IONS[x.id].ion+'</strong><div class="tube"><div class="inside"><div class="liquid" style="background:'+colorLiquid(o)+'"></div>'+(o.s.length?'<div class="solid"><span style="height:30px;background-color:'+solidColor(o.s[0])+'"></span></div>':"")+'<div class="shine"></div></div></div><span class="obs">'+summarize(x,false)+'</span><span class="ion">'+x.items.map(formula).join("、")+'</span></div>'}).join("");
+ return '<div class="topline"><div><h2>性質観察室</h2><small>液性を変えて、選択的沈殿が起こる理由を観察する。</small></div><button class="primary" onclick="setMode(\'design\')">分離課題へ進む</button></div><div class="observegrid"><section class="panel"><h3>硫化物の沈殿条件</h3><div class="toolbar"><button class="'+(!base?"active":"")+'" onclick="obPh=\'acid\';render()">酸性</button><button class="'+(base?"active":"")+'" onclick="obPh=\'base\';render()">弱塩基性</button><button class="'+(obAdded?"active":"")+'" onclick="obAdded=!obAdded;render()">'+(obAdded?"硫化水素：添加済み（切替）":"硫化水素：未添加（切替）")+'</button></div><div class="line"></div><p><b>S²⁻濃度（定性的な比較）</b>　'+(!obAdded?"未添加":base?"比較的高い":"低い")+'</p><div class="levelbar"><i style="width:'+(!obAdded?0:base?85:12)+'%"></i></div><div class="bench"><div class="compare-tubes">'+tubes+'</div></div><div class="feedback">'+(!obAdded?"硫化水素を添加して比較してみよう。":base?"CuSとZnSが共に沈殿。混合試料をそのままろ過しても両者は分離できない。":"CuSだけが沈殿。Zn²⁺は液相に残るため、ろ過で選択的に分離できる。")+'</div><small>図は同じ液性の独立した試料の比較です。バーは濃度の定性的な模式表示で、実測値ではありません。</small></section><aside><section class="panel"><h3>なぜ液性で変わる？</h3><div class="formulaBox">H₂S ⇌ H⁺ + HS⁻<br>HS⁻ ⇌ H⁺ + S²⁻</div><p>酸性ではH⁺が多く、電離平衡は左に偏る。弱塩基性ではH⁺が減り、S²⁻濃度が増える。</p><h3>溶解度積 Ksp</h3><div class="formulaBox">Q = [M²⁺][S²⁻]<br>Q &gt; Ksp：沈殿が生じる方向</div><p>同じ金属イオン濃度なら、難溶な硫化物ほど低いS²⁻濃度で沈殿できる。実際の条件はpHや濃度にも依存する。</p><button onclick="openBook()">反応図鑑を開く</button></section></aside></div>';
+}
+function sulfBook(){return '<section class="panel"><h3>第2章：硫化物と液性</h3><table class="ref"><thead><tr><th>イオン</th><th>酸性</th><th>弱塩基性</th><th>希塩酸での処理</th></tr></thead><tbody><tr><th>Cu²⁺</th><td>'+dot("#282b2d","CuS 黒色")+'</td><td>'+dot("#282b2d","CuS 黒色")+'</td><td>通常難溶</td></tr><tr><th>Zn²⁺</th><td>沈殿なし</td><td>'+dot("#fafaf4","ZnS 白色")+'</td><td>ZnSが溶解</td></tr><tr><th>Ag⁺（参考）</th><td>Ag₂S 黒色</td><td>Ag₂S 黒色</td><td>第2章では先にAgClとして分離</td></tr></tbody></table><p>H₂S ⇌ H⁺ + HS⁻　／　HS⁻ ⇌ H⁺ + S²⁻</p><p>Cu²⁺ + S²⁻ → CuS↓　／　Zn²⁺ + S²⁻ → ZnS↓<br>ZnS + 2H⁺ → Zn²⁺ + H₂S</p><p class="help">沈殿の判定はイオン積と溶解度積の関係による。H₂Sは有毒な気体であり、この教材は定性的な仮想実験のみ。実際の試薬量・pH・実験方法は示していません。過剰量の残留硫化水素は液性変更後に追加の沈殿を生じさせると仮定。残留除去カードは酸性ろ液を対象とする。Fe³⁺はH₂Sで還元されるため、第2章ではFe・Al・Agを先に分離する。第3章ではFe・Al共存下を扱い、Agは先に分離する。</p><p><a href="https://ocw.nagoya-u.jp/files/837/lecture1.pdf" target="_blank" rel="noopener">参考：名古屋大学OCW 無機イオンの反応・イオン交換平衡</a></p></section>'}
+function redoxBook(){return '<section class="panel"><h3>第3章：鉄の酸化還元</h3><div class="refwrap"><table class="ref"><thead><tr><th>酸化数</th><th>溶液</th><th>水酸化物</th><th>硫化水素との関係</th></tr></thead><tbody><tr><th>Fe(II)</th><td>'+dot("#a6caa8","Fe²⁺ 淡緑色")+'</td><td>'+dot("#b8c9ac","Fe(OH)₂ 緑白色")+'</td><td>弱塩基性でFeS（黒色）が生成し得る</td></tr><tr><th>Fe(III)</th><td>'+dot("#d5b56f","Fe³⁺ 黄褐色")+'</td><td>'+dot("#a44e31","Fe(OH)₃ 赤褐色")+'</td><td>酸性でH₂SによってFe²⁺に還元・S生成</td></tr></tbody></table></div><h4>代表反応式</h4><p>2Fe³⁺ + H₂S → 2Fe²⁺ + S + 2H⁺<br>2Fe²⁺ + H₂O₂ + 2H⁺ → 2Fe³⁺ + 2H₂O<br>3Fe²⁺ + NO₃⁻ + 4H⁺ → 3Fe³⁺ + NO + 2H₂O（希硝酸の代表的な酸化反応）<br>4Fe(OH)₂ + O₂ + 2H₂O → 4Fe(OH)₃<br>Fe²⁺ + S²⁻ → FeS↓<br>FeS + 2H⁺ → Fe²⁺ + H₂S</p><p>硫化水素には沈殿生成と還元という二つの役割がある。酸化処理に先立ち残留硫化水素の影響を除くことが重要。第3章では実験の順序を考える。</p><p class="help">Feの酸化数は個別に管理する。単体硫黄は副生成物として表示し、金属分離課題では金属の回収と形態を判定する（化学的純度や実際の収率を保証しない）。酸化剤の量、ガス副生成物（NOなど）、反応速度、混合平衡は省略。H₂S・NOₓ等は有害であり、実際の操作方法、試薬量は扱わない。Fe(OH)₂は空気酸化カードを選んだ時点で変化すると近似する。</p><p><a href="https://study-collabo.jp/wp-content/uploads/2022/03/e8fea71ee15a02fd03bb35e68f530a14.pdf" target="_blank" rel="noopener">参考：高校化学・陽イオンの系統分離（Fe²⁺の再酸化）</a></p></section>'}
+const BOOK_TABS=[["溶解性","沈殿・錯イオン"],["硫化物","液性・化学平衡"],["酸化還元","鉄・残留試薬"],["炎色反応","未知試料鑑定"]];
+let bookPageTab=1,bookModalTab=1;
+function bookSection(n){return [bookHTML,sulfBook,redoxBook,flameBook4][n-1]()}
+function bookTabsHTML(n,scope){
+ const tabs=BOOK_TABS.map(([label,sub],i)=>`<button type="button" class="${n===i+1?"active":""}" role="tab" id="book-${scope}-${i+1}" aria-selected="${n===i+1}" aria-controls="book-body-${scope}" onclick="setBookTab(${i+1},'${scope}')">第${i+1}章　${label}<small>${sub}</small></button>`).join("");
+ return `<div class="book-tabs" role="tablist" aria-label="反応図鑑の章">${tabs}</div><div role="tabpanel" class="book-tab-content" id="book-body-${scope}" aria-labelledby="book-${scope}-${n}">${bookSection(n)}</div>`
+}
+function bookPageHTML(){return '<section class="panel"><h2>反応図鑑</h2><div id="bookPageContent">'+bookTabsHTML(bookPageTab,"page")+'</div></section>'}
+function setBookTab(n,scope){
+ if(scope==="modal"){bookModalTab=n;$("referenceContent").innerHTML=bookTabsHTML(n,scope)}
+ else{bookPageTab=n;$("bookPageContent").innerHTML=bookTabsHTML(n,scope)}
+ $("book-"+scope+"-"+n).focus({preventScroll:true});
+ if(scope==="page")$("bookPageContent").scrollIntoView({block:"start"});
+}
+function openBook(){bookModalTab=chapter;$("referenceContent").innerHTML=bookTabsHTML(bookModalTab,"modal");$("reference").showModal()}
+function updateOperationDock(){
+ const dock=$("operationDock"),mystery=chapter===4&&mode==="mystery",ordinary=chapter<4&&(mode==="design"||mode==="lab"),visible=mystery||ordinary;
+ dock.hidden=!visible;document.body.classList.toggle("has-dock",visible);
+ if(!visible){dock.innerHTML="";return}
+ const enabled=mystery?!!m4.v.length&&!result4:current().v.length>0&&(mode!=="design"||preview);
+ const ops=mystery?[...OPS,{id:"flame",title:"炎色反応",desc:"発色を観察する（仮想）",type:"flame"}]:OPS.filter(o=>!o.chapter||chapter>=o.chapter);
+ const groups=[["chemical","試薬添加",3,3.15],["advanced","液性と硫化物",2,2.0],["redox","酸化還元",1,1.25],["physical","実験操作",2,2.0],["flame","同定",1,1.05]];
+ const handler=mystery?"act4":"act";
+ const html=groups.map(([type,label,cols,weight])=>{
+  const cards=ops.filter(o=>o.type===type);if(!cards.length)return "";
+  return `<section class="dock-group ${type}" style="--cols:${cols};--weight:${weight}"><h4>${label}</h4><div class="dock-buttons">${cards.map(o=>`<button type="button" class="${o.id==="discard"?"danger":""}" title="${esc(o.title+"： "+o.desc)}" aria-label="${esc(o.title+"： "+o.desc)}" onclick="${handler}('${o.id}')" ${enabled?"":"disabled"}>${o.id==="clearS"?"残留H₂S除去":esc(o.title)}</button>`).join("")}</div></section>`
+ }).join("");
+ dock.innerHTML=`<div class="dock-inner"><div class="dock-head"><h3>操作カード <span class="dock-target">${selected?"試料 "+esc(selected):"試料なし"}${enabled?"":"（操作不可）"}</span></h3><small>カードにカーソルを合わせると説明を表示</small></div><div class="dock-groups">${html}</div></div>`;
+ measureDock();
+}
+function measureDock(){const dock=$("operationDock");if(!dock.hidden)document.body.style.setProperty("--dock-height",dock.offsetHeight+"px")}
+window.addEventListener("resize",measureDock);
+if(typeof ResizeObserver!=="undefined")new ResizeObserver(measureDock).observe($("operationDock"));
+function render(){
+ if(chapter===4){
+  $("nav").innerHTML=[["observe","性質観察室"],["mystery","未知試料鑑定室"],["read","実験読解室"],["repair","実験修理室"],["book","反応図鑑"]].map(([id,label])=>'<button class="'+(mode===id?"active":"")+'" onclick="setMode(\''+id+'\')">'+label+'</button>').join("");
+  $("app").innerHTML=chapterBar()+(mode==="observe"?flameObservation4():mode==="mystery"?mysteryRender4():mode==="book"?bookPageHTML():quizRender());updateOperationDock();return
+ }
+
+ $("nav").innerHTML=modes.map(([id,label])=>'<button class="'+(mode===id?"active":"")+'" onclick="setMode(\''+id+'\')">'+label+'</button>').join("");
+ $("app").innerHTML=chapterBar()+(mode==="observe"?observeRender():mode==="design"||mode==="lab"?renderExperiment():mode==="book"?bookPageHTML():quizRender());updateOperationDock();
+}
+// Chapter 4: independent qualitative model. Never expose hidden formulas through observations.
+const FLAMES={Na:{name:"ナトリウム",ion:"Na⁺",color:"黄色",hex:"#ffcc20"},K:{name:"カリウム",ion:"K⁺",color:"赤紫色",hex:"#b89bea"},Ca:{name:"カルシウム",ion:"Ca²⁺",color:"橙赤色",hex:"#f06438"},Ba:{name:"バリウム",ion:"Ba²⁺",color:"黄緑色",hex:"#a7cf3b"},Cu:{name:"銅",ion:"Cu²⁺",color:"青緑色",hex:"#36c7b5"}};
+Object.assign(IONS,{Na:{name:"ナトリウム",ion:"Na⁺"},K:{name:"カリウム",ion:"K⁺"},Ca:{name:"カルシウム",ion:"Ca²⁺",hyd:"Ca(OH)₂",hc:"#f6f6f0",hcolor:"白色"},Ba:{name:"バリウム",ion:"Ba²⁺"}});
+SULF.Ag={f:"Ag₂S",c:"#252629",color:"黒色"};
+const EXTRA=["Na","K","Ca","Ba"], ALL4=[...ORDER,...EXTRA];
+const LEVEL4=[
+{t:"初級・単独同定",n:1,core:1,extra:0,sep:false,desc:"候補5種類から1種類を同定する"},
+{t:"中級・混合同定",n:2,core:2,extra:0,sep:false,desc:"候補5種類から2種類を同定する"},
+{t:"上級・炎色も利用",n:3,core:2,extra:1,sep:false,desc:"5種類の金属から2種、炎色候補4種類から1種を同定する"},
+{t:"総合・分離と同定",n:4,core:3,extra:1,sep:true,desc:"金属3種＋炎色候補1種を全て鑑定して別容器に回収"},
+{t:"挑戦・限られた小分け",n:4,core:3,extra:1,sep:true,limit:1,desc:"金属3種＋炎色候補1種。小分けは1回まで。時間制限なし"}
+];
+let level4=0,m4=null,marks4={},evidence4={},memo4="",result4=null,lastFlame4=null,flamePick4="Na",count4=0,scoreHistory4=[];
+try{scoreHistory4=JSON.parse(localStorage.getItem("chem-lab-mystery-history")||"[]")}catch{}
+function pick4(a,n){const b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b.slice(0,n)}
+function init4(level=level4,forced=null){
+ const l=LEVEL4[level],ions=forced||[...pick4(ORDER,l.core),...pick4(EXTRA,l.extra)];
+ level4=level;count4++;m4={ions:[...ions],candidates:l.extra?[...ALL4]:[...ORDER],v:[{...vessel("A",ions.map(k=>species(k,"ion")), "原試料",false,true),naContam:false}],next:1,history:[],lost:[],splitCount:0,contaminationCount:0};
+ marks4=Object.fromEntries(m4.candidates.map(k=>[k,0]));evidence4={};memo4="";result4=null;lastFlame4=null;selected="A";
+}
+function fresh4(level=level4){init4(Number(level));render()}
+function extra4(k){return EXTRA.includes(k)}
+function foam4(v){return v.items.some(isSolid)||v.sulfur>0}
+function view4(v){return summarize(v,false).replace("沈殿","固体・沈殿")}
+function flame4(v){
+ let keys=[...new Set(v.items.filter(x=>!isSolid(x)&&FLAMES[x.m]).map(x=>x.m))];
+ if(v.naContam&&!keys.includes("Na"))keys.push("Na");
+ if(keys.includes("Na"))return {colors:["#ffcc20"],label:"黄色",detail:v.naContam?"黄色（NaOH由来のNaが混入。元の試料にNaがあったか、この炎色だけでは判定できない）":"強い黄色。他の色は重なって見えにくいことがある。",ambiguous:v.naContam||keys.length>1};
+ if(keys.length>1)return {colors:keys.map(x=>FLAMES[x].hex),label:"複数色が重なる",detail:"複数の炎色が重なっているため、単一元素の色として判断できません。分離後の試料も比べてください。",ambiguous:true};
+ if(keys.length===1){const f=FLAMES[keys[0]];return {colors:[f.hex],label:f.color,detail:f.color+"の炎を観察しました。",ambiguous:false}}
+ return {colors:["#a7b9c8"],label:"特徴的な炎色なし",detail:"この教材の炎色一覧に相当する特徴的な発色は観察されません。",ambiguous:false}
+}
+function apply4(state,id,op,limit){
+ const s=clone(state),v=s.v.find(x=>x.id===id);
+ let kind="ok",note="",out=[],flame=null,obsBefore=v?view4(v):"";
+ const done=()=>{let a=s.v.filter(x=>x.id===id||out.includes(x.id));let observations=a.map(x=>x.id+"： "+view4(x));if(a.some(x=>x.naContam))observations.push("試薬由来Naの混入履歴あり");if(a.some(x=>x.rs))observations.push("残留硫化水素あり（添加履歴）");s.history.push({target:id,op,kind,note,out,observations,flame});return s};
+ const blocked=t=>{kind="blocked";note=t;return done()};
+ if(!v)return blocked("対象試料がありません。");
+ if(op==="observe"){note="観察を記録しました。";return done()}
+ if(op==="discard"){s.lost.push(...v.items);s.v=s.v.filter(x=>x.id!==id);kind="warn";note="この試料を廃棄しました。元の成分が含まれていれば失われます。";return done()}
+ if(op==="flame"){
+  if(!v.wet||foam4(v)||v.rs)return blocked("均一な水溶液が対象です。固体や残留硫化水素がある場合は先に処理してください（仮想）");
+  flame=flame4(v);note=flame.detail;if(flame.ambiguous)kind="warn";return done()
+ }
+ if(op==="split"||op==="filter"){
+  if(op==="split"&&(!v.wet||foam4(v)))return blocked("小分けは均一な水溶液から行います。");
+  if(op==="split"&&limit!==undefined&&s.splitCount>=limit)return blocked("この課題の小分け上限に達しました。");
+  if(op==="filter"&&(!v.wet||!foam4(v)))return blocked("液中に固体が観察されないため、このろ過では分離できません。");
+  let a=idFor(s.next++),b=idFor(s.next++);
+  let va,vb;
+  if(op==="split"){s.splitCount++;let half=v.items.map(x=>({...x,n:x.n/2}));va={...clone(v),id:a,items:clone(half)};vb={...clone(v),id:b,items:clone(half)};note="試料を等分しました。両方の濃度と組成は同じです。"}
+  else{const sol=v.items.filter(isSolid),liq=v.items.filter(x=>!isSolid(x));va={...vessel(a,sol,"洗浄済み沈殿",sol.some(x=>x.form==="cl"),false,false,"",v.sulfur),naContam:false};vb={...clone(v),id:b,items:liq,sulfur:0};note="固体とろ液を分けました。ろ過時の沈殿の洗浄はモデルで自動です。";}
+  s.v.splice(s.v.indexOf(v),1,va,vb);out=[a,b];return done()
+ }
+ if(op==="clearS"){
+  if(!v.wet||v.medium!=="酸性"||foam4(v))return blocked("残留硫化水素の除去は、固体を分けた酸性ろ液を対象にします。");
+  if(!v.rs){note="残留硫化水素の添加履歴はありません。";kind="warn";return done()}
+  v.rs=false;note="残留硫化水素を除去しました（仮想操作）。";return done()
+ }
+ let acid=op==="hcl"||op==="acid",na=op==="na"||op==="nax",nh=op==="nh"||op==="nhx",ex=op==="nax"||op==="nhx";
+ const sulf=v.items.some(x=>x.form==="sulf"),hasMedium=v.medium==="酸性"||v.medium==="弱塩基性"||v.medium==="NH₃過剰";
+ const feReduce=x=>{if(x.m==="Fe"&&x.ox!==2){x.ox=2;v.sulfur+=x.n/2}};
+ if(op==="oxid"||op==="air"){
+  if(v.rs||sulf||v.sulfur)return blocked("硫化水素・処理対象外の固体が残る条件での酸化はこのモデルでは扱いません。まず試料を分離・処理してください。");
+  if(op==="oxid"&&(!v.wet||v.medium!=="酸性"||foam4(v)))return blocked("過酸化水素カードは酸性の均一な水溶液で使います。");
+  if(op==="air"&&!foam4(v))return blocked("空気酸化カードは湿った固体を対象にします。");
+  for(let x of v.items){if(x.m==="Fe"&&x.ox===2&&((op==="oxid"&&x.form==="ion")||(op==="air"&&x.form==="hyd")))x.ox=3}
+  note=view4(v)===obsBefore?"外観の変化は確認できません。":"色または状態が変化しました。";return done()
+ }
+ if(op==="h2s"||op==="weak"){
+  if(!v.wet)return blocked("水溶液に対して操作します。");
+  if(op==="h2s"&&!hasMedium)return blocked("先に酸性または弱塩基性条件に調整してください。");
+  if(op==="h2s"&&v.medium==="酸性"&&v.acidKind!=="hcl")return blocked("硝酸酸性での硫化水素との反応はこのモデルでは扱いません。");
+  if(["NaOH過剰","NaOH適量","NH₃適量"].includes(v.medium))return blocked("この液性での混合平衡はモデル外です。酸性に戻してから条件を選んでください。");
+  if(op==="weak"){v.medium="弱塩基性";v.acidKind=""}else v.rs=true;
+  const base=v.medium!=="酸性";
+  for(let x of v.items){
+   if(extra4(x.m)){if(base&&x.form!=="hyd")x.form="ion";continue}
+   if(v.rs)feReduce(x);
+   if(v.rs&&(x.m==="Ag"||x.m==="Cu"||base&&(x.m==="Zn"||x.m==="Fe")))x.form="sulf";
+   else if(base&&(x.m==="Fe"||x.m==="Al")&&x.form!=="sulf")x.form="hyd";
+   else if(op==="weak"&&!isSolid(x)&&IONS[x.m].amm)x.form="amm";
+  }
+  note=view4(v)===obsBefore?"外観の変化は確認できません。液性・試薬の状態は変化し得ます。":"色または沈殿の状態が変化しました。";return done()
+ }
+ if(!acid&&!na&&!nh)return blocked("未対応の操作です。");
+ if((sulf||v.rs||v.sulfur)&&op!=="hcl")return blocked("硫化物や残留硫化水素などがある試料へのこの試薬の反応はモデル外です。ろ過・除去や希塩酸による処理を検討してください。");
+ if(!acid&&v.wet&&((na&&v.medium==="NH₃過剰")||(nh&&v.medium==="NaOH過剰")))return blocked("過剰の異なる塩基が混在する条件はモデル外です。酸性化してから使ってください。");
+ if(!acid&&!ex&&v.wet&&/過剰/.test(v.medium))return blocked("過剰試薬がすでに存在しています。適量添加に戻るには酸性化が必要です。");
+ if(op==="hcl")v.cl=true;
+ if(na){if(!v.naContam)s.contaminationCount++;v.naContam=true}
+ v.wet=true;v.acidKind=acid?op:"";v.medium=acid?"酸性":na?(ex?"NaOH過剰":"NaOH適量"):(ex?"NH₃過剰":"NH₃適量");
+ if(acid){
+  for(const x of v.items){
+   if(x.form==="sulf"&&(x.m==="Cu"||x.m==="Ag"))continue;
+   if(x.form==="sulf"&&(x.m==="Zn"||x.m==="Fe"))v.rs=true;
+   x.form=x.m==="Ag"&&v.cl?"cl":"ion";if(op==="acid"&&x.m==="Fe")x.ox=3;
+  }
+  if(v.rs){for(const x of v.items){feReduce(x);if(["Ag","Cu"].includes(x.m))x.form="sulf"}}
+ }else{
+  for(let x of v.items){
+   if(extra4(x.m)){x.form=x.m==="Ca"&&na&&ex?"hyd":"ion";continue}
+   if(x.m==="Ag"&&(x.form==="cl"||v.cl))x.form=nh&&ex?"amm":"cl";
+   else if(na)x.form=ex&&IONS[x.m].alk?"alk":"hyd";
+   else x.form=ex&&IONS[x.m].amm?"amm":"hyd";
+  }
+ }
+ note=view4(v)===obsBefore?"外観の変化は確認できません。液性や試薬の状態は変化し得ます。":"色または沈殿の状態が変化しました。";
+ if(na)note+=" NaOH由来のNaが加わりました。";return done()
+}
+function act4(op){
+ if(result4||!m4)return;
+ if(op==="discard"&&!confirm("試料を廃棄しますか？ 元の成分が失われる可能性があります。"))return;
+ m4=apply4(m4,selected,op,LEVEL4[level4].limit);const h=m4.history.at(-1);
+ if(h.flame)lastFlame4=h.flame;
+ if(h.out.length)selected=h.out[0];else if(!m4.v.some(v=>v.id===selected))selected=m4.v[0]?.id||"";
+ render()
+}
+function select4(id){selected=id;render()}
+function verdict4(state,marks,l){
+ const wrong=state.candidates.filter(k=>marks[k]!== (state.ions.includes(k)?1:2));
+ const retained=state.ions.map(k=>{let vv=state.v.filter(v=>v.items.some(x=>x.m===k));let amount=vv.flatMap(v=>v.items).filter(x=>x.m===k).reduce((a,b)=>a+b.n,0);return {k,amount,separate:vv.length>0&&vv.every(v=>v.items.every(x=>x.m===k))}});
+ const kept=retained.every(x=>x.amount>=.99999),separated=retained.every(x=>x.separate);
+ return {wrong,retained,kept,separated,ok:wrong.length===0&&(!l.sep||kept&&separated)}
+}
+function mark4(k,n){if(!result4){marks4[k]=Number(n);render()}}
+function evidenceSet4(k,n){if(!result4)evidence4[k]=n}
+function submit4(){
+ if(!m4||result4||m4.candidates.some(k=>!marks4[k]))return;
+ result4=verdict4(m4,marks4,LEVEL4[level4]);
+ const total=m4.history.filter(h=>h.kind!=="blocked").length,notes=m4.candidates.filter(k=>evidence4[k]).length;
+ scoreHistory4.unshift({date:new Date().toLocaleString("ja-JP"),level:level4,correct:m4.candidates.length-result4.wrong.length,total:m4.candidates.length,ok:result4.ok,ops:total,notes,contam:m4.contaminationCount});
+ scoreHistory4=scoreHistory4.slice(0,40);try{localStorage.setItem("chem-lab-mystery-history",JSON.stringify(scoreHistory4))}catch{}
+ render()
+}
+function visualFlame4(f){let c=f.colors;return '<div class="flame-demo"><div class="flame-outer" style="--flame:'+c[0]+';--flame2:'+(c[1]||c[0])+'"><div class="flame-inner"></div></div><div class="flame-burner"></div><strong>'+esc(f.label)+'</strong></div>'}
+function flameObservation4(){const f=FLAMES[flamePick4];return '<div class="topline"><div><h2>性質観察室：炎色反応</h2><small>単一元素での発色を比較。色は模式的であり、現実の混合炎色は単純な色の組み合わせにならない。</small></div><button class="primary" onclick="setMode(\'mystery\')">鑑定課題へ</button></div><div class="observegrid"><div class="panel"><h3>炎色を観察する</h3><div class="toolbar">'+Object.entries(FLAMES).map(([k,v])=>'<button class="'+(k===flamePick4?"active":"")+'" onclick="flamePick4=\''+k+'\';render()">'+v.ion+'</button>').join("")+'</div><div class="bench">'+visualFlame4({colors:[f.hex],label:f.color})+'</div><p>'+f.name+'： '+f.color+'</p></div><div class="panel"><h3>混入と分離の考え方</h3><p>NaOHを加えると試薬由来のNaが混入し、強い黄色が他の炎色を覆うことがある。</p><p>元の成分を特定したいなら、試薬を加える前の試料を別に確保したり、混合試料を分離したりする。</p><p>炎色だけで金属のイオン価や化合物の形までは断定できない。</p><button onclick="openBook()">反応図鑑を開く</button></div></div>'}
+function mysteryTube4(v){let o=obs(v);let yes=v.id===selected;return '<button class="vessel '+(yes?"selected":"")+'" onclick="select4(\''+v.id+'\')" aria-pressed="'+yes+'"><strong>試料 '+v.id+'</strong><div class="tube"><div class="inside">'+(v.wet?'<div class="liquid" style="background:'+colorLiquid(o)+'"></div>':"")+(o.s.length?'<div class="solid">'+o.s.map(x=>'<span style="background-color:'+solidColor(x)+'"></span>').join("")+'</div>':"")+'<div class="shine"></div></div></div><span class="obs">'+esc(view4(v))+'</span><span class="state">'+esc(v.medium)+'</span>'+(v.rs?'<span class="sulf-tag">残留硫化水素あり</span>':"")+(v.naContam?'<span class="sulf-tag">試薬由来Naあり</span>':"")+(result4?o.d.map(x=>'<span class="ion">液：'+formula(x)+'</span>').join("")+o.s.map(x=>'<span class="ion s">固：'+formula(x)+'</span>').join(""):"")+'</button>'}
+function mysteryRender4(){
+ if(!m4)init4();const l=LEVEL4[level4],st=m4,last=st.history.at(-1),enabled=!!st.v.length&&!result4;
+ const feedback=last?'<b>'+esc(last.target)+'：'+esc(last.op==="flame"?"炎色反応":opName(last.op))+'</b>　'+esc(last.note):"試料Aを観察し、必要な操作を選んでください。";
+ const history=st.history.map((h,i)=>'<div class="step '+(h.kind==="blocked"?"failed":"")+'"><div class="num">'+(i+1)+'</div><div class="content"><b>'+h.target+' · '+(h.op==="flame"?"炎色反応":esc(opName(h.op)))+'</b><small>'+esc(h.note)+'</small>'+(h.out.length?'<div class="branch">'+(h.op==="filter"?"固体 → "+h.out[0]+"　／　ろ液 → "+h.out[1]:"小分け → "+h.out.join("・"))+'</div>':"")+'<small>'+h.observations.map(esc).join(" ／ ")+'</small></div></div>').join("");
+ const evidenceOpts='<option value="">根拠なし・未記入</option><option value="initial">出発試料の外観</option>'+st.history.map((h,i)=>h.kind==="blocked"?"":'<option value="'+(i+1)+'">'+(i+1)+'. '+h.target+' '+(h.op==="flame"?"炎色反応":opName(h.op))+'</option>').join("");
+ const notebook=st.candidates.map(k=>'<div class="noterow"><strong>'+IONS[k].ion+'</strong><div class="markgroup">'+[[0,"未確定"],[1,"存在"],[2,"除外"]].map(([n,t])=>'<button class="'+(marks4[k]===n?"active":"")+'" onclick="mark4(\''+k+'\','+n+')" '+(result4?"disabled":"")+'>'+t+'</button>').join("")+'</div><select aria-label="'+IONS[k].ion+'の根拠" onchange="evidenceSet4(\''+k+'\',this.value)" '+(result4?"disabled":"")+'>'+evidenceOpts.replace('value="'+(evidence4[k]||"")+'"','value="'+(evidence4[k]||"")+'" selected')+'</select>'+(result4?'<small class="'+(result4.wrong.includes(k)?"miss":"hit")+'">正解：'+(st.ions.includes(k)?"存在":"除外")+'</small>':"")+'</div>').join("");
+ let result=result4?'<div class="feedback '+(result4.ok?"good":"warn")+'"><h3>'+(result4.ok?"鑑定成功！":"鑑定結果")+'</h3><p>元の試料：'+st.ions.map(k=>IONS[k].ion).join("、")+'</p><b>同定：'+(st.candidates.length-result4.wrong.length)+' / '+st.candidates.length+'</b><p>全量回収：'+(result4.kept?"達成":"一部損失")+' ／ 金属成分の分離：'+(result4.separated?"達成":"未完了")+'</p><p>有効操作 '+st.history.filter(h=>h.kind!=="blocked").length+' 回、NaOH由来の混入 '+st.contaminationCount+' 件</p><p>根拠を記録した候補 '+st.candidates.filter(k=>evidence4[k]).length+' / '+st.candidates.length+'（根拠の妥当性は採点せず、履歴を振り返る）</p><p class="help">回収・分離は出発試料の金属だけを対象とする定性的判定。個別の純度や実際の収率ではない。</p>'+result4.retained.map(x=>'<div>'+IONS[x.k].ion+'：'+Math.round(x.amount*100)+'%残存／'+(x.separate?"分離":"未分離")+'</div>').join("")+'</div>':"";
+ const hist=scoreHistory4.length?'<details><summary>鑑定履歴（直近'+Math.min(10,scoreHistory4.length)+'件）</summary><table class="ref"><tbody>'+scoreHistory4.slice(0,10).map(h=>'<tr><td>'+esc(h.date)+'</td><td>'+LEVEL4[h.level].t+'</td><td>'+h.correct+'/'+h.total+'｜'+h.ops+'手</td></tr>').join("")+'</tbody></table></details>':"";
+ return '<div class="topline"><div><h2>未知試料鑑定室</h2><small>推理ノートで仮説を立て、必要な実験を自由に行おう。正体は回答を確定するまで非表示。</small></div><button onclick="openBook()">反応図鑑を開く</button></div><div class="layout mystery-layout"><aside><section class="panel mission"><h3>鑑定課題</h3><select onchange="fresh4(this.value)">'+LEVEL4.map((x,i)=>'<option value="'+i+'" '+(i===level4?"selected":"")+'>'+x.t+'</option>').join("")+'</select><p>'+l.desc+'</p><p><b>試料 No. '+String(count4).padStart(3,"0")+'</b><br><b>含有数：'+l.n+'種類</b>／候補 '+st.candidates.length+'種類</p><small>'+(l.limit===undefined?"小分け上限なし":"小分け "+st.splitCount+" / "+l.limit+" 回")+'</small><div class="toolbar"><button onclick="if(confirm(\'新しい試料に変更しますか？\'))fresh4()">新しい未知試料</button></div>'+hist+'</section></aside><div><section class="panel"><div class="titlebar"><h3>実験台</h3><span class="tag">'+(result4?"答え合わせ後：イオン表示":"鑑定中：外観のみ")+'</span></div><div class="bench"><div class="rack">'+(st.v.length?st.v.map(mysteryTube4).join(""):'<div class="placeholder">試料がありません。</div>')+'</div></div><div class="feedback '+(last?.kind==="blocked"?"bad":last?.kind==="warn"?"warn":"")+'">'+feedback+'</div>'+(lastFlame4?'<div class="bench">'+visualFlame4(lastFlame4)+'<small>直近の炎色反応（模式表示）</small></div>':"")+'</section><section class="panel"><h3>実験履歴 <span class="count">'+st.history.length+'手</span></h3><div class="steps">'+(history||'<p class="help">まだ実験を行っていません。</p>')+'</div></section></div><aside class="right"><section class="panel"><h3>推理ノート</h3><p class="help">各候補の存在・除外の判断を記録し、根拠となる観察を選択。</p>'+notebook+'<label for="memo4"><b>実験計画・判断メモ</b></label><textarea id="memo4" rows="4" placeholder="次に何を調べる？ なぜこの操作？" oninput="memo4=this.value" '+(result4?"readonly":"")+'>'+esc(memo4)+'</textarea><div class="toolbar"><button class="primary" onclick="submit4()" '+(result4||st.candidates.some(k=>marks4[k]===0)?"disabled":"")+'>鑑定を確定する</button></div><small>すべての候補を判断してから確定。</small>'+result+'</section></aside></div>'
+}
+const READ4=[
+{title:"炎色反応の限界",sample:"NaOH処理後の未知試料",flow:["炎色反応","黄色"],q:"元の試料にNaがあったと言えるか。",o:["必ず含まれる","試薬由来の可能性があり断定できない","必ず含まれない","炎色で酸化数まで分かる"],a:1,e:"NaOHはNaを供給する。未処理試料での観察が必要。"},
+{title:"小分けの意味",sample:"未知混合試料",flow:["最初に小分け"],q:"目的は？",o:["濃度を必ず下げる","全て沈殿させる","互いの試薬の影響を防ぐ","酸化数を変える"],a:2,e:"元試料と同じ組成・濃度の独立した試料を得て、異なる反応を比較できる。"},
+{title:"炎の重なり",sample:"Cuと別の炎色候補が混在する可能性",flow:["炎色反応","複数色が重なる"],q:"次にどのような方針を取る？",o:["分離後の試料を比較する","色だけで全元素を断定","すべて廃棄","NaOHを加えて黄色を強める"],a:0,e:"混合炎色は単純な足し算ではない。分離と別の化学反応によって裏付けを得る。"},
+{title:"陰性結果",sample:"候補Ag⁺・Cu²⁺・Zn²⁺",flow:["希塩酸","沈殿なし"],q:"教材の検出可能な濃度条件では何を推論できる？",o:["Cuが存在しない","Znが存在しない","全て存在する","Agを除外できる"],a:3,e:"AgClが生成しないことからAg⁺の候補を除外できる。陰性結果も根拠になる。"},
+{title:"ろ液を調べる",sample:"酸性でCuSをろ過した未知試料",flow:["ろ液を保存"],q:"目的は？",o:["銅を必ず増やす","沈殿していない成分を引き続き調べる","ろ液は純水だから捨てる","ろ過で酸化数を変える"],a:1,e:"溶液側に亜鉛などが残る。ろ液も同定に必要な試料。"}
+];
+const REPAIR4=[
+{title:"混入したナトリウム",sample:"未知試料にNaまたはKの可能性",flow:["NaOH","炎色反応"],q:"元のNaを鑑定するには？",o:["さらにNaOH","炎色なしと判断","最初に小分けし無添加の試料で炎色","黄色ならNa確定"],a:2,e:"試薬由来のNaを避けるため、未処理の独立試料を確保しておく。"},
+{title:"固体を混ぜたまま判定",sample:"混合沈殿とろ液",flow:["炎色反応を計画"],q:"修正は？",o:["ろ過して各相を分け、適切な溶液を比較","全て混ぜ続ける","沈殿色だけで全元素を決定","NaOHを追加"],a:0,e:"複数の成分や固体のままでは発色の根拠が曖昧。分離で比較可能な試料を得る。"},
+{title:"根拠のない除外",sample:"候補Al³⁺・Zn²⁺",flow:["NaOH過剰","沈殿なし"],q:"次の修正は？",o:["Alだけを除外する","Znだけを除外する","両方不在と断定","独立した試料でアンモニア水過剰など別の性質を調べる"],a:3,e:"AlとZnはどちらも過剰NaOHで溶ける。同じ結果を区別する別試験が必要。"},
+{title:"ろ液を捨てた",sample:"銀と他の金属を含む可能性がある試料",flow:["希塩酸","ろ過","ろ液を廃棄"],q:"何が問題？",o:["AgClが溶ける","未同定の溶存成分を失う","酸化剤が不足","色が全て同じになる"],a:1,e:"調べたい金属は沈殿側だけにあるとは限らない。両方を保存して検査する。"}
+];
+function flameBook4(){return '<section class="panel"><h3>第4章：炎色反応・鑑定</h3><table class="ref"><thead><tr><th>元素</th><th>炎色（模式）</th><th>注意</th></tr></thead><tbody>'+Object.entries(FLAMES).map(([k,f])=>'<tr><th>'+f.ion+'</th><td>'+dot(f.hex,f.color)+'</td><td>'+(k==="Na"?"強い黄色・NaOH由来の混入に注意":k==="K"?"Naの発色に隠れる場合あり":"混合時は他の炎色と区別しにくい")+'</td></tr>').join("")+'</tbody></table><p>参考：Liは赤、Srは紅色。今回の未知試料の候補には入れていない。</p><p class="help">Na⁺・K⁺・Ba²⁺はこのモデルの塩基・硫化水素条件では液相に残す。Ca²⁺は十分な過剰NaOHでCa(OH)₂を生じる条件を想定（実際は濃度・pH依存）。アンモニア性条件では溶存として扱う。炎色候補はNa/K/Ca/Baから必ず1種類（上級以上）。Cuの炎色と重なる場合は分離が必要。硫化物、錯体・酸化還元の反応は定性的モデルで、実際の濃度、検出限界、反応速度、安全な実験方法や気体量は扱わない。炎色に使う少量の試料消費は回収率計算から省略する。試薬由来Naは履歴として管理し、金属回収率では元の試料のみを数える。Ag₂Sは黒色沈殿、酸性でも生成する場合がある。実験台では未知成分の化学式を出さず、観察結果だけを示す。</p><p><a href="https://www1.iwate-ed.jp/09kyuu/tantou/kagaku/kenkyu/h27_kagakukiso%202.pdf" target="_blank" rel="noopener">参考：岩手県立総合教育センター 化学基礎・炎色反応</a></p></section>'}
+
+try{sessionDone=JSON.parse(localStorage.getItem("chem-lab-completed")||"{}")}catch{}
+live=start(freeMission());
+render();
+</script></body></html>
