@@ -6,7 +6,7 @@ const facts=globalThis.ANTELOPE_GUIDE;
 const synth=window.speechSynthesis;
 const supported=!!(synth && window.SpeechSynthesisUtterance);
 const key='antelope-voice-v2';
-const pref={lang:'en',en:'',ja:'',volume:100,rate:1,se:12};
+const pref={lang:'en',en:'',ja:'',volume:100,rate:1,se:10};
 try {
  const saved=JSON.parse(localStorage.getItem(key)||'{}')||{};
  if(['ja','en','both','off'].includes(saved.lang))pref.lang=saved.lang;
@@ -21,14 +21,18 @@ function selected(lang){
  return vs.find(v=>v.voiceURI===pref[lang])||vs.find(v=>v.lang.toLowerCase()===(lang==='en'?'en-us':'ja-jp'))||vs[0];
 }
 function languageList(override){const lang=override||pref.lang;return lang==='both'?['ja','en']:lang==='off'?[]:[lang];}
-function ready(){return supported&&pref.volume>0&&languageList().some(l=>voices(l).length>0);}
+// Some browsers provide a default voice before populating getVoices().
+// Match Word Invaders: first try the language-tagged default utterance.
+const failedDefaults=new Set();
+function canSpeak(lang){return supported&&(voices(lang).length>0||(!allVoices().length&&!failedDefaults.has(lang)));}
+function ready(){return supported&&pref.volume>0&&languageList().some(canSpeak);}
 function nameLabel(item){return pref.lang==='ja'||pref.lang==='off'?item.name:item.name+' / '+facts[item.id].en;}
 let generation=0,timeout=0,activeUtterance=null,ac;
 function cancel(){++generation;clearTimeout(timeout);activeUtterance=null;if(supported)synth.cancel();}
 function speak(item,{lang,fail=()=>{},done=()=>{},partial=()=>{}}={}){
  cancel();const token=generation;
  const requested=languageList(lang);
- const available=requested.filter(l=>voices(l).length);
+ const available=requested.filter(canSpeak);
  if(!supported||!requested.length||!available.length||pref.volume===0){fail('選択した音声を利用できません。');return false;}
  if(available.length<requested.length)partial('一部の言語の音声がないため、利用できる音声のみ読みます。');
  function go(i){
@@ -38,7 +42,15 @@ function speak(item,{lang,fail=()=>{},done=()=>{},partial=()=>{}}={}){
   activeUtterance=u;
   u.lang=v?.lang||(l==='en'?'en-US':'ja-JP');if(v)u.voice=v;
   u.volume=pref.volume/100;u.rate=pref.rate;
-  const bad=()=>{if(token!==generation)return;cancel();fail('読み上げに失敗しました。');};
+  const bad=()=>{
+    if(token!==generation)return;
+    if(!v){failedDefaults.add(l);refreshStatus();}
+    if(i+1<available.length){
+      u.onstart=u.onend=u.onerror=null;clearTimeout(timeout);synth.cancel();
+      partial('一部の音声を再生できないため、別の言語の読み上げを試します。');go(i+1);return;
+    }
+    cancel();fail('読み上げに失敗しました。');
+  };
   u.onstart=()=>{if(token!==generation)return;clearTimeout(timeout);timeout=setTimeout(bad,14000);};
   u.onend=()=>{if(token!==generation)return;clearTimeout(timeout);go(i+1);};
   u.onerror=bad;
@@ -85,11 +97,12 @@ function refreshStatus(){
  $('effectVolumeLabel').textContent=String(pref.se)+'%';
  $('voiceAvailability').textContent=!supported?'このブラウザは音声合成に対応していません。':('利用できる音声：日本語 '+voices('ja').length+' 種 / 英語 '+voices('en').length+' 種');
  const req=languageList();
- if(req.length&&!req.every(l=>voices(l).length))$('voiceNotice').textContent='選んだ言語の一部または全部の音声がありません。使える音声だけを読み上げ、全くない場合は出題名を表示します。';
+ if(req.length&&!req.every(canSpeak))$('voiceNotice').textContent='選んだ言語の一部または全部の音声がありません。使える音声だけを読み上げ、全くない場合は出題名を表示します。';
+ else if(supported&&!allVoices().length)$('voiceNotice').textContent='音声一覧が空のため、Word Invadersと同様に端末の既定音声で試します。失敗した場合は名前が表示されます。';
  else $('voiceNotice').textContent='音質は端末・ブラウザに依存します。試聴で声を確認できます。';
  $('testVoice').disabled=!ready();
 }
-if(supported){synth.addEventListener?.('voiceschanged',()=>{fillVoices();document.dispatchEvent(new Event('antelope:voicesready'));});}
+if(supported){synth.addEventListener?.('voiceschanged',()=>{if(allVoices().length)failedDefaults.clear();fillVoices();document.dispatchEvent(new Event('antelope:voicesready'));});}
 fillVoices();setTimeout(fillVoices,500);setTimeout(fillVoices,1500);
 $('soundOpen').addEventListener('click',()=>{
  document.dispatchEvent(new Event('antelope:settingsopen'));fillVoices();
