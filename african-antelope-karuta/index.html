@@ -10,7 +10,7 @@
 <script defer src="deck.js"></script>
 <link rel="stylesheet" href="guide.css?v=1">
 <script defer src="guide-data.js?v=1"></script>
-<script defer src="guide.js?v=1"></script>
+<script defer src="guide.js?v=2"></script>
 <script defer src="game-v2.js?v=1"></script>
 </head>
 <body>
@@ -95,7 +95,7 @@
   <label>日本語の声<select id="voiceJapanese"></select></label>
   <label>発音速度<select id="voiceRate"><option value="0.7">ゆっくり（0.7倍）</option><option value="1">標準（1.0倍）</option><option value="1.2">速め（1.2倍）</option></select></label>
   <label>読み上げ音量 <span id="voiceVolumeLabel"></span><input type="range" id="voiceVolume" min="0" max="100" step="5"></label>
-  <label>効果音量 <span id="effectVolumeLabel"></span><input type="range" id="effectVolume" min="0" max="100" step="5"></label>
+  <label>効果音量 <span id="effectVolumeLabel"></span><input type="range" id="effectVolume" min="0" max="100" step="1"></label>
   <p class="voice-availability" id="voiceAvailability"></p><p class="voice-notice" id="voiceNotice"></p>
   <div class="dialog-actions"><button class="primary" id="testVoice">🔊 動物名を試聴</button><button id="testEffect">効果音を試聴</button></div><p id="testMessage" role="status"></p>
 </dialog>
