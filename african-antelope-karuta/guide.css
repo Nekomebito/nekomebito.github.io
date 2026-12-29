@@ -1,0 +1,56 @@
+/* Encyclopedia and audio controls, styled to match the original field cards. */
+.app-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #b8c9bc;padding-bottom:9px;margin-bottom:16px}
+.app-nav [role=tablist]{display:flex;gap:5px}
+.app-nav button[role=tab]{font-size:1rem;padding:.65rem clamp(.8rem,2vw,1.5rem);border-color:#b8c9bc}
+.app-nav button[aria-selected=true]{background:var(--dark);color:#fff;border-color:var(--dark)}
+.sound-open{font-weight:600;background:#f7faf5}
+.card-english{display:block;font-size:.7em;font-weight:500;color:var(--muted);margin-top:3px;overflow-wrap:anywhere}
+.game-title{color:var(--dark)}
+.guide-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0 18px}
+.guide-head h2{font:700 clamp(1.35rem,2.3vw,2rem)/1.2 Georgia,"Yu Mincho","Hiragino Mincho ProN",serif;margin:0 0 5px}
+.guide-head p{margin:0;color:var(--muted);font-size:.92rem}
+.guide-modes{display:flex;gap:6px;flex-shrink:0}
+.guide-modes button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:white}
+.guide-toolbar{display:flex;align-items:end;gap:12px;background:#f7faf5;padding:12px;border:1px solid var(--line);border-radius:12px;flex-wrap:wrap;margin-bottom:16px}
+.guide-toolbar>div{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.guide-toolbar label,.app-dialog label{display:grid;gap:5px;font-size:.85rem;font-weight:650;color:var(--muted)}
+.guide-toolbar input,.guide-toolbar select,.app-dialog select{font:inherit;font-size:.94rem;min-height:40px;background:#fff;color:var(--ink);border:1px solid #aabcae;border-radius:7px;padding:7px;max-width:100%}
+.guide-toolbar input{width:min(260px,100%)}#guideTotal{margin-left:auto;align-self:center;color:var(--muted);font-variant-numeric:tabular-nums;font-size:.9rem}
+.guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.guide-card{min-width:0;overflow:hidden;background:#fffcf5;border:1px solid #c9d2c7;border-radius:12px;box-shadow:0 2px 4px #1639340c}
+.specimen{border:0;background:none;border-radius:0;width:100%;padding:0;display:block;text-align:left;color:var(--ink);font-size:inherit;min-height:0}
+.specimen img{display:block;width:100%;aspect-ratio:3/2;object-fit:contain;background:var(--cream)}
+.specimen:hover .species-title{text-decoration:underline;text-underline-offset:.2em}
+.species-title,.species-en{display:block;line-height:1.3}.species-title{margin:10px 12px 2px;font-weight:750;font-size:clamp(.95rem,1.6vw,1.25rem)}
+.species-en{margin:0 12px;color:var(--muted);font-weight:500;font-size:.85rem}
+.guide-card-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between;padding:10px 12px 13px;font-size:.8rem;color:var(--muted)}
+.status-tag{font-size:.76rem;display:inline-block;padding:3px 7px;border-radius:5px;font-weight:700;background:#deebdf;color:#2c593e;white-space:nowrap}
+.status-tag.NT{background:#f4eac7;color:#735c11}.status-tag.EN{background:#fce0bc;color:#8a390c}.status-tag.CR{background:#f5dada;color:#8d2d29}
+.compare-note{border-top:1px solid #e1e3d7;margin:0;padding:10px 12px;font-size:.9rem;line-height:1.5}
+.guide-grid.compare-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.guide-footnote{color:var(--muted);font-size:.82rem;line-height:1.6;margin:18px 0 6px}
+.guide-empty{padding:24px;background:#fff;border-radius:12px;text-align:center}
+.app-dialog{background:#fffdf7;color:var(--ink);border:1px solid #a5b9aa;border-radius:15px;padding:clamp(16px,3vw,26px);width:min(94vw,540px);max-height:90dvh;overflow:auto;box-shadow:0 10px 40px #102b2555}
+.app-dialog::backdrop{background:#061d18a8}
+.app-dialog h2{font-size:1.35rem;margin:0}.dialog-head{display:flex;justify-content:space-between;gap:8px;align-items:start;margin-bottom:12px}
+.dialog-head button{flex-shrink:0}.app-dialog>p{font-size:.9rem}.app-dialog label{margin:13px 0}
+.app-dialog input[type=range]{width:100%;accent-color:var(--dark)}
+.dialog-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.voice-availability{font-weight:700;font-size:.88rem!important}.voice-notice{background:#eaf1e7;padding:10px;border-radius:7px;font-size:.84rem!important}
+#testMessage,#speciesAudioMessage{color:var(--muted);font-size:.83rem;margin:4px 0}
+.species-dialog{width:min(94vw,1120px)}.species-dialog h2{font-size:clamp(1.35rem,2.8vw,2rem)}
+.species-dialog .species-en{margin:4px 0;font-size:1rem}.species-dialog i{font-size:.9rem;color:var(--muted)}
+.species-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start;gap:clamp(14px,3vw,28px)}
+.species-visual>img{width:100%;aspect-ratio:3/2;object-fit:contain;background:var(--cream);border:1px solid #d3c8ac;border-radius:9px}
+.measurements{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.measurements>div{border:1px solid #d3dfd2;background:#f1f5ee;padding:10px;border-radius:8px;font-size:.8rem;color:var(--muted)}
+.measurements strong{display:block;font-size:clamp(.93rem,1.5vw,1.12rem);color:var(--ink);font-weight:750;margin-top:3px;overflow-wrap:anywhere}
+.conservation{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem}
+.species-facts dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:0;font-size:.93rem}.species-facts dt{font-weight:700;color:var(--muted)}.species-facts dd{margin:0}
+.species-facts h3{font-size:1rem;margin:16px 0 5px}.species-facts p{margin:0;font-size:.95rem;line-height:1.65}
+.identification{margin-top:16px;background:#f1e8d1;border:1px solid #d8c8a1;padding:11px 14px;border-radius:8px}.identification h3{margin:0 0 5px}
+.source-list{margin-top:16px;color:var(--muted);font-size:.8rem}.source-list summary{cursor:pointer;font-weight:650}.source-list>div{display:flex;flex-wrap:wrap;gap:7px;margin:7px 0}.source-list a{color:var(--dark);overflow-wrap:anywhere}.source-list p{font-size:.8rem}
+.species-pagination{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:18px;font-size:.9rem;color:var(--muted)}
+@media(max-width:1050px){.guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:690px){.app-nav{margin-bottom:9px;gap:5px;flex-wrap:wrap}.app-nav button[role=tab]{font-size:.9rem;padding:.5rem .65rem}.sound-open{font-size:.77rem;padding:.48rem .5rem}.guide-head{flex-direction:column;align-items:start;margin:10px 0}.guide-toolbar{gap:8px;padding:9px}.guide-toolbar>div{width:100%;gap:8px}.guide-toolbar input{width:100%}.guide-grid,.guide-grid.compare-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.guide-card-meta{padding:9px;gap:4px}.species-title{margin:8px 8px 2px}.species-en{margin:0 8px;font-size:.79rem}.compare-note{padding:8px;font-size:.83rem}.species-layout{grid-template-columns:1fr;gap:10px}.measurements>div{padding:8px}.app-dialog h2{font-size:1.2rem}.guide-toolbar label{max-width:100%}}
+@media(max-width:370px){.guide-card-meta{font-size:.72rem}.guide-toolbar input{width:100%}.guide-grid.compare-grid{grid-template-columns:1fr}}
+@media(min-width:900px){.question{width:min(100%,850px,max(275px,calc((100dvh - 219px - 2 * var(--name-card-height)) * 1.5)))}}
