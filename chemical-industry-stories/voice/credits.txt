@@ -1,0 +1,5 @@
+Japanese narration recordings were synthesized using Open JTalk / pyopenjtalk-plus.
+HTS Voice "Mei" (normal), MMDAgent Project Team / Nagoya Institute of Technology, 2009–2013.
+Voice license: Creative Commons Attribution 3.0. https://creativecommons.org/licenses/by/3.0/
+Source: https://github.com/r9y9/pyopenjtalk/tree/master/pyopenjtalk/htsvoice
+Only synthesized narration are included; voice model and dictionary are not distributed with the site.

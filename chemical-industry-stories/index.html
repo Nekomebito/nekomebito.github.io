@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151914"><title>化学工業ものがたり ― 世界を変えた反応式</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="data.js"></script><script defer src="app.js"></script></head>
+<body><main class="shell">
+<header class="mast"><div><div class="brand">化学工業ものがたり</div><div class="subtitle">世界を変えた反応式</div></div><button id="homeBtn" class="quiet">製法選択</button></header>
+<section id="home">
+<div class="intro"><div class="tag">高校化学・共通テスト対策</div><h1>反応式には、<br>物語がある。</h1><p>なぜ、その反応を選んだのか。<br>化学者と技術者たちが解いた7つの難題を、紙芝居とクイズでたどる。</p><div class="stats" id="homeStats"></div></div>
+<div class="heading"><h2>7つの製法</h2><span>紙芝居・知識10問・考察5問</span></div><div class="episodes" id="episodes"></div>
+<p class="note">図は学習用の模式図。史実の参照資料は各話末尾に掲載しています。実際の製造を目的とする手順書ではありません。</p>
+</section>
+<section id="lesson" hidden>
+<div class="lessonhead"><div><div id="lessonProduct" class="tag"></div><h2 id="lessonTitle"></h2><p id="lessonTheme"></p></div><div class="tabs" aria-label="学習モード"><button id="storyTab" class="selected">紙芝居</button><button id="quizTab">クイズ</button><button id="refTab">資料・要点</button></div></div>
+<section id="storyView">
+<div id="progress" class="progress" aria-label="幕を選択"></div>
+<div class="meta"><span id="act"></span><span id="storyStatus" aria-live="polite"></span></div>
+<div class="stage"><div class="visual"><div class="film">CHEMICAL INDUSTRY // DOCUMENTARY</div><pre id="art" class="drawing" aria-hidden="true"></pre><div id="formula" class="formula"></div></div><div class="story"><div id="sceneNumber" class="tag"></div><h1 id="sceneTitle"></h1><div id="nar" class="nar"></div><div id="endBox" class="endbox" hidden><b>終幕</b>　物語の工夫を、化学の問題で確かめよう。<button id="endQuiz">クイズに挑戦</button></div></div></div>
+<div class="controls"><div class="controlsGroup"><button id="prev">前の幕</button><button id="next">次の幕</button><button id="restart" class="quiet">最初から</button></div><div class="controlsGroup"><button id="play" class="primary" aria-pressed="false">▶ 連続ナレーション</button><button id="pause" disabled>一時停止</button><button id="textAuto" aria-pressed="false">文字自動送り</button><label class="speed">速度 <select id="rate"><option value=".85">ゆっくり</option><option value="1" selected>標準</option><option value="1.15">速め</option></select></label></div></div>
+<p class="note" id="voiceNote">音声が終わると次の幕へ自動で進みます。収録済みの日本語音声を使用。左右キーで手動移動できます。</p>
+<details><summary>幕の目次</summary><div id="sceneList" class="sceneList"></div></details>
+</section>
+<section id="quizView" hidden>
+<div id="quizMenu" class="quizMenu"><div><div class="tag">実力チェック</div><h2>知識を確かめる。</h2><p>年代や人物名ではなく、反応式・平衡・分離・電気分解などの化学を問います。考察問題は条件を整理して考えてみましょう。</p></div><div id="quizModes" class="quizModes"></div><p id="quizHistory" class="note"></p></div>
+<div id="questionBox" hidden><div class="quiztop"><span id="questionProgress"></span><span id="score"></span><button id="quitQuiz">モード選択</button></div><div class="qcard"><div id="qtype" class="tag"></div><h2 id="question"></h2><div id="choices" class="choices"></div><div id="feedback" class="feedback" aria-live="polite" hidden></div><button id="nextQuestion" class="primary" disabled>次の問題</button></div></div>
+<div id="quizResult" hidden><div class="qcard"><div class="tag">RESULT</div><h2 id="resultTitle"></h2><p id="resultDetail"></p><div id="resultReview"></div><div class="controlsGroup"><button id="reviewNow" class="primary">誤答を復習</button><button id="backQuiz">モード選択</button></div></div></div>
+</section>
+<section id="refView" hidden><div class="ref"><h2>反応と工夫の要点</h2><div id="keyFacts" class="keyFacts"></div><h2>史実・化学の参照資料</h2><p>実在人物の発言を創作せず、史料に基づく学習用のナレーションに再構成しています。模式図は実際の施設・設備の設計を再現したものではありません。</p><ul id="refs"></ul></div></section>
+</section>
+<footer>化学工業ものがたり　｜　学習履歴・誤答はこのブラウザ内に保存されます。　｜　<a href="voice/credits.txt" target="_blank" rel="noopener">音声：Open JTalk・Mei（合成音声）</a></footer>
+</main></body></html>
