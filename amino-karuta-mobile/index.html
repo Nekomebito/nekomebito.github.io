@@ -1,0 +1,120 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#edf3ef"><title>アミノ酸カルタ｜スマートフォン版</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#20372f;--muted:#547267;--green:#246d50;--line:#cbdcd0}
+body{margin:0;background:#edf3ef;color:var(--ink);font:16px system-ui,-apple-system,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:540px;margin:auto;padding: max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{min-height:44px;margin-bottom:8px}
+h1{font-size:22px;margin:0;line-height:1.15;letter-spacing:-.04em}
+small{color:var(--muted);font-size:12px}
+button,select{font:inherit;color:inherit;border:1px solid #a9c1b3;border-radius:10px;padding:10px;background:#fff;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #58a47e;outline-offset:2px}
+.primary{background:var(--green);color:white;border-color:var(--green);font-weight:700}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0}
+.controls{display:grid;grid-template-columns:1fr;gap:10px}
+.controls label{display:grid;grid-template-columns:84px 1fr;align-items:center;font-weight:600}
+.controls select{min-width:0;width:100%;font-weight:400}
+#start{margin-top:4px;min-height:50px}
+#stop{display:none;min-height:40px;font-size:14px;padding:6px 12px}
+#guideOpen{font-size:13px;padding:8px 10px;flex-shrink:0}
+#game{display:flex;flex-direction:column;gap:6px}
+.metrics{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#score{color:var(--ink)}#repeat{font-size:13px;min-height:40px;padding:6px 10px;flex-shrink:0}
+#prompt{font-size:clamp(20px,6vw,26px);font-weight:800;text-align:center;line-height:1.25;overflow-wrap:anywhere}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-height:0}
+.札{display:flex;flex-direction:column;align-items:stretch;justify-content:center;min-width:0;padding:3px 4px 2px;background:#fff;border:2px solid #bacdc0;border-radius:10px;position:relative;overflow:hidden;min-height:0;-webkit-tap-highlight-color:transparent}
+.札:active:not(:disabled){background:#e0f3e7;border-color:#246d50;transform:scale(.98)}
+.札:disabled{opacity:1}
+.札.ok{border-color:#169451;background:#ddf7e4}
+.札.bad{border-color:#c63a42;background:#ffe3e3}
+.札.taken{visibility:hidden;pointer-events:none}
+.key{position:absolute;top:2px;left:4px;color:#71847b;font-size:9px;line-height:1}
+.structure{display:block;width:100%;height:100%;min-height:0;flex:1}
+.cardname{display:block;height:15px;line-height:15px;white-space:nowrap;font-size:clamp(9px,2.9vw,13px);font-weight:700;text-align:center}
+.status{font-size:14px;line-height:1.25;text-align:center;font-weight:650;border-radius:9px;padding:5px 7px;min-height:38px;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere}
+.status.ok{color:#14652e;background:#e0f8e4}
+.status.bad{color:#a12229;background:#ffe6e6}
+.feedbackrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:stretch}
+#next{font-size:13px;font-weight:650;min-height:40px;padding:6px 10px}
+body.playing{overflow:hidden}
+body.playing main{height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0}
+body.playing header{flex-shrink:0;margin-bottom:5px;min-height:36px}
+body.playing header small,body.playing #guideOpen,body.playing .controls,body.playing #historyPanel{display:none}
+body.playing #stop{display:block}
+body.playing #game{flex:1;min-height:0;margin:0;padding:7px;overflow:hidden}
+body.playing #game> :not(.cards){flex-shrink:0}
+body.playing .cards{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#a9c1b3 transparent;align-content:stretch}
+.cards[data-size="4"]{grid-template-rows:repeat(2,minmax(80px,1fr))}
+.cards[data-size="8"]{grid-template-rows:repeat(4,minmax(73px,1fr))}
+body:not(.playing) .feedbackrow{grid-template-columns:1fr}
+body:not(.playing) #next,body:not(.playing) #repeat{display:none}
+body:not(.playing) #prompt{margin:9px 0}
+body:not(.playing) .cards{display:none}
+details summary{cursor:pointer;font-weight:600;padding:5px 0}
+#history{max-height:240px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:6px 3px;border-bottom:1px solid #dce5de;text-align:left;overflow-wrap:anywhere}
+#reset{margin-top:8px;font-size:14px}
+dialog{width:min(520px,calc(100% - 14px));max-height:90vh;max-height:90dvh;border:1px solid var(--line);border-radius:14px;background:#f1f6f2;color:inherit;padding:10px}
+dialog::backdrop{background:#142e25aa}
+.guidegrid{display:grid;grid-template-columns:1fr;gap:8px}
+.guide{background:white;border:1px solid var(--line);border-radius:10px;padding:10px}
+.guide h3{margin:0;font-size:18px}
+.guide p{font-size:14px;margin:5px 0}
+.guide .structure{height:124px}
+.head{position:sticky;top:-10px;background:#f1f6f2;z-index:1;padding:8px 0 12px;align-items:start}
+.head small{display:block;line-height:1.4}
+.head button{flex-shrink:0}
+@media(max-height:580px){body.playing h1{font-size:19px}body.playing main{padding-top:4px;padding-bottom:max(4px,env(safe-area-inset-bottom))}body.playing #game{gap:4px;padding:5px}.status{font-size:12px}#prompt{font-size:20px}}
+</style></head><body><main><header><div><h1>アミノ酸カルタ</h1><small>名前を聞いて、側鎖の形を見抜く</small></div><button id="guideOpen">アミノ酸図鑑</button><button id="stop" disabled>終了</button></header>
+<section class="panel row controls"><label>難易度 <select id="level"><option value="4">基本 4種</option><option value="8" selected>標準 8種</option><option value="all8">発展 8種（全20種から）</option></select></label><label>側鎖 <select id="color"><option value="yes">色で強調</option><option value="no">通常表示</option></select></label><label>問題名 <select id="display"><option value="yes">音声＋文字</option><option value="no">音声のみ</option></select></label><button class="primary" id="start">スタート</button></section>
+<section class="panel" id="game"><div class="row metrics"><b id="score">0 / 8</b><span id="time">—</span><button id="repeat" disabled>🔊 もう一度</button></div><div id="prompt" aria-live="polite">スタートを押してください</div><div class="feedbackrow"><div class="status" id="feedback" role="status">正しい構造式の札をタップしてください。</div><button id="next" disabled>次へ →</button></div><div class="cards" id="cards" aria-label="カルタの札"></div></section>
+<section class="panel" id="historyPanel"><details><summary>成績履歴</summary><div id="history"></div><button id="reset">履歴リセット</button></details></section></main>
+<dialog id="guide"><div class="row head"><div><h2 style="margin:0">アミノ酸図鑑</h2><small>側鎖を橙色で表示。遊離形・立体配置省略。酸性/塩基性は側鎖による高校化学の分類。</small></div><button id="guideClose">閉じる ×</button></div><div class="guidegrid" id="guideCards"></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const amino=[
+['グリシン','H','中性',0,'最も簡単なアミノ酸。不斉炭素なし。'],
+['アラニン','CH₃','中性',1,'メチル基を持つ。'],
+['システイン','CH₂SH','中性',1,'チオール基。酸化でジスルフィド結合を形成。'],
+['バリン','CH(CH₃)₂','中性',1,'枝分かれした疎水性側鎖。'],
+['セリン','CH₂OH','中性',1,'ヒドロキシ基を持つ。'],
+['アスパラギン酸','CH₂COOH','酸性',1,'カルボキシ基が2つ。'],
+['グルタミン酸','CH₂CH₂COOH','酸性',1,'カルボキシ基が2つ。うま味成分。'],
+['リシン','(CH₂)₄NH₂','塩基性',1,'アミノ基が2つ。'],
+['ロイシン','CH₂CH(CH₃)₂','中性',1,'枝分かれした疎水性側鎖。'],
+['イソロイシン','CH(CH₃)CH₂CH₃','中性',2,'側鎖にも不斉炭素を持つ。'],
+['スレオニン','CH(OH)CH₃','中性',2,'側鎖にも不斉炭素を持つ。'],
+['メチオニン','CH₂CH₂SCH₃','中性',1,'硫黄を含むチオエーテル。'],
+['フェニルアラニン','CH₂C₆H₅','中性',1,'ベンゼン環を持つ。'],
+['チロシン','CH₂–p-C₆H₄OH','中性',1,'フェノール性ヒドロキシ基。'],
+['アスパラギン','CH₂CONH₂','中性',1,'側鎖にアミド基を持つ。'],
+['グルタミン','CH₂CH₂CONH₂','中性',1,'側鎖にアミド基を持つ。'],
+['アルギニン','(CH₂)₃NHC(=NH)NH₂','塩基性',1,'グアニジノ基を持つ。'],
+['ヒスチジン','CH₂–イミダゾール環','塩基性',1,'窒素を含む五員環。'],
+['トリプトファン','CH₂–インドール環','中性',1,'インドール環を持つ。'],
+['プロリン','(CH₂)₃（Nと環状）','中性',1,'窒素を含む五員環。第二級アミン。']
+];
+function diagram(a,highlight){
+ const c=highlight?'#a45b09':'#20372f',ink='#20372f';
+ if(a[0]==='プロリン')return `<svg class="structure" viewBox="0 0 166 75" role="img" aria-label="環状構造"><g fill="none" stroke="${ink}" stroke-width="1.5"><path d="M30 18H62 M87 18H111 M15 25L9 38 M24 52L44 60 M68 60L84 52 M92 38L79 25"/></g><g text-anchor="middle" font-size="13.5" fill="${ink}"><text x="18" y="21">NH</text><text x="75" y="21">CH</text><text x="135" y="22">COOH</text><text x="16" y="49" fill="${c}">CH₂</text><text x="56" y="72" fill="${c}">CH₂</text><text x="95" y="49" fill="${c}">CH₂</text></g></svg>`;
+ const side=a[1],font=side.length>15?12.5:side.length>12?13.5:15;
+ const spacing=side.length>12?' textLength="151" lengthAdjust="spacingAndGlyphs"':'';
+ return `<svg class="structure" viewBox="0 0 166 64" role="img" aria-label="アミノ酸構造式"><g stroke="${ink}" stroke-width="1.5" fill="none"><path d="M32 19H65 M88 19H113 M77 27V40"/></g><g font-size="15" fill="${ink}" text-anchor="middle"><text x="18" y="24">H₂N</text><text x="77" y="24">CH</text><text x="137" y="24">COOH</text><text x="83" y="56" font-size="${font}" fill="${c}" font-weight="${highlight?'bold':'normal'}"${spacing}>${side}</text></g></svg>`;
+}
+let active=false,locked=true,round=0,score=0,total=20,deck=[],cards=[],target=null,selected=-1,started=0,advance=null,ticker=null,voiceReady=!!window.speechSynthesis,taken=new Set();
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function speak(){if(!target||!active||locked)return;if(!voiceReady){$('prompt').textContent=target[0];return}try{speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(target[0]);u.lang='ja-JP';let v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ja'));if(v)u.voice=v;u.rate=.95;u.onerror=()=>{if(active&&!locked&&target&&u.text===target[0])$('prompt').textContent=target[0]};speechSynthesis.speak(u)}catch{$('prompt').textContent=target[0]}}
+function options(on){document.body.classList.toggle('playing',on);for(const id of ['level','color','display','start','guideOpen'])$(id).disabled=on;$('stop').disabled=!on}
+function draw(){ const board=$('cards'),pos=board.scrollTop;board.dataset.size=total;$('cards').innerHTML=cards.map((a,i)=>'<button class="札 '+(taken.has(a)?'taken':locked&&a===target?'ok':locked&&i===selected?'bad':'')+'" data-i="'+i+'" '+(locked||taken.has(a)?'disabled':'')+' aria-label="札 '+(i+1)+'"><span class="key">'+(i+1)+'</span>'+diagram(a,$('color').value==='yes')+'<span class="cardname">'+(locked&&(a===target||i===selected)?a[0]:'&nbsp;')+'</span></button>').join('');$('cards').querySelectorAll('button').forEach(b=>b.onclick=()=>answer(+b.dataset.i));board.scrollTop=pos}
+function begin(){clearTimeout(advance);clearInterval(ticker);active=true;round=0;score=0;started=Date.now();cards=$('level').value==='all8'?shuffle(amino).slice(0,8):shuffle(amino.slice(0,+$('level').value));total=cards.length;deck=shuffle(cards);taken.clear();target=null;$('cards').scrollTop=0;options(true);ticker=setInterval(()=>$('time').textContent=((Date.now()-started)/1000).toFixed(1)+' 秒',200);next()}
+function next(){clearTimeout(advance);if(!active)return;if(target&&locked)taken.add(target);if(round>=total){end(true);return}round++;locked=false;selected=-1;target=deck.pop();$('score').textContent='正解 '+score+' / '+total+'｜残り '+(total-taken.size)+'枚';$('prompt').textContent=$('display').value==='yes'?target[0]:'🔊 読み上げを聞いて選択';$('feedback').className='status';$('feedback').textContent='正しい札を選んでください';$('next').disabled=true;$('repeat').disabled=false;draw();speak()}
+function answer(i){if(!active||locked||!cards[i]||taken.has(cards[i]))return;locked=true;selected=i;if(voiceReady)speechSynthesis.cancel();let ok=cards[i]===target;if(ok)score++;draw();$('score').textContent='正解 '+score+' / '+total+'｜残り '+(total-taken.size-1)+'枚';$('prompt').textContent=target[0];$('feedback').className='status '+(ok?'ok':'bad');$('feedback').textContent=(ok?'◎ 正解！':'× 不正解！ 正解：'+target[0])+'　側鎖：'+target[1];$('repeat').disabled=true;$('next').disabled=false;advance=setTimeout(next,ok?1000:3000)}
+function end(done){clearInterval(ticker);clearTimeout(advance);if(voiceReady)speechSynthesis.cancel();active=false;locked=true;options(false);$('repeat').disabled=true;$('next').disabled=true;$('cards').innerHTML='';$('prompt').textContent=done?'終了！ '+score+' / '+total:'途中終了';$('feedback').className='status';$('feedback').textContent=done?'お疲れさまでした！':'スタートで再開';if(done){let h=hist();h.unshift({date:new Date().toLocaleString('ja-JP'),level:$('level').selectedOptions[0].text,score,total,time:((Date.now()-started)/1000).toFixed(1)});try{localStorage.setItem('aminoKarutaV1',JSON.stringify(h.slice(0,50)))}catch{}showHist()}}
+function hist(){try{return JSON.parse(localStorage.getItem('aminoKarutaV1')||'[]')}catch{return []}}
+function showHist(){$('history').innerHTML='<table><tr><th>日時</th><th>難易度</th><th>得点</th><th>秒</th></tr>'+hist().map(r=>'<tr><td>'+r.date+'</td><td>'+r.level+'</td><td>'+r.score+'/'+(r.total||20)+'</td><td>'+r.time+'</td></tr>').join('')+'</table>'}
+$('guideCards').innerHTML=amino.map(a=>'<article class="guide"><h3>'+a[0]+'</h3>'+diagram(a,true)+'<p><b>側鎖：</b>'+a[1]+'</p><p>'+a[2]+'アミノ酸・不斉炭素 '+a[3]+' 個</p><p>'+a[4]+'</p></article>').join('');
+$('start').onclick=begin;$('stop').onclick=()=>end(false);$('repeat').onclick=speak;$('next').onclick=next;$('guideOpen').onclick=()=>$('guide').showModal();$('guideClose').onclick=()=>$('guide').close();$('reset').onclick=()=>{if(confirm('履歴を削除しますか？')){localStorage.removeItem('aminoKarutaV1');showHist()}};document.addEventListener('keydown',e=>{if(!active||['INPUT','SELECT'].includes(e.target.tagName))return;if(/^[1-9]$/.test(e.key)){e.preventDefault();answer(+e.key-1)}if(e.code==='Space'){e.preventDefault();locked?next():speak()}});showHist();
+</script></body></html>
